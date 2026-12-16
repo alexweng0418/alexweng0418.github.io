@@ -1,0 +1,78 @@
+name: Optimize images and deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert JPG/PNG to WebP (keep originals untouched)
+        run: |
+          pip install --quiet pillow
+          python3 - << 'PY'
+          import os
+          from PIL import Image
+          skip = {"og-cover.jpg", "調整後封面.jpg"}
+          for root, dirs, files in os.walk("."):
+              if ".git" in root or ".github" in root:
+                  continue
+              for f in files:
+                  if f.lower().endswith((".jpg", ".jpeg", ".png")) and f not in skip:
+                      src = os.path.join(root, f)
+                      dst = os.path.splitext(src)[0] + ".webp"
+                      if os.path.exists(dst):
+                          continue
+                      im = Image.open(src).convert("RGB")
+                      if im.width > 1600:
+                          im = im.resize((1600, int(im.height * 1600 / im.width)))
+                      im.save(dst, "WEBP", quality=82)
+                      print("converted", src, "->", dst)
+          PY
+      - name: Check index.html local references exist
+        run: |
+          python3 - << 'PY'
+          import re, os, sys, urllib.parse
+          html = open("index.html", encoding="utf-8").read()
+          refs = re.findall(r'(?:src|href)="([^"]+)"', html)
+          missing = []
+          for r in refs:
+              if r.startswith(("http://", "https://", "mailto:", "#", "data:")):
+                  continue
+              p = urllib.parse.unquote(r.split("?")[0].split("#")[0])
+              if p and not os.path.exists(p):
+                  missing.append(r)
+          if missing:
+              print("Missing referenced files:", missing)
+              sys.exit(1)
+          print("All local references OK")
+          PY
+      - name: Prepare site artifact
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' ./ _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
