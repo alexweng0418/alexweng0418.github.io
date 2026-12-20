@@ -273,6 +273,25 @@ nav button.on{background:none;border:0}
 @media(max-width:360px){.seg button{padding:6px 7px;font-size:14px}.favtitle{font-size:20px}}
 
 .chips{gap:7px}.chips button{font-size:15px;padding:8px 13px}.cat-toggle{padding:8px 6px!important}
+
+/* 滑動流暢修復（2026-12-21）：header 改 fixed，縮高不推擠內容；離屏卡片不渲染；彈層鎖背景捲動 */
+header{position:fixed;left:0;right:0;top:0;height:157px;overflow:hidden;background:#f3efe6;transition:height .18s ease}
+header.compact{height:104px}
+main{padding-top:172px}
+@media(max-width:600px){main{padding-top:170px}}
+.sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1{white-space:nowrap}
+nav{background:#faf7f0}
+.card.glaze{content-visibility:auto;contain-intrinsic-size:auto 262px}
+#favzone .card.glaze,#favlist .card.glaze{content-visibility:visible}
+html,body{overflow-anchor:none}
+.sheet,.modalbox,#recovery,.mat-list,.tablewrap{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.chips{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+body:has(.sheet.on,#modal.on,#recovery.on){overflow:hidden}
+.stickybar{background:var(--bg);border-top:1px solid var(--line2)}
+img{-webkit-user-drag:none;-webkit-touch-callout:none}
+@media(prefers-reduced-motion:reduce){header{transition:none}.zoombox img{transition:none}}
 </style></head><body>
 <header id="app-header"><div class="topbar"><button class="profilebtn" data-action="open-profile" aria-label="個人資料"><span class="avatar" id="profile-avatar">釉</span><span class="profiletxt"><b id="profile-name">建立個人資料</b><span id="profile-sub">姓名／工作室，點此輸入</span></span></button><button class="gold addtop" data-action="open-edit">+ 新增釉藥</button></div><div class="titlerow"><h1>釉藥建檔</h1><span class="count" id="stats-count"></span></div><div class="subline"><span class="sub" id="stats">資料只存在這支手機</span></div></header>
 <main>
@@ -315,7 +334,7 @@ nav button.on{background:none;border:0}
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.21-aesthetic-v2";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.21-scroll-fix";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
 let curCat="",catNavOpen=false,curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home";
@@ -484,7 +503,8 @@ addEventListener("popstate",e=>{const L=e.state?.layer||"home";
    history.pushState({layer:"detail"},"");return}
   $("detail").classList.remove("on");render();return}
  if($("v-"+L))go(L,null,true)});
-addEventListener("scroll",()=>{const h=$("app-header");if(h)h.classList.toggle("compact",window.scrollY>60)},{passive:true});
+let _hdrTick=false;
+addEventListener("scroll",()=>{if(_hdrTick)return;_hdrTick=true;requestAnimationFrame(()=>{_hdrTick=false;const h=$("app-header");if(!h)return;const y=window.scrollY;if(y>90)h.classList.add("compact");else if(y<40)h.classList.remove("compact")})},{passive:true});
 function go(v,btn,noPush){if(!noPush&&curView!==v)history.pushState({layer:v},"");curView=v;document.querySelectorAll(".view").forEach(e=>e.classList.remove("on"));$("v-"+v).classList.add("on");
 document.querySelectorAll("nav button").forEach(e=>e.classList.toggle("on",e.dataset.v===v));window.scrollTo(0,0);render()}
 // ---- Seger: material -> [molar mass, {oxide: moles per mole material}] (approx. typical analyses)
@@ -633,8 +653,22 @@ function card(g){const s=seger(g),c=cost(g,1000);const top=[...(g.ingredients||[
  </div></div>
  <div class="cardfoot"><span>評分 ${s?s.score:"—"}</span><span>1kg ${costText(c)}</span><span class="grow"></span><span class="viewlink">查看配方 ›</span></div></div>`}
 function statusText(g){return g.status==="pending_review"?"待核對":g.status==="tested"?"已試燒":"未試燒"}
+function renderFavZone(){const favs=DB.glazes.filter(g=>g.fav);
+ $("favzone").innerHTML=favs.length?`<section class="favzone" aria-label="我的最愛">
+ <div class="favhead"><h2 class="favtitle">我的最愛</h2><span class="mut">直接配</span><span class="grow"></span>
+ <div class="seg" role="group" aria-label="直接配重量">${[100,500,1000,4000].map(w=>`<button class="${batch===w?'on':''}" data-action="batch" data-w="${w}">${w>=1000?w/1000+'kg':w+'g'}</button>`).join("")}</div></div>
+ ${favs.map(g=>card(g)+`<p class="favgrams" data-favgrams="${esc(g.id)}">${grams(g,batch).map(r=>esc(r.name)+" "+r.g.toFixed(1)+"g").join("、")}${" · 成本 "+costText(cost(g,batch))}</p>`).join("")}</section>`:""}
+function setBatch(w){batch=w;
+ document.querySelectorAll('.seg button[data-action="batch"]').forEach(b=>b.classList.toggle("on",+b.dataset.w===w));
+ document.querySelectorAll("[data-favgrams]").forEach(el=>{const g=DB.glazes.find(x=>x.id===el.dataset.favgrams);if(g)el.textContent=grams(g,batch).map(r=>r.name+" "+r.g.toFixed(1)+"g").join("、")+" · 成本 "+costText(cost(g,batch))})}
 function toggleFav(id){const g=DB.glazes.find(x=>x.id===id);if(!g)return;g.fav=!g.fav;
- if(!save()){g.fav=!g.fav;render();toast("最愛未儲存（容量不足）")}}
+ if(!save({render:false})){g.fav=!g.fav;toast("最愛未儲存（容量不足）");return}
+ document.querySelectorAll(`button.star[data-id="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle("on",g.fav);b.textContent=g.fav?"★":"☆";b.setAttribute("aria-label",g.fav?"取消最愛":"加入最愛")});
+ if(curView==="fav"){render();return}
+ const fz=$("favzone"),listTopBefore=$("list").offsetTop,below=window.scrollY>fz.offsetTop;
+ renderFavZone();
+ const delta=$("list").offsetTop-listTopBefore;
+ if(below&&delta)window.scrollTo(0,window.scrollY+delta)}
 function filtered(){const q=$("q").value.trim().toLowerCase(),at=$("f-atmo").value,st=$("f-status").value;
  let arr=DB.glazes.filter(g=>(!curCat||(g.categories||[]).includes(curCat))&&(!at||g.atmosphere===at)
  &&(!st||(st==="pending"?!g.verified:st==="done"?!!g.verified:g.status===st))
@@ -648,9 +682,9 @@ const CAT_GROUPS=[["顏色",["藍色","鈷藍","藍綠","綠色","青瓷","銅�
 ["表面",["光亮","半光","緞面","半霧面","霧面","透明","不透明"]],
 ["風格／類型",["志野","天目","結晶","鈞釉","織布釉","兔毫","油滴","開片","縮釉"]],
 ["燒成",["氧化","還原","柴燒","鹽釉","蘇打釉"]]];
-function setCat(c){curCat=c;render()}
-function toggleCatNav(){catNavOpen=!catNavOpen;try{localStorage.setItem("glaze-catnav-open",catNavOpen?"1":"0")}catch(e){}render()}
-function renderCats(){const counts={};DB.glazes.forEach(g=>(g.categories||[]).forEach(c=>counts[c]=(counts[c]||0)+1));
+function setCat(c){curCat=c;render({skipFav:true})}
+function toggleCatNav(){catNavOpen=!catNavOpen;try{localStorage.setItem("glaze-catnav-open",catNavOpen?"1":"0")}catch(e){}render({skipFav:true,skipList:true})}
+function renderCats(){const _oldChips=$("cats").querySelector(".chips"),_sl=_oldChips?_oldChips.scrollLeft:0;const counts={};DB.glazes.forEach(g=>(g.categories||[]).forEach(c=>counts[c]=(counts[c]||0)+1));
  const cats=Object.keys(counts).sort((a,b)=>a.localeCompare(b,"zh-Hant"));
  const btn=c=>`<button class="${curCat===c?'on':''}" data-action="set-cat" data-cat="${esc(c)}">${esc(c||"全部")}</button>`;
  const pref=["藍色","青瓷","銅紅","霧面"].filter(c=>cats.includes(c));
@@ -661,7 +695,8 @@ function renderCats(){const counts={};DB.glazes.forEach(g=>(g.categories||[]).fo
    return present.length?`<div class="catgroup"><h4>${title}</h4><div class="chips">${present.map(btn).join("")}</div></div>`:""}).join("");
   const other=cats.filter(c=>!used.has(c));
   if(other.length)groups+=`<div class="catgroup"><h4>其他</h4><div class="chips">${other.map(btn).join("")}</div></div>`}
- $("cats").innerHTML=`<div class="catnav"><div class="chips">${quick.map(btn).join("")}<button class="cat-toggle" data-action="toggle-catnav" aria-label="${catNavOpen?"收起分類":"展開分類"}" aria-expanded="${catNavOpen}">${catNavOpen?"收起":"≡"}</button></div>${groups}</div>`}
+ $("cats").innerHTML=`<div class="catnav"><div class="chips">${quick.map(btn).join("")}<button class="cat-toggle" data-action="toggle-catnav" aria-label="${catNavOpen?"收起分類":"展開分類"}" aria-expanded="${catNavOpen}">${catNavOpen?"收起":"≡"}</button></div>${groups}</div>`;
+ const _nc=$("cats").querySelector(".chips");if(_nc&&_sl)_nc.scrollLeft=_sl}
 function renderProfile(){const pr=DB.profile||{};const nm=(pr.name||"").trim(),st=(pr.studio||"").trim();
  $("profile-avatar").textContent=(nm||st||"釉").slice(0,1);
  $("profile-name").textContent=nm||"建立個人資料";
@@ -682,19 +717,16 @@ function saveProfile(){const prev=DB.profile;
  if(bootError||!(()=>{try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){return false}})()){
   DB.profile=prev;saveFailAlert();toast("個人資料未儲存，畫面內容保留");return}
  profileDirty=false;hideAlert();closeSheet("profile");render();toast("個人資料已儲存")}
-function render(){renderProfile();const n=DB.glazes.length,done=DB.glazes.filter(g=>g.verified).length;
+function render(opts){opts=opts||{};renderProfile();const n=DB.glazes.length,done=DB.glazes.filter(g=>g.verified).length;
  $("stats").textContent=`已核對 ${done}${n-done?` · 待核對 ${n-done}`:""} · 資料只存在這支手機`;
  const sc=$("stats-count");if(sc)sc.textContent=n+" 支";
- renderCats();
+ if(curView==="home"&&!opts.skipCats)renderCats();
  const favs=DB.glazes.filter(g=>g.fav);
  const fs=$("filter-summary");
  if(fs){const active=[curCat,$("f-atmo").value,$("f-status").value].filter(Boolean).length;
   fs.textContent="篩選與排序"+(active?`（已選 ${active} 項${curCat?"："+curCat:""}）`:"")}
- $("favzone").innerHTML=favs.length?`<section class="favzone" aria-label="我的最愛">
- <div class="favhead"><h2 class="favtitle">我的最愛</h2><span class="mut">直接配</span><span class="grow"></span>
- <div class="seg" role="group" aria-label="直接配重量">${[100,500,1000,4000].map(w=>`<button class="${batch===w?'on':''}" data-action="batch" data-w="${w}">${w>=1000?w/1000+'kg':w+'g'}</button>`).join("")}</div></div>
- ${favs.map(g=>card(g)+`<p class="favgrams">${grams(g,batch).map(r=>esc(r.name)+" "+r.g.toFixed(1)+"g").join("、")}${" · 成本 "+costText(cost(g,batch))}</p>`).join("")}</section>`:"";
- const arr=filtered();$("result-count").textContent=`顯示 ${arr.length} 支`;
+ if(curView==="home"&&!opts.skipFav)renderFavZone();
+ if(curView==="home"&&!opts.skipList){const arr=filtered();$("result-count").textContent=`顯示 ${arr.length} 支`;
  $("view-card").classList.toggle("on",listMode==="card");$("view-table").classList.toggle("on",listMode==="table");
  const filtering=!!(curCat||$("f-atmo").value||$("f-status").value||$("q").value.trim());
  $("list").innerHTML=!arr.length?(DB.glazes.length&&filtering
@@ -702,14 +734,14 @@ function render(){renderProfile();const n=DB.glazes.length,done=DB.glazes.filter
   :`<div class="empty">還沒有釉藥資料<br>按「＋ 新增釉藥」建立第一支，<br>或到設定匯入備份還原。</div>`)
  :listMode==="table"?`<div class="tablewrap"><table><tr><th>★</th><th>編號</th><th>名稱</th><th>分類</th><th>氣氛</th><th>溫度</th><th>狀態</th><th>評分</th><th>1kg成本</th></tr>
  ${arr.map(g=>{const s=seger(g),c=cost(g,1000);return `<tr tabindex="0" data-action="open-detail" data-id="${esc(g.id)}"><td>${g.fav?'★':'☆'}</td><td>${esc(g.code)}</td><td>${esc(g.name)}</td><td>${esc((g.categories||[]).join('、'))}</td><td>${atmoBadge(g.atmosphere)}</td><td>${esc(coneTempText(g))}</td><td>${statusText(g)}</td><td>${s?s.score:'—'}</td><td>${costText(c)}</td></tr>`}).join("")}</table></div>`
- :arr.map(card).join("");
+ :arr.map(card).join("");}
  if(curView==="verify"){renderVerify();renderSourceOverview()}
  if(curView==="fav")$("favlist").innerHTML=favs.length?favs.map(card).join(""):`<div class="empty">尚未收藏。點卡片上的 ☆ 打星。</div>`;
  if(curView==="set")renderPrices();
  const si=$("storage-info");if(si&&curView==="set"){const bytes=new Blob([JSON.stringify(DB)]).size;
   si.textContent=`版本 ${APP_VERSION} · 本機資料約 ${(bytes/1048576).toFixed(2)} MB${bytes>3670016?"，接近瀏覽器上限，請先匯出備份並減少照片":"，建議定期匯出備份"}。請固定用同一個瀏覽器開啟，聊天軟體內建瀏覽器的儲存空間是分開的。`}}
-let qTimer;$("q").addEventListener("input",()=>{clearTimeout(qTimer);qTimer=setTimeout(render,160)});
-["f-atmo","f-status","sort"].forEach(id=>$(id).addEventListener("input",render));
+let qTimer;$("q").addEventListener("input",()=>{clearTimeout(qTimer);qTimer=setTimeout(()=>render({skipFav:true,skipCats:true}),160)});
+["f-atmo","f-status","sort"].forEach(id=>$(id).addEventListener("input",()=>render({skipFav:true,skipCats:true})));
 function openDetail(id,noPush,opts){opts=opts||{};const g=DB.glazes.find(x=>x.id===id);if(!g)return;
  const detailEl=$("detail"),same=curId===id&&detailEl.classList.contains("on");
  const prevScroll=opts.keepScroll!=null?opts.keepScroll:(same?detailEl.scrollTop:null);
@@ -1139,7 +1171,7 @@ function exportExcel(){const rows=[["編號","名稱","分類","氣氛","溫度"
  (g.firingLogs||[]).map(l=>[l.date,l.temp,l.cone,l.atmosphere,l.result].filter(Boolean).join(" ")).join("；"),g.notes||""])}
  const csv="\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
  download(`釉藥建檔-${dateStamp()}.csv`,csv,"text/csv;charset=utf-8");toast("Excel 檔已匯出（CSV）")}
-function clearFilters(){curCat="";$("q").value="";$("f-atmo").value="";$("f-status").value="";render()}
+function clearFilters(){curCat="";$("q").value="";$("f-atmo").value="";$("f-status").value="";render({skipFav:true})}
 document.addEventListener("click",e=>{
  const el=e.target.closest?e.target.closest("[data-action]"):null;
  if(e.target===$("modal")){closeModal();return}
@@ -1157,7 +1189,7 @@ document.addEventListener("click",e=>{
    closeSheet(el.dataset.sheet);break;
   case "nav":go(el.dataset.v,el);break;
   case "go-verify":go("verify");break;
-  case "list-mode":listMode=el.dataset.mode;render();break;
+  case "list-mode":listMode=el.dataset.mode;render({skipFav:true,skipCats:true});break;
   case "clear-filters":clearFilters();break;
   case "set-cat":setCat(el.dataset.cat||"");break;
   case "toggle-catnav":toggleCatNav();break;
@@ -1166,7 +1198,7 @@ document.addEventListener("click",e=>{
   case "toggle-fav-detail":toggleFav(id);openDetail(id,true);break;
   case "copy-glaze":copyGlaze(id);break;
   case "del-glaze":delGlaze(id);break;
-  case "batch":batch=+el.dataset.w;render();break;
+  case "batch":setBatch(+el.dataset.w);break;
   case "batch-detail":batch=+el.dataset.w;openDetail(id,true);break;
   case "hide-cost":hideCost=!hideCost;openDetail(id,true);break;
   case "copy-recipe":copyRecipe(id);break;
