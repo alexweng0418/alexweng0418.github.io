@@ -64,8 +64,16 @@ h2{font-family:"Noto Serif TC",serif}h3{color:var(--gold)}
 .subscore{display:grid;grid-template-columns:86px 1fr 44px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
 .subscore .bar{height:8px;background:var(--card2);border-radius:999px;overflow:hidden}.subscore .bar i{display:block;height:100%;background:var(--teal)}
 .warn{color:#ffb86b}.checkrow{display:flex;gap:9px;align-items:center;margin:12px 0}.checkrow input{width:22px;height:22px;accent-color:var(--teal)}
+.topbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.profilebtn{display:flex;gap:10px;align-items:center;text-align:left;border-radius:16px;padding:7px 12px 7px 7px;min-width:0;flex:1}
+.avatar{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3a2a05,#7a5410);border:1px solid var(--gold);color:var(--gold);font-family:"Noto Serif TC",serif;font-size:20px;font-weight:700}
+.profiletxt{min-width:0}.profiletxt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.profiletxt span{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.addtop{flex:none;font-size:17px;padding:13px 18px;box-shadow:0 4px 18px rgba(245,185,33,.22)}
+.advice{background:linear-gradient(160deg,#10263f,#0d1a2e);border:1px solid #2b5878;border-radius:16px;padding:13px 14px;margin:12px 0}
+.advice h4{margin:0 0 8px;color:var(--teal);font-size:16px}.advice ul{margin:8px 0 0;padding-left:20px;line-height:1.75}.advice li{margin:4px 0}
+.tempbig{font-size:24px;font-weight:800;color:var(--gold)}
 </style></head><body>
-<header><h1>釉藥建檔</h1><div class="sub" id="stats">資料只存在這支手機</div></header>
+<header><div class="topbar"><button class="profilebtn" onclick="openProfile()" aria-label="個人資料"><span class="avatar" id="profile-avatar">釉</span><span class="profiletxt"><b id="profile-name">建立個人資料</b><span id="profile-sub">姓名／工作室，點此輸入</span></span></button><button class="gold addtop" onclick="openEdit()">＋ 新增釉藥</button></div><h1>釉藥建檔</h1><div class="sub" id="stats">資料只存在這支手機</div></header>
 <main>
 <section id="v-home" class="view on">
 <input id="q" placeholder="搜尋名稱 / 編號 / 原料">
@@ -77,8 +85,7 @@ h2{font-family:"Noto Serif TC",serif}h3{color:var(--gold)}
 <button id="view-table" onclick="listMode='table';render()">總表</button>
 <button onclick="go('verify')">來源頁總覽</button><span class="mut" id="result-count"></span></div>
 <div class="row" style="margin-top:8px"><span class="atmo ox"><i></i>氧化</span><span class="atmo red"><i></i>還原</span><span class="atmo und"><i></i>未定</span><span class="mut">卡片左下圓色票＝Seger 預測氧化／還原呈色，實際以試燒為準</span></div><div id="favzone"></div><div id="list"></div>
-<div class="row" style="margin-top:14px"><button class="teal grow" onclick="exportExcel()">Excel 匯出</button>
-<button class="gold grow" onclick="openEdit()">＋ 新增釉藥</button></div>
+<div class="row" style="margin-top:14px"><button class="teal grow" onclick="exportExcel()">Excel 匯出</button></div>
 </section>
 <section id="v-verify" class="view"><h2>核對模式</h2><div id="verify"></div><div id="source-overview"></div></section>
 <section id="v-fav" class="view"><h2>★ 我的最愛</h2><div id="favlist"></div></section>
@@ -96,6 +103,7 @@ h2{font-family:"Noto Serif TC",serif}h3{color:var(--gold)}
 <nav><button data-v="home" class="on" onclick="go('home',this)">總表</button><button data-v="verify" onclick="go('verify',this)">核對</button><button data-v="fav" onclick="go('fav',this)">最愛</button><button data-v="set" onclick="go('set',this)">設定</button></nav>
 <div class="sheet" id="detail"><div class="wrap" id="detail-body"></div></div>
 <div class="sheet" id="edit"><div class="wrap" id="edit-body"></div></div>
+<div class="sheet" id="profile"><div class="wrap" id="profile-body"></div></div>
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
@@ -106,7 +114,7 @@ const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"]/g,
 function migrate(){DB.glazes.forEach(g=>{g.categories=g.categories||(g.category?[g.category]:[]);g.ingredients=g.ingredients||[];
 g.testPhotos=g.testPhotos||(g.testPhoto?[g.testPhoto]:[]);g.firingLogs=g.firingLogs||[];g.effectNotes=g.effectNotes||"";
 g.sourcePage=g.sourcePage||"";g.status=g.status||(g.verified?"untested":"pending_review");g.verified=g.status!=="pending_review"});
-DB.priceNotes=DB.priceNotes||{}}
+DB.priceNotes=DB.priceNotes||{};DB.profile=DB.profile||{name:"",studio:"",ig:"",kiln:"",note:""}}
 migrate(); // 範例原料參考價 v1：只補未填價格，不覆蓋使用者已填價；刪除後不自動補回。
 if(!localStorage.getItem("glaze-example-prices-v1")){try{localStorage.setItem("glaze-example-prices-v1","1")}catch(e){}
 const EXAMPLE_PRICES={"霞石正長石":[50,"參考價：釉藥堂1kg價，2026-12-16查"],"碳酸鍶":[300,"參考價：茁茁陶100g NT$30起換算，2026-12-20查，小包裝價"],"球狀黏土":[35,"參考價：釉藥堂1kg價，2026-12-16查"],"石英":[30,"參考價：釉藥堂石英粉1kg價，2026-12-16查"],"碳酸鋰":[403,"參考價：2026-12-18電池級碳酸鋰行情換算約NT$403/kg，工業行情非零售"],"碳酸鈷":[2300,"參考價：依釉藥堂氧化鈷72% NT$3700/kg含鈷比例換算，2026-12-20估"],"膨潤土":[100,"參考價：蝦皮1kg約NT$99-100，2026-12-20查"]};
@@ -142,6 +150,7 @@ function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";set
 history.replaceState({layer:"home"},"");
 addEventListener("popstate",e=>{const L=e.state?.layer||"home";
  if($("edit").classList.contains("on")&&L!=="edit"){$("edit").classList.remove("on");editDirty=false;render();if(L==="detail"&&curId)openDetail(curId,true);return}
+ if($("profile").classList.contains("on")&&L!=="profile"){$("profile").classList.remove("on");render();return}
  if($("detail").classList.contains("on")&&L!=="detail"){$("detail").classList.remove("on");render();return}
  if($("v-"+L))go(L,null,true)});
 function go(v,btn,noPush){if(!noPush&&curView!==v)history.pushState({layer:v},"");curView=v;document.querySelectorAll(".view").forEach(e=>e.classList.remove("on"));$("v-"+v).classList.add("on");
@@ -220,7 +229,34 @@ function seger(g){const ox={},unknown=[],contrib={};let tot=0;
  const color=`氧化：${colorOx} 還原：${colorRed}`;
  const cause=fluxComp.length?`主要助熔劑 ${fluxComp[0][0]}（${(fluxComp[0][1]*100).toFixed(0)}%），最影響熔融與流動。`:"";
  const reasons=[`SiO₂ ${u.SiO2?.toFixed(2)}`,`Al₂O₃ ${u.Al2O3?.toFixed(2)}`,`SiO₂/Al₂O₃ ${ratio.toFixed(2)}`,`鹼占比 ${(alkali*100).toFixed(0)}%`];
- return{u,ratio,score,subs,surface,risks,color,colorOx,colorRed,oxCol,redCol,unknown,fluxComp,cause,reasons,alkali}}
+ // 建議試燒溫度：以 SiO2/Al2O3 骨架量扣掉硼與鹼的助熔力估熔融難度，只是試燒起點。
+ const refractory=(u.SiO2||0)+2.1*(u.Al2O3||0)-2.6*(u.B2O3||0)-.9*alkali-.45*(u.Li2O||0)-.25*(u.ZnO||0);
+ let tempAdvice;
+ if(refractory<1.9)tempAdvice={cone:"Cone 4–6",temp:"約 1160–1220°C",basis:"骨架偏少或助熔偏強，預估較早熔融，先低溫試，避免流釉。"};
+ else if(refractory<2.95)tempAdvice={cone:"Cone 5–7",temp:"約 1180–1240°C",basis:"熔融難度偏中低，建議先以 Cone 6 附近試燒，再依表面調整。"};
+ else if(refractory<4.05)tempAdvice={cone:"Cone 7–9",temp:"約 1240–1280°C",basis:"矽鋁骨架較多，需要較高熱量才容易熔平。"};
+ else if(refractory<5.05)tempAdvice={cone:"Cone 9–10",temp:"約 1280–1305°C",basis:"骨架偏高，屬高溫方向；溫度不足容易乾澀、霧面或未熔。"};
+ else tempAdvice={cone:"Cone 10 以上",temp:"約 1300°C 以上",basis:"矽鋁量很高，預估耐火；若窯溫到不了，優先改配方助熔，不要只靠拉長保溫。"};
+ const fixes=[];
+ if(unknown.length)fixes.push(`先確認未辨識原料「${unknown.join("、")}」的成分，否則溫度與顏色評估都會偏。`);
+ if((u.SiO2||0)<2.2)fixes.push("SiO₂ 偏低：若流釉、針孔或太亮，下一版小量加石英（先試 +3～5 份）補玻璃骨架。");
+ if((u.SiO2||0)>5.2)fixes.push("SiO₂ 偏高：若乾澀未熔、霧面粗糙，先減石英或小量增加長石／助熔劑，不要一次大改。");
+ if((u.Al2O3||0)<.22)fixes.push("Al₂O₃ 偏低：釉較容易流，垂直面先薄塗；修正可小量加高嶺土／球狀黏土（先試 +2～4 份）。");
+ if((u.Al2O3||0)>.68)fixes.push("Al₂O₃ 偏高：容易霧、乾、橘皮；想更亮可減土類，或小量增加石英與助熔劑。");
+ if(ratio<4.5)fixes.push("SiO₂/Al₂O₃ 偏低：表面偏霧是配方方向；若目標是亮面，提高矽鋁比或試燒溫度往上一個錐號。");
+ if(ratio>11)fixes.push("SiO₂/Al₂O₃ 偏高：偏亮且可能流動；若垂流或開片，增加高嶺土／氧化鋁方向修正。");
+ if(alkali>.32)fixes.push("鹼金屬占比高：開片風險較高；可把一部分鹼性長石／蘇打換成碳酸鈣、白雲石或滑石方向試驗，並留意呈色改變。");
+ if((u.B2O3||0)>.38)fixes.push("B₂O₃ 偏高：早熔、流動與針孔要留意；若過流，下一版減少硼熔塊／硼酸方向。");
+ if((u.CaO||0)>.72)fixes.push("CaO 偏高：可能結晶霧面；想更透明亮面，可小量減碳酸鈣或提高矽量。");
+ if((u.MgO||0)>.32)fixes.push("MgO 偏高：容易霧面乾澀；若表面太乾，減少滑石／白雲石或補一點強助熔。");
+ if((u.BaO||0)>.22)fixes.push("BaO 偏高：食器先做溶出確認；修正方向可用碳酸鍶／碳酸鈣部分替代再試色。");
+ if((u.ZnO||0)>.28)fixes.push("ZnO 偏高：結晶與霧面對溫度敏感；若結晶過多或粗糙，下一版小量減氧化鋅。");
+ if((u.CoO||0)>.035)fixes.push("鈷含量偏強：若藍太深，先把鈷原料減 10～20% 做梯度，不要同時改其他原料。");
+ if((u.CuO||0)>.14)fixes.push("銅含量偏高：氧化易深綠、還原紅色也較敏感；顏色太重時先減銅原料 10～20%。");
+ if((u.Fe2O3||0)>.28)fixes.push("鐵含量偏高：容易深褐／黑、流動與結晶增加；想清亮一點先減鐵原料梯度試燒。");
+ if(!fixes.length)fixes.push("目前 Seger 比例大致落在可試燒範圍；先照建議溫度做一片，再只依實際表面決定加矽、加鋁或調整助熔。");
+ fixes.push("試燒方法：一次只改一個變因，做「原配方／小改／再小改」3 片梯度，同厚度、同窯位比較。");
+ return{u,ratio,score,subs,surface,risks,color,colorOx,colorRed,oxCol,redCol,unknown,fluxComp,cause,reasons,alkali,tempAdvice,fixes}}
 function cost(g,grams){const tot=g.ingredients.reduce((s,i)=>s+(+i.parts||0),0);if(!tot)return{amt:null,partial:0,missing:[],per:[]};
  let amt=0;const missing=[],per=[];for(const i of g.ingredients){const p=DB.prices[i.name.trim()];const gr=grams*(+i.parts||0)/tot;
   if(p==null){missing.push(i.name);per.push({name:i.name,g:gr,amt:null})}else{const a=gr/1000*p;amt+=a;per.push({name:i.name,g:gr,amt:a})}}
@@ -272,7 +308,24 @@ function renderCats(){const counts={};DB.glazes.forEach(g=>(g.categories||[]).fo
   const other=cats.filter(c=>!used.has(c));
   if(other.length)groups+=`<div class="catgroup"><h4>其他</h4><div class="chips">${other.map(btn).join("")}</div></div>`}
  $("cats").innerHTML=`<div class="catnav"><div class="catnav-head"><b>分類導覽</b><span class="mut">目前：${esc(curCat||"全部")}</span><span class="grow"></span><button class="mini" onclick="toggleCatNav()">${catNavOpen?"收起 ▲":"展開分類 ▼"}</button></div><div class="chips">${quick.map(btn).join("")}</div>${groups}</div>`}
-function render(){const n=DB.glazes.length,done=DB.glazes.filter(g=>g.verified).length;
+function renderProfile(){const pr=DB.profile||{};const nm=(pr.name||"").trim(),st=(pr.studio||"").trim();
+ $("profile-avatar").textContent=(nm||st||"釉").slice(0,1);
+ $("profile-name").textContent=nm||"建立個人資料";
+ $("profile-sub").textContent=[st,pr.ig?("@"+String(pr.ig).replace(/^@/,"")):""].filter(Boolean).join(" · ")||"姓名／工作室，點此輸入"}
+function openProfile(){const pr=DB.profile||{};
+ $("profile-body").innerHTML=`<div class="row"><button onclick="closeSheet('profile')">← 返回</button><h2 class="grow">個人資料</h2></div>
+ <p class="mut">只存在這支手機的本機資料與備份檔裡，不會上傳。左上角會顯示姓名與工作室。</p>
+ <label>姓名</label><input id="pf-name" value="${esc(pr.name||'')}" placeholder="例：王小明">
+ <label>工作室／品牌</label><input id="pf-studio" value="${esc(pr.studio||'')}" placeholder="例：一抹煦 · 造所">
+ <label>Instagram 帳號（選填）</label><input id="pf-ig" value="${esc(pr.ig||'')}" placeholder="例：xm.weng">
+ <label>常用窯／燒成（選填）</label><input id="pf-kiln" value="${esc(pr.kiln||'')}" placeholder="例：電窯 Cone 6 氧化">
+ <label>備註（選填）</label><textarea id="pf-note" rows="3" placeholder="常用土、釉藥來源、試燒習慣…">${esc(pr.note||'')}</textarea>
+ <div class="row" style="margin-top:16px"><button class="gold grow" onclick="saveProfile()">儲存個人資料</button></div>`;
+ if(history.state?.layer!=="profile")history.pushState({layer:"profile"},"");$("profile").classList.add("on");$("profile").scrollTop=0}
+function saveProfile(){DB.profile={name:$("pf-name").value.trim(),studio:$("pf-studio").value.trim(),ig:$("pf-ig").value.trim().replace(/^@/,""),kiln:$("pf-kiln").value.trim(),note:$("pf-note").value.trim()};
+ try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast("本機容量不足，個人資料未儲存");return}
+ closeSheet("profile");render();toast("個人資料已儲存")}
+function render(){renderProfile();const n=DB.glazes.length,done=DB.glazes.filter(g=>g.verified).length;
  $("stats").textContent=`共 ${n} 支 · 待核對 ${n-done} · 已核對 ${done} · 資料只存在這支手機`;
  renderCats();
  const favs=DB.glazes.filter(g=>g.fav);
@@ -317,7 +370,12 @@ function openDetail(id,noPush){curId=id;editLogIdx=null;logPhotos=[];const g=DB.
  ${s?`<p>${s.surface}。SiO₂/Al₂O₃ = ${s.ratio.toFixed(2)}。${esc(s.risks.join('；'))}</p>
  <p><span class="atmo ox"><i></i>氧化</span> <span class="swatch" style="background:${s.oxCol}"></span>${esc(s.colorOx)}</p>
  <p><span class="atmo red"><i></i>還原</span> <span class="swatch" style="background:${s.redCol}"></span>${esc(s.colorRed)}</p>
- ${s.unknown.length?`<p class="warn">未辨識原料（未計入）：${esc(s.unknown.join('、'))}</p>`:""}
+  <div class="advice"><h4>Seger 建議試燒溫度與修正方向</h4>
+  <p><span class="tempbig">${esc(s.tempAdvice.temp)}</span> <b>${esc(s.tempAdvice.cone)}</b></p>
+  <p class="mut">${esc(s.tempAdvice.basis)}${g.temp||g.cone?` 目前紀錄：${esc(g.temp||"—")}${g.cone?"／錐 "+esc(g.cone):""}；若已燒得好，以實際紀錄為準，建議值只作下一次試燒起點。`:" 目前尚未填燒成溫度，可先用這個範圍試燒。"}</p>
+  <b>配方未來修正方向</b><ul>${s.fixes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <p class="mut">溫度是依 Seger 骨架與助熔力估的起點，會受土、厚度、升溫曲線與窯位影響，不能取代試燒。</p></div>
+  ${s.unknown.length?`<p class="warn">未辨識原料（未計入）：${esc(s.unknown.join('、'))}</p>`:""}
  <h4>五項評分明細（各 20 分）</h4>
  ${s.subs.map(x=>`<div class="subscore"><span>${x.name}</span><span class="bar"><i style="width:${x.score*5}%"></i></span><b>${x.score}/20</b></div><p class="mut" style="margin:0 0 6px 94px">${esc(x.note)}</p>`).join("")}
  <p class="mut">${esc(s.cause)} 評分依據：${esc(s.reasons.join('、'))}。</p>
@@ -346,7 +404,7 @@ function openDetail(id,noPush){curId=id;editLogIdx=null;logPhotos=[];const g=DB.
  <div class="row" style="margin-top:12px"><button class="gold grow" id="log-save-btn" onclick="addLog('${g.id}')">新增試燒紀錄</button></div></div>
  ${g.sourcePhoto?`<div class="card"><h3>來源紙本頁${g.sourcePage?' · '+esc(g.sourcePage):''}</h3><img class="photo" src="${g.sourcePhoto}"></div>`:""}`;
  if(!noPush&&history.state?.layer!=="detail")history.pushState({layer:"detail"},"");$("detail").classList.add("on");if(!noPush)$("detail").scrollTop=0;updateBatchProgress()}
-function closeSheet(id){const layer=id==="detail"?"detail":"edit";
+function closeSheet(id){const layer=id;
  if(history.state?.layer===layer){history.back();return}
  $(id).classList.remove("on");render()}
 function toggleCheck(id,i,name,checked){DB.batchChecks=DB.batchChecks||{};const k=id+"|"+batch+"|"+name;
@@ -487,12 +545,13 @@ function importBackup(input){const f=input.files[0];if(!f)return;f.text().then(t
  if(merge){const seen=new Set(DB.glazes.map(g=>g.code+"|"+g.name));
   d.glazes.forEach(g=>{if(!seen.has(g.code+"|"+g.name))DB.glazes.push({...g,id:Date.now()+Math.random()+""})});
   DB.prices={...DB.prices,...(d.prices||{})};DB.priceNotes={...(DB.priceNotes||{}),...(d.priceNotes||{})};
+   if(!(DB.profile?.name||DB.profile?.studio)&&d.profile)DB.profile=d.profile;
  }else{if(!confirm("確定取代目前全部資料？建議先匯出備份。"))return;
-  DB={glazes:d.glazes,prices:d.prices||{},priceNotes:d.priceNotes||{}};migrate()}
+  const keepProfile=DB.profile;DB={glazes:d.glazes,prices:d.prices||{},priceNotes:d.priceNotes||{},profile:d.profile||keepProfile};migrate()}
  save();toast("匯入完成")}catch(e){toast("檔案格式不對，匯入失敗")}})}
-function exportExcel(){const rows=[["編號","名稱","分類","氣氛","溫度","錐號","狀態","最愛","評分","1kg成本","原料(份數)","原料1kg克數","效果備註","來源頁","試燒紀錄","備註"]];
+function exportExcel(){const rows=[["編號","名稱","分類","氣氛","溫度","錐號","Seger建議溫度","Seger建議錐號","配方修正方向","狀態","最愛","評分","1kg成本","原料(份數)","原料1kg克數","效果備註","來源頁","試燒紀錄","備註"]];
  for(const g of DB.glazes){const s=seger(g),c=cost(g,1000);
- rows.push([g.code,g.name,(g.categories||[]).join("、"),g.atmosphere,g.temp,g.cone,statusText(g),g.fav?"★":"",
+ rows.push([g.code,g.name,(g.categories||[]).join("、"),g.atmosphere,g.temp,g.cone,s?s.tempAdvice.temp:"",s?s.tempAdvice.cone:"",s?s.fixes.join("；"):"",statusText(g),g.fav?"★":"",
  s?s.score:"",costText(c),
  g.ingredients.map(i=>`${i.name}:${i.parts}`).join("；"),
  grams(g,1000).map(r=>`${r.name}:${r.g.toFixed(1)}g`).join("；"),g.effectNotes||"",g.sourcePage||"",
