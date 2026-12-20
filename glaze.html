@@ -398,17 +398,17 @@ function openDetail(id,noPush){curId=id;editLogIdx=null;logPhotos=[];const g=DB.
  ${(l.photos||[]).length?`<div class="thumbs">${l.photos.map(src=>`<img src="${src}">`).join("")}</div>`:""}
  <button class="mini" onclick="editLog('${g.id}',${i})">編輯試燒紀錄</button> <button class="mini danger" onclick="delLog('${g.id}',${i})">刪試燒紀錄</button></div>`).join("")||'<p class="mut">尚無試燒紀錄</p>'}
  <label>日期</label><input type="date" id="log-date">
- <div class="row"><div class="grow"><label>溫度</label><input id="log-temp" placeholder="1230°C"></div>
- <div class="grow"><label>錐號</label><input id="log-cone"></div>
+ <div class="row"><div class="grow"><label>溫度（選項）</label><select id="log-temp" onchange="syncTempCone('log','temp')">${tempOptions()}</select></div>
+ <div class="grow"><label>錐號（選項）</label><select id="log-cone" onchange="syncTempCone('log','cone')">${coneOptions()}</select></div>
  <div class="grow"><label>氣氛</label><select id="log-atmo"><option value="未定">○ 未定</option><option value="氧化">● 氧化</option><option value="還原">◆ 還原</option></select></div>
  <div class="grow"><label>窯</label><input id="log-kiln"></div></div>
- <label>結果</label><textarea id="log-result" rows="2"></textarea>
+ <p class="mut" id="log-temp-hint"></p><label>結果</label><textarea id="log-result" rows="2"></textarea>
  <label>備註</label><textarea id="log-notes" rows="2"></textarea>
  <label>試燒照片（可多張）</label><input type="file" accept="image/*" multiple onchange="pickLogPhotos(this)">
  <label class="checkrow"><input type="checkbox" id="log-sync" checked> 同步溫度／錐號／氣氛到這支釉</label>
  <div class="row" style="margin-top:12px"><button class="gold grow" id="log-save-btn" onclick="addLog('${g.id}')">新增試燒紀錄</button></div></div>
  ${g.sourcePhoto?`<div class="card"><h3>來源紙本頁${g.sourcePage?' · '+esc(g.sourcePage):''}</h3><img class="photo" src="${g.sourcePhoto}"></div>`:""}`;
- if(!noPush&&history.state?.layer!=="detail")history.pushState({layer:"detail"},"");$("detail").classList.add("on");if(!noPush)$("detail").scrollTop=0;updateBatchProgress()}
+ if(!noPush&&history.state?.layer!=="detail")history.pushState({layer:"detail"},"");$("detail").classList.add("on");if(!noPush)$("detail").scrollTop=0;updateBatchProgress();updateTempConeHint("log")}
 function closeSheet(id){const layer=id;
  if(history.state?.layer===layer){history.back();return}
  $(id).classList.remove("on");render()}
@@ -420,13 +420,20 @@ function updateBatchProgress(){const boxes=[...document.querySelectorAll("#detai
  const done=boxes.filter(b=>b.checked).length;const bar=$("batch-progress"),txt=$("batch-progress-text");
  if(bar)bar.style.width=(boxes.length?100*done/boxes.length:0)+"%";if(txt)txt.textContent=`秤量進度 ${done}/${boxes.length}`}
 function goPrice(name){$("detail").classList.remove("on");history.replaceState({layer:curView},"");go("set");$("p-name").value=name;$("p-val").focus()}
+
+const CONE_TABLE=[["06",998,980,1020],["05",1046,1025,1055],["04",1063,1055,1075],["03",1086,1075,1095],["02",1102,1095,1110],["01",1119,1110,1128],["1",1137,1128,1140],["2",1142,1140,1155],["3",1168,1155,1175],["4",1183,1175,1190],["5",1196,1190,1209],["6",1222,1209,1231],["7",1239,1231,1244],["8",1249,1244,1255],["9",1260,1255,1272],["10",1285,1272,1300],["11",1315,1300,1322],["12",1330,1322,1345]];
+function tempOptions(cur=""){const n=parseInt(String(cur).replace(/[^0-9]/g,""),10);let h=`<option value="">未定</option>`;if(cur&&!(n>=980&&n<=1340&&n%10===0&&String(cur).trim()===n+"°C"))h+=`<option value="${esc(cur)}" selected>${esc(cur)}（目前值）</option>`;for(let t=980;t<=1340;t+=10)h+=`<option value="${t}°C" ${String(cur).trim()===t+"°C"?"selected":""}>${t}°C</option>`;return h}
+function coneOptions(cur=""){let h=`<option value="">未定</option>`;const vals=CONE_TABLE.map(c=>"Cone "+c[0]);if(cur&&!vals.includes(String(cur).trim()))h+=`<option value="${esc(cur)}" selected>${esc(cur)}（目前值）</option>`;h+=CONE_TABLE.map(c=>`<option value="Cone ${c[0]}" ${String(cur).trim()==="Cone "+c[0]?"selected":""}>Cone ${c[0]}（約 ${c[2]}–${c[3]}°C）</option>`).join("");return h}
+function coneForTemp(t){return CONE_TABLE.reduce((a,c)=>Math.abs(c[1]-t)<Math.abs(a[1]-t)?c:a)}
+function updateTempConeHint(prefix){const hint=$(prefix+"-temp-hint");if(!hint)return;const tv=$(prefix+"-temp")?.value||"",cv=$(prefix+"-cone")?.value||"";const t=parseInt(tv,10);const c=CONE_TABLE.find(x=>"Cone "+x[0]===cv);hint.textContent=t&&c?`${t}°C 約對應 Cone ${c[0]}（參考範圍 ${c[2]}–${c[3]}°C，中心約 ${c[1]}°C）`:c?`Cone ${c[0]} 參考溫度約 ${c[2]}–${c[3]}°C（中心約 ${c[1]}°C）`:"選溫度會自動帶錐號；選錐號會自動帶溫度。錐號受升溫速率與持溫影響，僅供對照。"}
+function syncTempCone(prefix,src){const tempEl=$(prefix+"-temp"),coneEl=$(prefix+"-cone");if(!tempEl||!coneEl)return;if(src==="temp"){const t=parseInt(tempEl.value,10);if(t)coneEl.value="Cone "+coneForTemp(t)[0]}else{const c=CONE_TABLE.find(x=>"Cone "+x[0]===coneEl.value);if(c)tempEl.value=Math.round(c[1]/10)*10+"°C"}updateTempConeHint(prefix)}
 let logPhotos=[];
 function pickLogPhotos(input){logPhotos=[];[...input.files].forEach(f=>{const img=new Image();
  img.onload=()=>{const c=document.createElement("canvas"),sc=Math.min(1,1400/img.width);
  c.width=img.width*sc;c.height=img.height*sc;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
  logPhotos.push(c.toDataURL("image/jpeg",.82));toast("試燒照片已加入")};img.src=URL.createObjectURL(f)})}
 function editLog(id,i){const g=DB.glazes.find(x=>x.id===id),l=g.firingLogs[i];if(!l)return;editLogIdx=i;logPhotos=[...(l.photos||[])];
- $("log-date").value=l.date||"";$("log-temp").value=l.temp||"";$("log-cone").value=l.cone||"";$("log-atmo").value=l.atmosphere||"未定";
+ $("log-date").value=l.date||"";$("log-temp").innerHTML=tempOptions(l.temp||"");$("log-cone").innerHTML=coneOptions(l.cone||"");updateTempConeHint("log");$("log-atmo").value=l.atmosphere||"未定";
  $("log-kiln").value=l.kiln||"";$("log-result").value=l.result||"";$("log-notes").value=l.notes||"";
  $("log-sync").checked=false;$("log-save-btn").textContent="儲存試燒紀錄修改";
  $("log-save-btn").scrollIntoView({behavior:"smooth"});toast("已載入這筆試燒紀錄，改完按儲存")}
@@ -475,8 +482,8 @@ function openEdit(id){editId=id||null;const g=id?DB.glazes.find(x=>x.id===id):{i
  <label>名稱</label><input id="e-name" value="${esc(g.name||'')}">
  <label>分類（逗號分隔，可多個）</label><input id="e-cats" value="${esc((g.categories||[]).join(','))}">
  <div class="row"><div class="grow"><label>氣氛</label><select id="e-atmo">${[["未定","○ 未定"],["氧化","● 氧化"],["還原","◆ 還原"]].map(([a,t])=>`<option value="${a}" ${g.atmosphere===a?'selected':''}>${t}</option>`).join("")}</select></div>
- <div class="grow"><label>燒成溫度</label><input id="e-temp" value="${esc(g.temp||'')}"></div>
- <div class="grow"><label>錐號</label><input id="e-cone" value="${esc(g.cone||'')}"></div></div>
+ <div class="grow"><label>燒成溫度（選項）</label><select id="e-temp" onchange="syncTempCone('e','temp')">${tempOptions(g.temp||'')}</select></div>
+ <div class="grow"><label>錐號（選項）</label><select id="e-cone" onchange="syncTempCone('e','cone')">${coneOptions(g.cone||'')}</select></div></div><p class="mut" id="e-temp-hint"></p>
  <label>原料（搜尋點選填入，再自己填份數）</label>
  <div class="mat-picker"><input id="mat-search" placeholder="搜尋原料名稱／成分，例：石英、碳酸銅、SiO2" oninput="renderMaterialPicker(this.value)">
  <div id="mat-list" class="mat-list"></div>
