@@ -305,6 +305,11 @@ details.faq ol{margin:2px 0 12px;padding-left:24px}
 /* 詳情底部操作列固定最底（2026-12-21）：fixed 貼齊螢幕底部，內容加底部留白不被遮 */
 .sheet{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
 .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;padding:12px max(16px,calc((100vw - 680px)/2)) calc(12px + env(safe-area-inset-bottom));background:#faf7f0;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(60,48,30,.10)}
+
+/* 分類收起固定可見（2026-12-21）：快速分類橫列可滑，展開／收起固定在搜尋下方右側，不跟著橫列跑 */
+.catbar{display:flex;align-items:center;gap:8px}
+.catbar>.chips{flex:1;min-width:0}
+.catbar>.cat-toggle{flex:none;min-height:44px;border:1px solid var(--line)!important;border-radius:999px;background:var(--paper)!important;color:var(--txt)!important;font-size:16px!important;font-weight:700;padding:9px 14px!important;white-space:nowrap}
 </style></head><body>
 <header id="app-header"><div class="topbar"><button class="profilebtn" data-action="open-profile" aria-label="個人資料"><span class="avatar" id="profile-avatar">釉</span><span class="profiletxt"><b id="profile-name">建立個人資料</b><span id="profile-sub">姓名／工作室，點此輸入</span></span></button><button class="gold addtop" data-action="open-edit">+ 新增釉藥</button></div><div class="titlerow"><h1>釉藥建檔</h1><span class="count" id="stats-count"></span></div><div class="subline"><span class="sub" id="stats">資料只存在這支手機</span></div></header>
 <main>
@@ -343,7 +348,7 @@ details.faq ol{margin:2px 0 12px;padding-left:24px}
 <details class="faq"><summary>有備份功能嗎？</summary><p>有。上面「備份 / 還原 → 匯出備份檔」會下載一個備份檔，建議定期匯出、存在自己找得到的地方。換手機或資料不見時，在新手機按「匯入還原」選備份檔即可。匯入前會先顯示預覽（新增幾支、跳過幾支），確認後才寫入，不會直接覆蓋舊資料。</p></details>
 <details class="faq"><summary>自己新增的配方，會有 Seger（塞格式）分析嗎？</summary><p>會。只要原料名稱是系統認得的，新增的配方一樣會算 Seger 分析、評分、氧化／還原呈色預測和建議燒成溫度。如果原料名稱打錯、或是不常見的原料，詳情裡會寫「未辨識原料（未計入）」，那幾種就不會算進去，分析會比較不準。碳酸鹽和氧化物是不同原料（例如碳酸銅≠氧化銅），照原名填，不要互換。色料成分未知，顏色預測會標明無法判斷，這是正常的。</p></details>
 <details class="faq"><summary>字會不會太小？</summary><p>這一版特別把操作和資訊的字放大，釉名小一點不搶畫面，試片圖、Cone 溫度、氧化／還原色票一眼看得到，長輩看不吃力。</p></details>
-<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-bottombar，看到這個版本就是新的。</p></details>
+<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-catnav，看到這個版本就是新的。</p></details>
 <p class="mut" id="storage-info"></p></div>
 </section></main>
 <nav><button data-v="home" class="on" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>總表</span></button><button data-v="verify" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>核對</span></button><button data-v="fav" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 9.5l5.2-.7z"/></svg><span>最愛</span></button><button data-v="set" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>設定</span></button></nav>
@@ -356,7 +361,7 @@ details.faq ol{margin:2px 0 12px;padding-left:24px}
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.21-bottombar";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.21-catnav";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
 let curCat="",catNavOpen=false,curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home";
@@ -717,7 +722,7 @@ function renderCats(){const _oldChips=$("cats").querySelector(".chips"),_sl=_old
    return present.length?`<div class="catgroup"><h4>${title}</h4><div class="chips">${present.map(btn).join("")}</div></div>`:""}).join("");
   const other=cats.filter(c=>!used.has(c));
   if(other.length)groups+=`<div class="catgroup"><h4>其他</h4><div class="chips">${other.map(btn).join("")}</div></div>`}
- $("cats").innerHTML=`<div class="catnav"><div class="chips">${quick.map(btn).join("")}<button class="cat-toggle" data-action="toggle-catnav" aria-label="${catNavOpen?"收起分類":"展開分類"}" aria-expanded="${catNavOpen}">${catNavOpen?"收起":"≡"}</button></div>${groups}</div>`;
+ $("cats").innerHTML=`<div class="catnav"><div class="catbar"><div class="chips">${quick.map(btn).join("")}</div><button class="cat-toggle" data-action="toggle-catnav" aria-label="${catNavOpen?"收起分類":"展開分類"}" aria-expanded="${catNavOpen}">${catNavOpen?"收起 ∧":"展開 ∨"}</button></div>${groups}</div>`;
  const _nc=$("cats").querySelector(".chips");if(_nc&&_sl)_nc.scrollLeft=_sl}
 function renderProfile(){const pr=DB.profile||{};const nm=(pr.name||"").trim(),st=(pr.studio||"").trim();
  $("profile-avatar").textContent=(nm||st||"釉").slice(0,1);
