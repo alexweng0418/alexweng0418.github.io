@@ -27,6 +27,11 @@ nav button{flex:1;border:0;background:none;color:var(--mut);font-size:14px}nav b
 .sheet.on{display:block}.sheet .wrap{max-width:760px;margin:auto}
 label{display:block;color:var(--mut);font-size:13px;margin:12px 0 5px}
 .ing{display:flex;gap:8px;margin:7px 0}.ing input:first-child{flex:2}.ing input:nth-child(2){flex:1}
+.mat-picker{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:6px 0 10px}
+.mat-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:260px;overflow-y:auto;margin:10px 0;padding-right:2px}
+.mat-item{text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:12px;padding:9px 10px;line-height:1.35}
+.mat-item b{display:block;color:var(--txt);font-size:15px}.mat-item span{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.mat-item:active{border-color:var(--gold)}
 .big{font-size:22px;font-weight:700}.check{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin:8px 0}
 .check input{width:26px;height:26px;accent-color:var(--teal)}.check.done{opacity:.45;text-decoration:line-through}
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}summary{cursor:pointer;font-weight:700}
@@ -443,7 +448,24 @@ function copyGlaze(id){const g=JSON.parse(JSON.stringify(DB.glazes.find(x=>x.id=
  g.id=Date.now()+"",g.code=(g.code||"")+" 副本",g.verified=false,g.status="pending_review",g.firingLogs=[],g.created=Date.now();DB.glazes.push(g);save();toast("已複製副本");openEdit(g.id)}
 function delGlaze(id){if(!confirm("確定刪除這支釉？"))return;DB.glazes=DB.glazes.filter(g=>g.id!==id);closeSheet("detail");save()}
 let editPhoto={source:"",test:"",tests:[]};
-function ingRow(name="",parts="",note=""){return `<div class="ing"><input placeholder="原料名稱" value="${esc(name)}">
+function materialCatalog(){const map=new Map();const ensure=n=>{n=(n||"").trim();if(!n)return null;if(!map.has(n))map.set(n,{name:n,used:0,price:null,oxides:""});return map.get(n)};
+ Object.keys(typeof MAT!=="undefined"?MAT:{}).forEach(n=>{const e=ensure(n);e.oxides=Object.keys(MAT[n][1]||{}).join(" · ")});
+ [typeof EXAMPLE_PRICES!=="undefined"?EXAMPLE_PRICES:{},typeof EXAMPLE_PRICES_V2!=="undefined"?EXAMPLE_PRICES_V2:{}].forEach(src=>Object.entries(src).forEach(([n,v])=>{const e=ensure(n);if(e&&e.price==null)e.price=Array.isArray(v)?v[0]:v}));
+ Object.entries(DB.prices||{}).forEach(([n,v])=>{const e=ensure(n);if(e)e.price=v});
+ (DB.glazes||[]).forEach(g=>(g.ingredients||[]).forEach(i=>{const e=ensure(i.name);if(e)e.used++}));
+ return [...map.values()].sort((a,b)=>b.used-a.used||a.name.localeCompare(b.name,"zh-Hant"))}
+function renderMaterialPicker(q=""){const el=$("mat-list");if(!el)return;const key=q.trim().toLowerCase();
+ const arr=materialCatalog().filter(e=>!key||e.name.toLowerCase().includes(key)||e.oxides.toLowerCase().includes(key));
+ el.innerHTML=arr.length?arr.map(e=>`<button type="button" class="mat-item" data-name="${esc(e.name)}" onclick="addMaterial(this.dataset.name)"><b>${esc(e.name)}</b><span>${e.oxides?esc(e.oxides):"自訂／未辨識成分"}${e.price!=null?` · NT$${e.price}/kg`:""}${e.used?` · 已用 ${e.used} 支`:""}</span></button>`).join(""):'<p class="mut">找不到這個原料，可按下方「自訂原料」直接加入。</p>'}
+function addMaterial(name){name=(name||"").trim();if(!name)return;
+ const rows=[...document.querySelectorAll("#e-ings .ing")];
+ const existing=rows.find(r=>r.querySelector("input").value.trim()===name);
+ if(existing){existing.querySelectorAll("input")[1].focus();toast("這個原料已在清單，請填份數");return}
+ let row=rows.find(r=>!r.querySelector("input").value.trim());
+ if(!row){$("e-ings").insertAdjacentHTML("beforeend",ingRow());row=$("e-ings").lastElementChild}
+ const inputs=row.querySelectorAll("input");inputs[0].value=name;editDirty=true;inputs[1].focus();inputs[1].select()}
+function addCustomMaterial(){const name=$("mat-search").value.trim();if(!name)return toast("先在搜尋框輸入自訂原料名稱");addMaterial(name)}
+function ingRow(name="",parts="",note=""){return `<div class="ing"><input list="material-names" placeholder="原料名稱（可搜尋）" value="${esc(name)}">
 <input type="number" step="any" placeholder="份數" value="${esc(parts)}">
 <input placeholder="備註" value="${esc(note)}">
 <button onclick="this.parentNode.remove()">✕</button></div>`}
@@ -456,8 +478,14 @@ function openEdit(id){editId=id||null;const g=id?DB.glazes.find(x=>x.id===id):{i
  <div class="row"><div class="grow"><label>氣氛</label><select id="e-atmo">${[["未定","○ 未定"],["氧化","● 氧化"],["還原","◆ 還原"]].map(([a,t])=>`<option value="${a}" ${g.atmosphere===a?'selected':''}>${t}</option>`).join("")}</select></div>
  <div class="grow"><label>燒成溫度</label><input id="e-temp" value="${esc(g.temp||'')}"></div>
  <div class="grow"><label>錐號</label><input id="e-cone" value="${esc(g.cone||'')}"></div></div>
- <label>原料（名稱＋份數）</label><div id="e-ings">${(g.ingredients.length?g.ingredients:[{}]).map(i=>ingRow(i.name,i.parts,i.note)).join("")}</div>
- <button onclick="document.getElementById('e-ings').insertAdjacentHTML('beforeend',ingRow())">＋ 加原料</button>
+ <label>原料（搜尋點選填入，再自己填份數）</label>
+ <div class="mat-picker"><input id="mat-search" placeholder="搜尋原料名稱／成分，例：石英、碳酸銅、SiO2" oninput="renderMaterialPicker(this.value)">
+ <div id="mat-list" class="mat-list"></div>
+ <button type="button" onclick="addCustomMaterial()">＋ 自訂原料（用搜尋框文字）</button>
+ <p class="mut">點上方原料會自動填入下方清單，並跳到份數欄；也可以直接在下方原料名稱欄打字搜尋。碳酸鹽≠氧化物，請照原名選。</p></div>
+ <datalist id="material-names">${materialCatalog().map(e=>`<option value="${esc(e.name)}">${esc(e.oxides)}</option>`).join("")}</datalist>
+ <div id="e-ings">${(g.ingredients.length?g.ingredients:[{}]).map(i=>ingRow(i.name,i.parts,i.note)).join("")}</div>
+ <button onclick="document.getElementById('e-ings').insertAdjacentHTML('beforeend',ingRow())">＋ 加一列空白原料</button>
  <label>效果備註</label><textarea id="e-effect" rows="2">${esc(g.effectNotes||'')}</textarea>
  <label>備註</label><textarea id="e-notes" rows="3">${esc(g.notes||'')}</textarea>
  <label>來源頁標籤</label><input id="e-sourcepage" value="${esc(g.sourcePage||'')}" placeholder="例：第3頁 銅紅">
@@ -467,7 +495,7 @@ function openEdit(id){editId=id||null;const g=id?DB.glazes.find(x=>x.id===id):{i
  <div id="e-thumbs" class="thumbs">${editPhoto.tests.map((src,i)=>`<div><img src="${src}"><button class="mini danger" onclick="editPhoto.tests.splice(${i},1);this.parentNode.remove();editDirty=true">移除</button></div>`).join("")}</div>
  <div class="row" style="margin-top:16px"><button class="gold grow" onclick="saveEdit()">儲存</button></div>
  <p class="mut">碳酸鹽≠氧化物（碳酸銅≠氧化銅），請照紙本原名填，不要合併。</p>`;
- if(history.state?.layer!=="edit")history.pushState({layer:"edit"},"");editDirty=false;$("edit").classList.add("on");$("edit").scrollTop=0;$("edit-body").oninput=()=>editDirty=true}
+ if(history.state?.layer!=="edit")history.pushState({layer:"edit"},"");editDirty=false;$("edit").classList.add("on");$("edit").scrollTop=0;$("edit-body").oninput=()=>editDirty=true;renderMaterialPicker("")}
 function pickPhoto(input,kind){const f=input.files[0];if(!f)return;const img=new Image();
  img.onload=()=>{const c=document.createElement("canvas"),sc=Math.min(1,1400/img.width);
  c.width=img.width*sc;c.height=img.height*sc;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
