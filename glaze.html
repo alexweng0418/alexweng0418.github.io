@@ -49,6 +49,16 @@ h2{font-family:"Noto Serif TC",serif}h3{color:var(--gold)}
 .cardmain{display:flex;gap:12px}.thumb{width:76px;height:76px;object-fit:cover;border-radius:14px;border:1px solid var(--line);flex:none}
 .thumbph{width:76px;height:76px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:26px;font-family:"Noto Serif TC",serif;flex:none}
 .swatch{width:22px;height:22px;border-radius:7px;border:1px solid var(--line);display:inline-block;vertical-align:middle;margin-right:7px}
+.catnav{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:9px 11px;margin:10px 0}
+.catnav-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.catnav-head b{color:var(--gold)}
+.catnav .chips{padding:7px 0 2px}.catgroup{border-top:1px solid var(--line);padding:8px 0 3px;margin-top:7px}
+.catgroup h4{margin:0;color:var(--mut);font-size:13px;letter-spacing:.08em}
+.catgroup .chips{flex-wrap:wrap;overflow:visible}.catcount{opacity:.65;font-size:12px;margin-left:4px}
+.cardleft{width:84px;flex:none;display:flex;flex-direction:column;gap:8px}
+.predcol{display:flex;flex-direction:column;gap:7px;padding:1px 2px}
+.pred{display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}
+.pdot{width:32px;height:32px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.28);box-shadow:inset 0 -7px 12px rgba(0,0,0,.28),inset 0 5px 8px rgba(255,255,255,.18),0 2px 7px rgba(0,0,0,.35)}
+.plab.ox{color:#ffb86b}.plab.red{color:#7dd7ff}.predcap{font-size:10px;color:var(--mut);line-height:1.25}
 .fluxbar{display:flex;height:14px;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
 .fluxbar i{display:block;height:100%}
 .subscore{display:grid;grid-template-columns:86px 1fr 44px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
@@ -59,14 +69,14 @@ h2{font-family:"Noto Serif TC",serif}h3{color:var(--gold)}
 <main>
 <section id="v-home" class="view on">
 <input id="q" placeholder="搜尋名稱 / 編號 / 原料">
-<div class="chips" id="cats"></div>
+<div id="cats"></div>
 <div class="row"><select id="f-atmo" class="grow"><option value="">全部氣氛</option><option value="氧化">● 氧化</option><option value="還原">◆ 還原</option><option value="未定">○ 未定</option></select>
 <select id="f-status" class="grow"><option value="">全部狀態</option><option value="pending">待核對</option><option value="done">已核對</option></select>
 <select id="sort" class="grow"><option value="name">名稱排序</option><option value="score">評分高到低</option><option value="new">建立時間</option></select></div>
 <div class="row" style="margin-top:10px"><button id="view-card" class="on" onclick="listMode='card';render()">卡片</button>
 <button id="view-table" onclick="listMode='table';render()">總表</button>
 <button onclick="go('verify')">來源頁總覽</button><span class="mut" id="result-count"></span></div>
-<div class="row" style="margin-top:8px"><span class="atmo ox"><i></i>氧化</span><span class="atmo red"><i></i>還原</span><span class="atmo und"><i></i>未定</span><span class="mut">點上方氣氛篩選可只看一種</span></div><div id="favzone"></div><div id="list"></div>
+<div class="row" style="margin-top:8px"><span class="atmo ox"><i></i>氧化</span><span class="atmo red"><i></i>還原</span><span class="atmo und"><i></i>未定</span><span class="mut">卡片左下圓色票＝Seger 預測氧化／還原呈色，實際以試燒為準</span></div><div id="favzone"></div><div id="list"></div>
 <div class="row" style="margin-top:14px"><button class="teal grow" onclick="exportExcel()">Excel 匯出</button>
 <button class="gold grow" onclick="openEdit()">＋ 新增釉藥</button></div>
 </section>
@@ -91,7 +101,7 @@ h2{font-family:"Noto Serif TC",serif}h3{color:var(--gold)}
 "use strict";
 const KEY="glaze-app-v1";
 let DB=JSON.parse(localStorage.getItem(KEY)||'{"glazes":[],"prices":{}}');
-let curCat="",curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home";
+let curCat="",catNavOpen=localStorage.getItem("glaze-catnav-open")==="1",curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home";
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function migrate(){DB.glazes.forEach(g=>{g.categories=g.categories||(g.category?[g.category]:[]);g.ingredients=g.ingredients||[];
 g.testPhotos=g.testPhotos||(g.testPhoto?[g.testPhoto]:[]);g.firingLogs=g.firingLogs||[];g.effectNotes=g.effectNotes||"";
@@ -185,17 +195,25 @@ function seger(g){const ox={},unknown=[],contrib={};let tot=0;
  const surface=ratio>10?"偏亮面、流動性較高":ratio<5?"偏霧面、較不流動":"亮霧適中";
  const risks=[];if(u.SiO2>5)risks.push("矽高，注意開片");if(u.Al2O3<.25)risks.push("鋁低，釉易流");if((u.CaO||0)>.7)risks.push("鈣高，可能結晶霧面");
  if((u.BaO||0)>.25)risks.push("鋇含量高，留意鋇溶出，食器使用前先確認");if(alkali>.3)risks.push("鹼含量高，蘇打／鹼類可溶性與開片風險較高");
- const has=k=>!!ox[k];let oxTxt=[],redTxt=[],oxCol="#e8e2d4",redCol="#d8cfc0";
- if(has("CuO")){oxTxt.push("銅氧化偏綠");redTxt.push("銅還原可能銅紅／紫紅");oxCol="#3f9e6b";redCol="#a63d40"}
- if(has("Fe2O3")){oxTxt.push("鐵氧化黃褐／鐵紅");redTxt.push("鐵還原青綠、黑褐或兔毫方向");if(!has("CuO")){oxCol="#b07a3f";redCol="#4a5d4f"}}
- if(has("CoO")){oxTxt.push("鈷藍色強");redTxt.push("鈷仍偏藍");oxCol="#2b4fa2";redCol="#243b78"}
- if(has("Cr2O3")){oxTxt.push("鉻偏綠");redTxt.push("鉻綠較沉");if(!has("CuO")&&!has("CoO")){oxCol="#4c7a4c";redCol="#39543e"}}
- if(has("MnO")){oxTxt.push("錳褐紫");redTxt.push("錳偏褐");if(oxTxt.length===1){oxCol="#8a5a6b";redCol="#6b4a3f"}}
+ const has=k=>!!ox[k];let oxTxt=[],redTxt=[];
+ if(has("CuO")){oxTxt.push("銅氧化偏綠");redTxt.push("銅還原可能銅紅／紫紅")}
+ if(has("Fe2O3")){oxTxt.push("鐵氧化黃褐／鐵紅");redTxt.push("鐵還原青綠、黑褐或兔毫方向");}
+ if(has("CoO")){oxTxt.push("鈷藍色強");redTxt.push("鈷仍偏藍")}
+ if(has("Cr2O3")){oxTxt.push("鉻偏綠");redTxt.push("鉻綠較沉");}
+ if(has("MnO")){oxTxt.push("錳褐紫");redTxt.push("錳偏褐");}
  if(has("NiO")){oxTxt.push("鎳灰綠／褐");redTxt.push("鎳偏灰褐")}
  if(has("SnO2")||has("ZrO2")){oxTxt.push("錫／鋯乳濁增白");redTxt.push("錫／鋯乳濁，銅紅時有助呈色")}
  if(has("TiO2")){oxTxt.push("鈦易結晶、乳濁");redTxt.push("鈦結晶與鐵色變化")}
  if(has("ZnO")){oxTxt.push("鋅助結晶");redTxt.push("鋅結晶，溫度敏感")}
  const unknownColor=unknown.some(n=>/色料|顏料|stain/i.test(n));
+ const mixCol=(base,target,f)=>{f=Math.max(0,Math.min(1,f||0));const a=parseInt(base.slice(1),16),b=parseInt(target.slice(1),16);
+  const r=Math.round(((a>>16)&255)*(1-f)+((b>>16)&255)*f),g=Math.round(((a>>8)&255)*(1-f)+((b>>8)&255)*f),bl=Math.round((a&255)*(1-f)+(b&255)*f);
+  return "#"+[r,g,bl].map(x=>x.toString(16).padStart(2,"0")).join("")};
+ const blend=(base,list)=>list.reduce((c,[target,f])=>mixCol(c,target,f),base);
+ const amt=(k,strength)=>1-Math.exp(-strength*(u[k]||0));
+ const opac=Math.min(.45,((u.SnO2||0)+(u.ZrO2||0))*1.1+(u.TiO2||0)*.45+(u.ZnO||0)*.12);
+ const oxCol=blend("#e8e2d4",[["#b07a3f",amt("Fe2O3",7)],["#3f9e6b",amt("CuO",15)],["#4c7a4c",amt("Cr2O3",22)],["#8a5a6b",amt("MnO",10)],["#77806d",amt("NiO",10)],["#2b4fa2",amt("CoO",42)],["#9aa3ad",unknownColor?.35:0],["#ffffff",opac]]);
+ const redCol=blend("#d8cfc0",[[(u.Fe2O3||0)>.12?"#3f3428":"#667a68",amt("Fe2O3",7)],["#a63d40",amt("CuO",20)],["#39543e",amt("Cr2O3",20)],["#6b4a3f",amt("MnO",9)],["#6f6a5f",amt("NiO",9)],["#243b78",amt("CoO",38)],["#9aa3ad",unknownColor?.35:0],["#ffffff",opac*.75]]);
  if(unknownColor){oxTxt.push("含色料，成分未知無法判斷顏色");redTxt.push("含色料，成分未知無法判斷顏色")}
  if(!oxTxt.length){oxTxt.push("無明顯著色氧化物，偏白／透明方向");redTxt.push("無明顯著色氧化物，偏灰白方向")}
  const colorOx=oxTxt.join("；")+"。",colorRed=redTxt.join("；")+"。";
@@ -212,10 +230,12 @@ function costText(c,prefix=""){if(c.amt!=null)return `${prefix}NT$${c.amt.toFixe
 function atmoBadge(a){a=a||"未定";const cls=a==="氧化"?"ox":a==="還原"?"red":"und";return `<span class="atmo ${cls}"><i></i>${esc(a)}</span>`}
 function grams(g,total){const tot=g.ingredients.reduce((s,i)=>s+(+i.parts||0),0);
  return g.ingredients.map(i=>({...i,g:tot?total*(+i.parts||0)/tot:0}))}
+function predSwatches(s){if(!s)return `<div class="predcol"><div class="pred"><span class="pdot" style="background:#334155"></span><span class="plab ox">●氧化</span></div><div class="pred"><span class="pdot" style="background:#1e293b"></span><span class="plab red">◆還原</span></div><div class="predcap">Seger 無法預測</div></div>`;
+ return `<div class="predcol" aria-label="Seger 預測呈色"><div class="pred" title="氧化預測：${esc(s.colorOx)}"><span class="pdot" style="background:${s.oxCol}"></span><span class="plab ox">●氧化</span></div><div class="pred" title="還原預測：${esc(s.colorRed)}"><span class="pdot" style="background:${s.redCol}"></span><span class="plab red">◆還原</span></div><div class="predcap">Seger 預測</div></div>`}
 function card(g){const s=seger(g),c=cost(g,1000);const top=[...g.ingredients].sort((a,b)=>(+b.parts||0)-(+a.parts||0)).slice(0,3);
  const thumb=(g.testPhotos||[])[0]||g.testPhoto;
  return `<div class="card glaze" onclick="openDetail('${g.id}')"><div class="cardmain">
- ${thumb?`<img class="thumb" src="${thumb}">`:`<div class="thumbph">${esc((g.code||g.name||"釉").slice(0,1))}</div>`}
+ <div class="cardleft">${thumb?`<img class="thumb" src="${thumb}">`:`<div class="thumbph">${esc((g.code||g.name||"釉").slice(0,1))}</div>`}${predSwatches(s)}</div>
  <div class="grow"><div class="row">
  <button class="star ${g.fav?'on':''}" onclick="event.stopPropagation();toggleFav('${g.id}')">${g.fav?'★':'☆'}</button>
  <span class="name">${esc(g.code||g.name)}</span><span>${esc(g.name)}</span><span class="grow"></span>
@@ -235,10 +255,26 @@ function filtered(){const q=$("q").value.trim().toLowerCase(),at=$("f-atmo").val
  if(so==="score")arr.sort((a,b)=>(seger(b)?.score||0)-(seger(a)?.score||0));
  else if(so==="new")arr.sort((a,b)=>b.created-a.created);
  else arr.sort((a,b)=>(a.code+a.name).localeCompare(b.code+b.name,"zh-Hant"));return arr}
+const CAT_GROUPS=[["顏色",["藍色","鈷藍","藍綠","綠色","青瓷","銅紅","紅色","鐵紅","粉紅","橙色","紫色","黃色","白色","灰色","黑色","棕色"]],
+["表面",["光亮","半光","緞面","半霧面","霧面","透明","不透明"]],
+["風格／類型",["志野","天目","結晶","鈞釉","織布釉","兔毫","油滴","開片","縮釉"]],
+["燒成",["氧化","還原","柴燒","鹽釉","蘇打釉"]]];
+function setCat(c){curCat=c;render()}
+function toggleCatNav(){catNavOpen=!catNavOpen;try{localStorage.setItem("glaze-catnav-open",catNavOpen?"1":"0")}catch(e){}render()}
+function renderCats(){const counts={};DB.glazes.forEach(g=>(g.categories||[]).forEach(c=>counts[c]=(counts[c]||0)+1));
+ const cats=Object.keys(counts).sort((a,b)=>a.localeCompare(b,"zh-Hant"));
+ const btn=c=>`<button class="${curCat===c?'on':''}" data-cat="${esc(c)}" onclick="setCat(this.dataset.cat)">${esc(c||"全部")}<span class="catcount">${c?counts[c]||0:DB.glazes.length}</span></button>`;
+ const quick=["",...(cats.includes("範例")?["範例"]:[]),...(curCat&&curCat!=="範例"?[curCat]:[])];
+ let groups="";
+ if(catNavOpen){const used=new Set(["範例"]);
+  groups=CAT_GROUPS.map(([title,list])=>{const present=list.filter(c=>cats.includes(c));present.forEach(c=>used.add(c));
+   return present.length?`<div class="catgroup"><h4>${title}</h4><div class="chips">${present.map(btn).join("")}</div></div>`:""}).join("");
+  const other=cats.filter(c=>!used.has(c));
+  if(other.length)groups+=`<div class="catgroup"><h4>其他</h4><div class="chips">${other.map(btn).join("")}</div></div>`}
+ $("cats").innerHTML=`<div class="catnav"><div class="catnav-head"><b>分類導覽</b><span class="mut">目前：${esc(curCat||"全部")}</span><span class="grow"></span><button class="mini" onclick="toggleCatNav()">${catNavOpen?"收起 ▲":"展開分類 ▼"}</button></div><div class="chips">${quick.map(btn).join("")}</div>${groups}</div>`}
 function render(){const n=DB.glazes.length,done=DB.glazes.filter(g=>g.verified).length;
  $("stats").textContent=`共 ${n} 支 · 待核對 ${n-done} · 已核對 ${done} · 資料只存在這支手機`;
- const cats=[...new Set(DB.glazes.flatMap(g=>g.categories||[]))];
- $("cats").innerHTML=["",...cats].map(c=>`<button class="${curCat===c?'on':''}" onclick="curCat='${esc(c)}';render()">${c||'全部'}</button>`).join("");
+ renderCats();
  const favs=DB.glazes.filter(g=>g.fav);
  $("favzone").innerHTML=favs.length?`<div class="card"><div class="row"><b style="color:var(--gold)">★ 我的最愛</b>
  ${[100,500,1000,4000].map(w=>`<button class="${batch===w?'on':''}" onclick="batch=${w};render()">${w>=1000?w/1000+'kg':w+'g'}</button>`).join("")}<span class="mut">直接配 ${batch}g</span></div>
