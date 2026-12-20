@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>釉藥建檔</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#050b16;--card:#0d1a2e;--card2:#12233d;--line:#24405f;--txt:#eef4ff;--mut:#93a7c4;--gold:#f5b921;--teal:#2ee6c8;--red:#ff6b6b}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans TC",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:20;background:rgba(5,11,22,.96);padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+h1{font-family:"Noto Serif TC",serif;font-size:26px;margin:0}.sub{color:var(--mut);font-size:13px;margin-top:2px}
+main{padding:12px 14px 96px;max-width:760px;margin:auto}
+input,select,textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font-size:16px}
+button{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:9px 14px;font-size:15px;cursor:pointer}
+button.on{border-color:var(--gold);color:var(--gold)}button.gold{background:#3a2a05;border-color:var(--gold);color:var(--gold);font-weight:700}
+button.teal{background:#06332c;border-color:var(--teal);color:var(--teal);font-weight:700}button.danger{color:var(--red);border-color:var(--red)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.chips button{white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+.glaze{cursor:pointer}.glaze:active{border-color:var(--gold)}
+.name{font-family:"Noto Serif TC",serif;font-size:21px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+.badge{font-size:12px;padding:3px 9px;border-radius:999px;background:#3a2a05;color:var(--gold)}
+.badge.ok{background:#06332c;color:var(--teal)}.star{font-size:22px;color:#5b6f8c;background:none;border:0;padding:2px}.star.on{color:var(--gold)}
+.score{color:var(--teal);font-weight:700}nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(5,11,22,.97);border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;color:var(--mut);font-size:14px}nav button.on{color:var(--gold);font-weight:700}
+.view{display:none}.view.on{display:block}
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;padding:14px 14px 60px;display:none}
+.sheet.on{display:block}.sheet .wrap{max-width:760px;margin:auto}
+label{display:block;color:var(--mut);font-size:13px;margin:12px 0 5px}
+.ing{display:flex;gap:8px;margin:7px 0}.ing input:first-child{flex:2}.ing input:nth-child(2){flex:1}
+.big{font-size:22px;font-weight:700}.check{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin:8px 0}
+.check input{width:26px;height:26px;accent-color:var(--teal)}.check.done{opacity:.45;text-decoration:line-through}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+.photo{width:100%;border-radius:16px;border:1px solid var(--line)}
+.zoombox{overflow:hidden;border-radius:16px;border:1px solid var(--line);background:#000}
+.zoombox img{width:100%;display:block;transition:transform .25s}
+.empty{text-align:center;color:var(--mut);padding:48px 16px;line-height:1.8}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:60;background:#123;color:#fff;border:1px solid var(--teal);padding:10px 18px;border-radius:999px;display:none}
+h2{font-family:"Noto Serif TC",serif}h3{color:var(--gold)}
+</style></head><body>
+<header><h1>釉藥建檔</h1><div class="sub" id="stats">資料只存在這支手機</div></header>
+<main>
+<section id="v-home" class="view on">
+<input id="q" placeholder="搜尋名稱 / 編號 / 原料">
+<div class="chips" id="cats"></div>
+<div class="row"><select id="f-atmo" class="grow"><option value="">全部氣氛</option><option>氧化</option><option>還原</option><option>未定</option></select>
+<select id="f-status" class="grow"><option value="">全部狀態</option><option value="pending">待核對</option><option value="done">已核對</option></select>
+<select id="sort" class="grow"><option value="name">名稱排序</option><option value="score">評分高到低</option><option value="new">建立時間</option></select></div>
+<div id="favzone"></div><div id="list"></div>
+<div class="row" style="margin-top:14px"><button class="teal grow" onclick="exportExcel()">Excel 匯出</button>
+<button class="gold grow" onclick="openEdit()">＋ 新增釉藥</button></div>
+</section>
+<section id="v-verify" class="view"><h2>核對模式</h2><div id="verify"></div></section>
+<section id="v-fav" class="view"><h2>★ 我的最愛</h2><div id="favlist"></div></section>
+<section id="v-set" class="view"><h2>設定 · 資料搬家</h2>
+<div class="card"><h3>原料價格（每公斤 NT$）</h3><div id="prices"></div>
+<div class="row"><input id="p-name" placeholder="原料名稱" class="grow"><input id="p-val" type="number" placeholder="價格" style="width:110px"><button class="teal" onclick="addPrice()">加入</button></div></div>
+<div class="card"><h3>備份 / 還原</h3>
+<p class="mut">換手機前先匯出備份檔，新手機匯入還原，資料不遺失。</p>
+<div class="row"><button class="gold grow" onclick="exportBackup()">匯出備份檔</button>
+<button class="teal grow" onclick="document.getElementById('imp').click()">匯入還原</button>
+<input type="file" id="imp" accept=".json,application/json" hidden onchange="importBackup(this)"></div>
+<div class="row" style="margin-top:10px"><button class="teal grow" onclick="exportExcel()">Excel 匯出</button></div></div>
+<div class="card"><h3>說明</h3><p class="mut">固定程式，每個人打開介面與流程都一樣，只換自己的配方資料。照片判讀請回 Muse 聊天確認後，再把結果輸入或匯入這裡。Seger 評分是參考，不能取代試燒。</p></div>
+</section></main>
+<nav><button data-v="home" class="on" onclick="go('home',this)">總表</button><button data-v="verify" onclick="go('verify',this)">核對</button><button data-v="fav" onclick="go('fav',this)">最愛</button><button data-v="set" onclick="go('set',this)">設定</button></nav>
+<div class="sheet" id="detail"><div class="wrap" id="detail-body"></div></div>
+<div class="sheet" id="edit"><div class="wrap" id="edit-body"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const KEY="glaze-app-v1";
+let DB=JSON.parse(localStorage.getItem(KEY)||'{"glazes":[],"prices":{}}');
+let curCat="",curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000;
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(DB));render()}
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+function go(v,btn){document.querySelectorAll(".view").forEach(e=>e.classList.remove("on"));$("v-"+v).classList.add("on");
+document.querySelectorAll("nav button").forEach(e=>e.classList.toggle("on",e.dataset.v===v));window.scrollTo(0,0);render()}
+// ---- Seger: material -> [molar mass, {oxide: moles per mole material}] (approx. typical analyses)
+const MAT={
+"石英":[60.1,{SiO2:1}],"矽石":[60.1,{SiO2:1}],"氧化鋁":[102,{Al2O3:1}],
+"鉀長石":[278,{K2O:.5,Al2O3:.5,SiO2:3}],"鈉長石":[262,{Na2O:.5,Al2O3:.5,SiO2:3}],
+"霞石正長石":[270,{K2O:.25,Na2O:.75,Al2O3:1,SiO2:2.2}],"釜戶長石":[270,{K2O:.3,Na2O:.2,Al2O3:.5,SiO2:3}],
+"日化長石":[270,{K2O:.3,Na2O:.2,Al2O3:.5,SiO2:3}],"鋰輝石":[186,{Li2O:.5,Al2O3:.5,SiO2:2}],
+"碳酸鈣":[100,{CaO:1}],"石灰":[56,{CaO:1}],"矽灰石":[116,{CaO:1,SiO2:1}],
+"白雲石":[184,{CaO:1,MgO:1}],"碳酸鎂":[84,{MgO:1}],"氧化鎂":[40,{MgO:1}],"滑石":[379,{MgO:3,SiO2:4}],
+"碳酸鋇":[197,{BaO:1}],"碳酸鍶":[148,{SrO:1}],"碳酸鈉":[106,{Na2O:1}],"蘇打":[106,{Na2O:1}],
+"碳酸鉀":[138,{K2O:1}],"碳酸鋰":[74,{Li2O:1}],"硼砂":[382,{Na2O:1,B2O3:2}],"硼酸":[62,{B2O3:.5}],
+"氧化鋅":[81,{ZnO:1}],"骨灰":[310,{CaO:3,P2O5:1}],"磷酸鈣":[310,{CaO:3,P2O5:1}],
+"美國高嶺土":[258,{Al2O3:1,SiO2:2}],"高嶺土":[258,{Al2O3:1,SiO2:2}],"陶土":[258,{Al2O3:.9,SiO2:2.1}],
+"球狀黏土":[258,{Al2O3:.9,SiO2:2.1}],"蛙目土":[260,{Al2O3:1,SiO2:2.2}],"馬來土":[258,{Al2O3:1,SiO2:2}],
+"瓷土":[258,{Al2O3:1,SiO2:2}],"魚池土":[260,{Al2O3:.8,SiO2:2.2,Fe2O3:.03}],
+"氧化鐵":[160,{Fe2O3:1}],"赤元鐵":[160,{Fe2O3:1}],"氧化銅":[80,{CuO:1}],"碳酸銅":[124,{CuO:1}],
+"氧化鈷":[75,{CoO:1}],"碳酸鈷":[119,{CoO:1}],"氧化錳":[71,{MnO:1}],"碳酸錳":[115,{MnO:1}],
+"氧化鈦":[80,{TiO2:1}],"金紅石":[80,{TiO2:1}],"氧化錫":[151,{SnO2:1}],"矽酸鋯":[183,{ZrO2:1,SiO2:1}],
+"氧化鋯":[123,{ZrO2:1}],"氧化鉻":[152,{Cr2O3:1}],"氧化鎳":[75,{NiO:1}],"冰晶石":[210,{Na2O:1.5,Al2O3:.5}]};
+const FLUX=["K2O","Na2O","Li2O","CaO","MgO","BaO","SrO","ZnO"];
+function seger(g){const ox={},unknown=[];let tot=0;
+ for(const i of g.ingredients){tot+=+i.parts||0;const m=MAT[i.name.trim()];
+  if(!m){unknown.push(i.name);continue}const mol=(+i.parts||0)/m[0];
+  for(const k in m[1])ox[k]=(ox[k]||0)+mol*m[1][k]}
+ const flux=FLUX.reduce((s,k)=>s+(ox[k]||0),0);if(!flux||!tot)return null;
+ const u={};for(const k in ox)u[k]=ox[k]/flux;
+ const ratio=u.Al2O3?u.SiO2/u.Al2O3:0;
+ let score=50;
+ if(u.SiO2>=2.5&&u.SiO2<=5)score+=18;else if(u.SiO2>=2&&u.SiO2<=6)score+=8;else score-=10;
+ if(ratio>=6&&ratio<=11)score+=18;else if(ratio>=4&&ratio<=14)score+=8;else score-=8;
+ if(u.Al2O3>=.25&&u.Al2O3<=.6)score+=10;else score-=5;
+ if((u.B2O3||0)>.3)score-=4; if(unknown.length)score-=Math.min(15,unknown.length*5);
+ score=Math.max(0,Math.min(100,Math.round(score)));
+ const surface=ratio>10?"偏亮面、流動性較高":ratio<5?"偏霧面、較不流動":"亮霧適中";
+ const risks=[];if(u.SiO2>5)risks.push("矽高，注意開片");if(u.Al2O3<.25)risks.push("鋁低，釉易流");if((u.CaO||0)>.7)risks.push("鈣高，可能結晶霧面");
+ const color=(ox.CuO?"銅：氧化偏綠、還原可能銅紅。":"")+(ox.Fe2O3?"鐵：氧化黃褐、還原青綠/兔毫方向。":"")+(ox.CoO?"鈷：藍色強。":"");
+ return{u,ratio,score,surface,risks,color,unknown}}
+function cost(g,grams){const tot=g.ingredients.reduce((s,i)=>s+(+i.parts||0),0);if(!tot)return{amt:null,missing:[]};
+ let amt=0;const missing=[];for(const i of g.ingredients){const p=DB.prices[i.name.trim()];
+  if(p==null){missing.push(i.name)}else amt+=grams*(+i.parts/tot)/1000*p}
+ return{amt:missing.length?null:amt,missing}}
+function grams(g,total){const tot=g.ingredients.reduce((s,i)=>s+(+i.parts||0),0);
+ return g.ingredients.map(i=>({...i,g:tot?total*(+i.parts||0)/tot:0}))}
+function card(g){const s=seger(g),c=cost(g,1000);
+ return `<div class="card glaze" onclick="openDetail('${g.id}')"><div class="row">
+ <button class="star ${g.fav?'on':''}" onclick="event.stopPropagation();toggleFav('${g.id}')">${g.fav?'★':'☆'}</button>
+ <span class="name">${esc(g.code||g.name)}</span><span>${esc(g.name)}</span><span class="grow"></span>
+ <span class="badge ${g.verified?'ok':''}">${g.verified?'已核對':'待核對'}</span></div>
+ <div class="row mut"><span>${esc((g.categories||[]).join('、'))}</span><span>${esc(g.atmosphere||'')}</span>
+ <span class="score">${s?'評分 '+s.score:'評分 —'}</span><span>${c.amt!=null?'1kg 成本 NT$'+c.amt.toFixed(1):'成本未定價'}</span></div></div>`}
+function toggleFav(id){const g=DB.glazes.find(x=>x.id===id);g.fav=!g.fav;save()}
+function filtered(){const q=$("q").value.trim(),at=$("f-atmo").value,st=$("f-status").value;
+ let arr=DB.glazes.filter(g=>(!curCat||(g.categories||[]).includes(curCat))&&(!at||g.atmosphere===at)
+ &&(!st||(st==="done")===!!g.verified)
+ &&(!q||[g.code,g.name,(g.categories||[]).join(),g.ingredients.map(i=>i.name).join()].join().includes(q)));
+ const so=$("sort").value;
+ if(so==="score")arr.sort((a,b)=>(seger(b)?.score||0)-(seger(a)?.score||0));
+ else if(so==="new")arr.sort((a,b)=>b.created-a.created);
+ else arr.sort((a,b)=>(a.code+a.name).localeCompare(b.code+b.name,"zh-Hant"));return arr}
+function render(){const n=DB.glazes.length,done=DB.glazes.filter(g=>g.verified).length;
+ $("stats").textContent=`共 ${n} 支 · 待核對 ${n-done} · 已核對 ${done} · 資料只存在這支手機`;
+ const cats=[...new Set(DB.glazes.flatMap(g=>g.categories||[]))];
+ $("cats").innerHTML=["",...cats].map(c=>`<button class="${curCat===c?'on':''}" onclick="curCat='${esc(c)}';render()">${c||'全部'}</button>`).join("");
+ const favs=DB.glazes.filter(g=>g.fav);
+ $("favzone").innerHTML=favs.length?`<div class="card"><div class="row"><b style="color:var(--gold)">★ 我的最愛</b>
+ ${[100,500,1000,4000].map(w=>`<button onclick="batch=${w};toast('直接配 ${w>=1000?w/1000+'kg':w+'g'}，點最愛釉藥看克數')">${w>=1000?w/1000+'kg':w+'g'}</button>`).join("")}<span class="mut">直接配</span></div>
+ ${favs.map(card).join("")}</div>`:"";
+ const arr=filtered();
+ $("list").innerHTML=arr.length?arr.map(card).join(""):`<div class="empty">還沒有釉藥資料<br>按「＋ 新增釉藥」建立第一支，<br>或到設定匯入備份還原。</div>`;
+ $("favlist").innerHTML=favs.length?favs.map(card).join(""):`<div class="empty">尚未收藏。點卡片上的 ☆ 打星。</div>`;
+ renderPrices();renderVerify()}
+["q","f-atmo","f-status","sort"].forEach(id=>$(id).addEventListener("input",render));
+function openDetail(id){curId=id;const g=DB.glazes.find(x=>x.id===id);if(!g)return;
+ const s=seger(g),rows=grams(g,batch),c=cost(g,batch);
+ $("detail-body").innerHTML=`<div class="row"><button onclick="closeSheet('detail')">← 返回</button><span class="grow"></span>
+ <button class="star ${g.fav?'on':''}" onclick="toggleFav('${g.id}');openDetail('${g.id}')">${g.fav?'★':'☆'}</button>
+ <button onclick="openEdit('${g.id}')">編輯</button><button onclick="copyGlaze('${g.id}')">複製副本</button>
+ <button class="danger" onclick="delGlaze('${g.id}')">刪除</button></div>
+ <h2>${esc(g.code)} ${esc(g.name)}</h2>
+ <p class="mut">${esc((g.categories||[]).join('、'))} · 氣氛 ${esc(g.atmosphere||'未定')} · 溫度 ${esc(g.temp||'—')} · 錐號 ${esc(g.cone||'—')} · ${g.verified?'已核對':'待核對'}</p>
+ ${g.testPhoto?`<img class="photo" src="${g.testPhoto}">`:""}
+ ${g.notes?`<div class="card">${esc(g.notes)}</div>`:""}
+ <div class="card"><h3>配釉克數</h3><div class="row">${[100,500,1000,4000].map(w=>`<button class="${batch===w?'on':''}" onclick="batch=${w};openDetail('${g.id}')">${w>=1000?w/1000+'kg':w+'g'}</button>`).join("")}
+ <input type="number" value="${batch}" style="width:110px" onchange="batch=+this.value||1000;openDetail('${g.id}')"><span class="mut">克</span></div>
+ ${rows.map((r,i)=>`<label class="check" id="ck${i}"><input type="checkbox" onchange="document.getElementById('ck${i}').classList.toggle('done',this.checked)">
+ <span class="grow big">${esc(r.name)}</span><span class="big">${r.g.toFixed(1)} g</span></label>`).join("")}
+ ${rows.some(r=>r.g>0&&r.g<1)?'<p class="mut">有微量原料小於 1g，建議改配大批較準。</p>':""}
+ <p>${c.amt!=null?`成本約 NT$${c.amt.toFixed(1)}`:`成本未定價：${esc(c.missing.join('、'))} <button onclick="closeSheet('detail');go('set')">去填價</button>`}</p>
+ <button class="teal" onclick="copyRecipe('${g.id}')">複製配方文字</button></div>
+ <div class="card"><h3>Seger 分析 ${s?`<span class="score">${s.score} 分</span>`:""}</h3>
+ ${s?`<p>${s.surface}。SiO₂/Al₂O₃ = ${s.ratio.toFixed(2)}。${esc(s.risks.join('；'))}</p><p class="mut">${esc(s.color)}</p>
+ ${s.unknown.length?`<p class="mut">未辨識原料（未計入）：${esc(s.unknown.join('、'))}</p>`:""}
+ <details><summary>Seger 細節（助熔劑 = 1）</summary><table>${Object.entries(s.u).sort().map(([k,v])=>`<tr><td>${k}</td><td>${v.toFixed(3)}</td></tr>`).join("")}</table></details>
+ <p class="mut">評分是參考，不能取代試燒。氧化／還原呈色以實際燒成為準。</p>`
+ :"<p class='mut'>原料不足或未辨識，無法計算 Seger。</p>"}</div>
+ ${g.sourcePhoto?`<div class="card"><h3>來源紙本頁</h3><img class="photo" src="${g.sourcePhoto}"></div>`:""}`;
+ $("detail").classList.add("on");$("detail").scrollTop=0}
+function closeSheet(id){$(id).classList.remove("on");render()}
+function copyRecipe(id){const g=DB.glazes.find(x=>x.id===id);
+ const txt=`${g.code} ${g.name}（${batch}g）\n`+grams(g,batch).map(r=>`${r.name} ${r.g.toFixed(1)}g`).join("\n");
+ navigator.clipboard?.writeText(txt).then(()=>toast("配方已複製"))}
+function copyGlaze(id){const g=JSON.parse(JSON.stringify(DB.glazes.find(x=>x.id===id)));
+ g.id=Date.now()+"",g.code=(g.code||"")+" 副本",g.verified=false,g.created=Date.now();DB.glazes.push(g);save();toast("已複製副本")}
+function delGlaze(id){if(!confirm("確定刪除這支釉？"))return;DB.glazes=DB.glazes.filter(g=>g.id!==id);closeSheet("detail");save()}
+let editPhoto={source:"",test:""};
+function ingRow(name="",parts=""){return `<div class="ing"><input placeholder="原料名稱" value="${esc(name)}">
+<input type="number" step="any" placeholder="份數" value="${esc(parts)}">
+<button onclick="this.parentNode.remove()">✕</button></div>`}
+function openEdit(id){editId=id||null;const g=id?DB.glazes.find(x=>x.id===id):{ingredients:[{}]};
+ editPhoto={source:g.sourcePhoto||"",test:g.testPhoto||""};
+ $("edit-body").innerHTML=`<div class="row"><button onclick="closeSheet('edit')">← 返回</button><h2 class="grow">${id?'編輯':'新增'}釉藥</h2></div>
+ <label>編號</label><input id="e-code" value="${esc(g.code||'')}">
+ <label>名稱</label><input id="e-name" value="${esc(g.name||'')}">
+ <label>分類（逗號分隔，可多個）</label><input id="e-cats" value="${esc((g.categories||[]).join(','))}">
+ <div class="row"><div class="grow"><label>氣氛</label><select id="e-atmo">${["未定","氧化","還原"].map(a=>`<option ${g.atmosphere===a?'selected':''}>${a}</option>`).join("")}</select></div>
+ <div class="grow"><label>燒成溫度</label><input id="e-temp" value="${esc(g.temp||'')}"></div>
+ <div class="grow"><label>錐號</label><input id="e-cone" value="${esc(g.cone||'')}"></div></div>
+ <label>原料（名稱＋份數）</label><div id="e-ings">${(g.ingredients.length?g.ingredients:[{}]).map(i=>ingRow(i.name,i.parts)).join("")}</div>
+ <button onclick="document.getElementById('e-ings').insertAdjacentHTML('beforeend',ingRow())">＋ 加原料</button>
+ <label>備註</label><textarea id="e-notes" rows="3">${esc(g.notes||'')}</textarea>
+ <label>來源紙本照片（核對用）</label><input type="file" accept="image/*" onchange="pickPhoto(this,'source')">
+ <label>試片照片</label><input type="file" accept="image/*" onchange="pickPhoto(this,'test')">
+ <label class="check"><input type="checkbox" id="e-verified" ${g.verified?'checked':''}><span>已核對</span></label>
+ <div class="row" style="margin-top:16px"><button class="gold grow" onclick="saveEdit()">儲存</button></div>
+ <p class="mut">碳酸鹽≠氧化物（碳酸銅≠氧化銅），請照紙本原名填，不要合併。</p>`;
+ $("edit").classList.add("on");$("edit").scrollTop=0}
+function pickPhoto(input,kind){const f=input.files[0];if(!f)return;const img=new Image();
+ img.onload=()=>{const c=document.createElement("canvas"),sc=Math.min(1,1400/img.width);
+ c.width=img.width*sc;c.height=img.height*sc;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+ editPhoto[kind]=c.toDataURL("image/jpeg",.82);toast("照片已加入，記得儲存")};
+ img.src=URL.createObjectURL(f)}
+function saveEdit(){const ings=[...document.querySelectorAll("#e-ings .ing")].map(r=>{
+ const[a,b]=r.querySelectorAll("input");return{name:a.value.trim(),parts:parseFloat(b.value)||0}}).filter(i=>i.name);
+ const names=ings.map(i=>i.name);
+ if(new Set(names).size!==names.length)return toast("原料重複，請檢查");
+ if(!$("e-name").value.trim()&&!$("e-code").value.trim())return toast("編號或名稱至少填一個");
+ const data={code:$("e-code").value.trim(),name:$("e-name").value.trim(),
+ categories:$("e-cats").value.split(/[,，、]/).map(s=>s.trim()).filter(Boolean),
+ atmosphere:$("e-atmo").value,temp:$("e-temp").value.trim(),cone:$("e-cone").value.trim(),
+ ingredients:ings,notes:$("e-notes").value.trim(),verified:$("e-verified").checked,
+ sourcePhoto:editPhoto.source,testPhoto:editPhoto.test};
+ if(editId)Object.assign(DB.glazes.find(g=>g.id===editId),data);
+ else DB.glazes.push({id:Date.now()+"",fav:false,created:Date.now(),...data});
+ closeSheet("edit");save();toast("已儲存")}
+function renderVerify(){const pend=DB.glazes.filter(g=>!g.verified),done=DB.glazes.length-pend.length;
+ if(!pend.length){$("verify").innerHTML=`<div class="empty">全部核對完成（${done}/${DB.glazes.length}）</div>`;return}
+ verifyIdx=Math.min(verifyIdx,pend.length-1);const g=pend[verifyIdx];
+ const tf=zoomMode==="left"?"transform:scale(2);transform-origin:left center":
+ zoomMode==="right"?"transform:scale(2);transform-origin:right center":"";
+ $("verify").innerHTML=`<p class="mut">進度 已核對 ${done}/${DB.glazes.length} · 待核對第 ${verifyIdx+1}/${pend.length} 支</p>
+ <h3>${esc(g.code)} ${esc(g.name)}</h3>
+ ${g.sourcePhoto?`<div class="row">${[["full","全圖"],["left","左半放大"],["right","右半放大"]].map(([m,t])=>
+ `<button class="${zoomMode===m?'on':''}" onclick="zoomMode='${m}';renderVerify()">${t}</button>`).join("")}</div>
+ <div class="zoombox" style="margin:10px 0"><img src="${g.sourcePhoto}" style="${tf}"></div>`
+ :'<p class="mut">這支沒有來源紙本照片，可在編輯裡補上。</p>'}
+ <div class="card"><table><tr><th>原料</th><th>份數</th></tr>
+ ${g.ingredients.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.parts}</td></tr>`).join("")}</table>
+ <p class="mut">分類 ${esc((g.categories||[]).join('、'))} · 氣氛 ${esc(g.atmosphere||'未定')} · 溫度 ${esc(g.temp||'—')}</p></div>
+ <div class="row"><button class="grow" onclick="verifyIdx=(verifyIdx+1)%${pend.length};renderVerify()">跳過</button>
+ <button class="grow" onclick="openEdit('${g.id}')">編輯修正</button>
+ <button class="gold grow" onclick="markVerified('${g.id}')">核對無誤，下一支</button></div>`}
+function markVerified(id){DB.glazes.find(g=>g.id===id).verified=true;save();toast("已標已核對")}
+function renderPrices(){const el=$("prices");if(!el)return;
+ const ks=Object.keys(DB.prices);
+ el.innerHTML=ks.length?`<table>${ks.map(k=>`<tr><td>${esc(k)}</td><td>NT$${DB.prices[k]}/kg</td>
+ <td><button onclick="delete DB.prices['${esc(k)}'];save()">刪</button></td></tr>`).join("")}</table>`
+ :'<p class="mut">尚未填任何原料價格，成本會顯示未定價。</p>'}
+function addPrice(){const n=$("p-name").value.trim(),v=parseFloat($("p-val").value);
+ if(!n||!(v>=0))return toast("請填原料名稱與價格");DB.prices[n]=v;$("p-name").value=$("p-val").value="";save()}
+function download(name,content,type){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function exportBackup(){download("釉藥建檔備份.json",JSON.stringify(DB,null,2),"application/json");toast("備份已匯出")}
+function importBackup(input){const f=input.files[0];if(!f)return;f.text().then(t=>{try{
+ const d=JSON.parse(t);if(!Array.isArray(d.glazes))throw 0;
+ if(!confirm(`匯入 ${d.glazes.length} 支釉，將取代目前資料，確定？`))return;
+ DB={glazes:d.glazes,prices:d.prices||{}};save();toast("匯入完成")}catch(e){toast("檔案格式不對，匯入失敗")}})}
+function exportExcel(){const rows=[["編號","名稱","分類","氣氛","溫度","錐號","核對狀態","評分","1kg成本","原料(份數)","備註"]];
+ for(const g of DB.glazes){const s=seger(g),c=cost(g,1000);
+ rows.push([g.code,g.name,(g.categories||[]).join("、"),g.atmosphere,g.temp,g.cone,g.verified?"已核對":"待核對",
+ s?s.score:"",c.amt!=null?c.amt.toFixed(1):"未定價",
+ g.ingredients.map(i=>`${i.name}:${i.parts}`).join("；"),g.notes||""])}
+ const csv="\ufeff"+rows.map(r=>r.map(x=>`"${String(x??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+ download("釉藥建檔.csv",csv,"text/csv;charset=utf-8");toast("Excel 檔已匯出（CSV）")}
+render();
+</script>
+</body></html>
