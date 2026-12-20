@@ -392,7 +392,7 @@ details.faq>summary{font-size:18px}details.faq p,details.faq li{font-size:17px}
 <details class="faq"><summary>有備份功能嗎？</summary><p>有。上面「備份 / 還原 → 匯出備份檔」會下載一個備份檔，建議定期匯出、存在自己找得到的地方。換手機或資料不見時，在新手機按「匯入還原」選備份檔即可。匯入前會先顯示預覽（新增幾支、跳過幾支），確認後才寫入，不會直接覆蓋舊資料。</p></details>
 <details class="faq"><summary>自己新增的配方，會有 Seger（塞格式）分析嗎？</summary><p>會。只要原料名稱是系統認得的，新增的配方一樣會算 Seger 分析、評分、氧化／還原呈色預測和建議燒成溫度。如果原料名稱打錯、或是不常見的原料，詳情裡會寫「未辨識原料（未計入）」，那幾種就不會算進去，分析會比較不準。碳酸鹽和氧化物是不同原料（例如碳酸銅≠氧化銅），照原名填，不要互換。色料成分未知，顏色預測會標明無法判斷，這是正常的。</p></details>
 <details class="faq"><summary>字會不會太小？</summary><p>這一版特別把操作和資訊的字放大，釉名小一點不搶畫面，試片圖、Cone 溫度、氧化／還原色票一眼看得到，長輩看不吃力。</p></details>
-<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-cardclean，看到這個版本就是新的。</p></details>
+<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-ingflow，看到這個版本就是新的。</p></details>
 <p class="mut" id="storage-info"></p></div>
 </section></main>
 <nav><button data-v="home" class="on" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>總表</span></button><button data-v="verify" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>核對</span></button><button data-v="fav" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 9.5l5.2-.7z"/></svg><span>最愛</span></button><button data-v="set" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>設定</span></button></nav>
@@ -405,7 +405,7 @@ details.faq>summary{font-size:18px}details.faq p,details.faq li{font-size:17px}
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.21-cardclean";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.21-ingflow";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
 let curCat="",catNavOpen=false,curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home";
@@ -1028,9 +1028,27 @@ function addMaterial(name){name=(name||"").trim();if(!name)return;
  if(!row){$("e-ings").insertAdjacentHTML("beforeend",ingRow());row=$("e-ings").lastElementChild}
  const inputs=row.querySelectorAll("input");inputs[0].value=name;editDirty=true;inputs[1].focus();inputs[1].select()}
 function addCustomMaterial(){const name=$("mat-search").value.trim();if(!name)return toast("先在搜尋框輸入自訂原料名稱");addMaterial(name)}
-function ingRow(name="",parts="",note=""){return `<div class="ing"><input class="ing-name" list="material-names" placeholder="原料名稱（可搜尋）" aria-label="原料名稱" value="${esc(name)}">
-<input class="ing-parts" type="number" step="any" min="0" inputmode="decimal" placeholder="份數" aria-label="份數（須大於 0）" value="${esc(parts)}">
+function ingRow(name="",parts="",note=""){return `<div class="ing"><input class="ing-name" list="material-names" placeholder="原料名稱（可搜尋）" aria-label="原料名稱" autocomplete="off" enterkeyhint="next" value="${esc(name)}">
+<input class="ing-parts" type="number" step="any" min="0" inputmode="decimal" placeholder="份數" aria-label="份數（須大於 0）" autocomplete="off" enterkeyhint="next" value="${esc(parts)}">
 <button data-action="remove-ing" aria-label="刪除原料">✕</button></div>`}
+// 原料連續填寫：填完一列按 Enter／鍵盤「下一項」，原地自動新增下一列並聚焦，不跳回上方搜尋、不中途儲存；
+// 全部填完才按最下方「儲存」一次寫入。空白列儲存時會自動略過。
+function focusIngInput(input){if(!input)return;
+ try{input.focus({preventScroll:true})}catch(e){input.focus()}
+ try{input.scrollIntoView({block:"nearest"})}catch(e){}}
+function ensureNextIngRow(row,focusNext){
+ let next=row.nextElementSibling;
+ if(!next||!next.classList.contains("ing")){
+  row.insertAdjacentHTML("afterend",ingRow());next=row.nextElementSibling;editDirty=true}
+ if(focusNext)focusIngInput(next.querySelector(".ing-name"));
+ return next}
+function ingRowComplete(row){const[a,b]=row.querySelectorAll("input");
+ const p=parseFloat(b.value);return!!a.value.trim()&&Number.isFinite(p)&&p>0}
+function advanceIngRow(row){const[a,b]=row.querySelectorAll("input");
+ if(!a.value.trim()){toast("先填原料名稱");focusIngInput(a);return}
+ const p=parseFloat(b.value);
+ if(!Number.isFinite(p)||p<=0){toast(`原料「${a.value.trim()}」份數必須大於 0`);focusIngInput(b);b.select&&b.select();return}
+ ensureNextIngRow(row,true)}
 function openEdit(id){editId=id||null;const g=id?DB.glazes.find(x=>x.id===id):{ingredients:[{}]};
  if($("detail").classList.contains("on"))detailScroll=$("detail").scrollTop;
  editPhoto={source:safeImgSrc(g.sourcePhoto)?{pid:uid(),src:safeImgSrc(g.sourcePhoto),name:"已存來源照片"}:null,
@@ -1042,11 +1060,11 @@ function openEdit(id){editId=id||null;const g=id?DB.glazes.find(x=>x.id===id):{i
  <div class="row"><div class="grow"><label>氣氛</label><select id="e-atmo">${[["未定","○ 未定"],["氧化","◎ 氧化"],["還原","◐ 還原"]].map(([a,t])=>`<option value="${a}" ${g.atmosphere===a?'selected':''}>${t}</option>`).join("")}</select></div>
  <div class="grow"><label>燒成溫度（選項）</label><select id="e-temp" data-change="sync-tempcone" data-prefix="e" data-src="temp">${tempOptions(g.temp||'')}</select></div>
  <div class="grow"><label>錐號（選項）</label><select id="e-cone" data-change="sync-tempcone" data-prefix="e" data-src="cone">${coneOptions(g.cone||'')}</select></div></div><p class="mut" id="e-temp-hint"></p>
- <label>原料（搜尋點選填入，再自己填份數）</label>
+ <label>原料（連續填：填完份數按 Enter 自動下一列）</label>
  <div class="mat-picker"><input id="mat-search" placeholder="搜尋原料名稱／成分，例：石英、碳酸銅、SiO2" data-input="mat-search" aria-label="搜尋原料">
  <div id="mat-list" class="mat-list"></div>
  <button type="button" data-action="mat-custom">＋ 自訂原料（用搜尋框文字）</button>
- <p class="mut">點上方原料會自動填入下方清單，並跳到份數欄；也可以直接在下方原料名稱欄打字搜尋。碳酸鹽≠氧化物，請照原名選。</p></div>
+ <p class="mut">點上方原料會自動填入下方清單，並跳到份數欄；填完份數按鍵盤 Enter／下一項，會原地自動新增下一列接著填，不用滑回上面。也可以直接在下方原料名稱欄打字搜尋。全部填完再按最下方「儲存」，中途不會儲存。碳酸鹽≠氧化物，請照原名選。</p></div>
  <datalist id="material-names">${materialCatalog().map(e=>`<option value="${esc(e.name)}">${esc(e.oxides)}</option>`).join("")}</datalist>
  <div id="e-ings">${(g.ingredients.length?g.ingredients:[{}]).map(i=>ingRow(i.name,i.parts,i.note)).join("")}</div>
  <button data-action="add-ing-row">＋ 加一列空白原料</button>
@@ -1279,8 +1297,11 @@ document.addEventListener("click",e=>{
   case "add-log":addLog(id);break;
   case "mat-add":addMaterial(el.dataset.name);break;
   case "mat-custom":addCustomMaterial();break;
-  case "add-ing-row":$("e-ings").insertAdjacentHTML("beforeend",ingRow());editDirty=true;break;
-  case "remove-ing":el.parentNode.remove();editDirty=true;break;
+  case "add-ing-row":{$("e-ings").insertAdjacentHTML("beforeend",ingRow());editDirty=true;focusIngInput($("e-ings").lastElementChild.querySelector(".ing-name"));break}
+  case "remove-ing":{const row=el.parentNode,next=row.nextElementSibling,prev=row.previousElementSibling;row.remove();editDirty=true;
+    if(!$("e-ings").querySelector(".ing"))$("e-ings").insertAdjacentHTML("beforeend",ingRow());
+    const target=(next&&next.classList.contains("ing"))?next:(prev&&prev.classList.contains("ing"))?prev:$("e-ings").querySelector(".ing");
+    if(target)focusIngInput(target.querySelector(".ing-name"));break}
   case "remove-test-photo":
    editPhoto.tests=editPhoto.tests.filter(p=>p.pid!==el.dataset.pid);editDirty=true;renderEditPhotos();break;
   case "remove-source-photo":editPhoto.source=null;editDirty=true;renderEditPhotos();break;
@@ -1341,8 +1362,21 @@ document.addEventListener("change",e=>{
 document.addEventListener("input",e=>{
  const el=e.target;clearInvalid(el);
  if(el.dataset&&el.dataset.input==="mat-search")renderMaterialPicker(el.value)});
+document.addEventListener("change",e=>{
+ const el=e.target;
+ if(el.classList&&el.classList.contains("ing-parts")){
+  const row=el.closest(".ing");
+  if(row&&ingRowComplete(row)&&!row.nextElementSibling)ensureNextIngRow(row,false)}},true);
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&$("modal").classList.contains("on")){closeModal();return}
+ if(e.key==="Enter"&&e.target.classList){
+  if(e.target.classList.contains("ing-name")){e.preventDefault();
+   const row=e.target.closest(".ing");if(row)focusIngInput(row.querySelector(".ing-parts"));return}
+  if(e.target.classList.contains("ing-parts")){e.preventDefault();
+   const row=e.target.closest(".ing");if(row)advanceIngRow(row);return}
+  if(e.target.id==="mat-search"){e.preventDefault();
+   const first=document.querySelector("#mat-list .mat-item");
+   if(first)addMaterial(first.dataset.name);else addCustomMaterial();return}}
  if(e.key!=="Enter"&&e.key!==" ")return;
  const el=e.target.closest?e.target.closest("[data-action='open-detail']"):null;
  if(el&&e.target===el){e.preventDefault();openDetail(el.dataset.id)}});
