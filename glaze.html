@@ -26,7 +26,7 @@ nav button{flex:1;border:0;background:none;color:var(--mut);font-size:14px}nav b
 .sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;padding:14px 14px 60px;display:none}
 .sheet.on{display:block}.sheet .wrap{max-width:760px;margin:auto}
 label{display:block;color:var(--mut);font-size:13px;margin:12px 0 5px}
-.ing{display:flex;gap:8px;margin:7px 0}.ing input:first-child{flex:2}.ing input:nth-child(2){flex:1}
+.ing{display:flex;gap:8px;margin:7px 0}.ing input{min-width:0}.ing input:first-child{flex:1 1 auto}.ing input:nth-child(2){flex:0 0 96px;text-align:center}.ing button{flex:0 0 auto}
 .mat-picker{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:6px 0 10px}
 .mat-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:260px;overflow-y:auto;margin:10px 0;padding-right:2px}
 .mat-item{text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:12px;padding:9px 10px;line-height:1.35}
@@ -466,9 +466,8 @@ function addMaterial(name){name=(name||"").trim();if(!name)return;
  const inputs=row.querySelectorAll("input");inputs[0].value=name;editDirty=true;inputs[1].focus();inputs[1].select()}
 function addCustomMaterial(){const name=$("mat-search").value.trim();if(!name)return toast("先在搜尋框輸入自訂原料名稱");addMaterial(name)}
 function ingRow(name="",parts="",note=""){return `<div class="ing"><input list="material-names" placeholder="原料名稱（可搜尋）" value="${esc(name)}">
-<input type="number" step="any" placeholder="份數" value="${esc(parts)}">
-<input placeholder="備註" value="${esc(note)}">
-<button onclick="this.parentNode.remove()">✕</button></div>`}
+<input type="number" step="any" inputmode="decimal" placeholder="份數" aria-label="份數" value="${esc(parts)}">
+<button onclick="this.parentNode.remove()" aria-label="刪除原料">✕</button></div>`}
 function openEdit(id){editId=id||null;const g=id?DB.glazes.find(x=>x.id===id):{ingredients:[{}]};
  editPhoto={source:g.sourcePhoto||"",test:g.testPhoto||"",tests:[...(g.testPhotos||[])]};
  $("edit-body").innerHTML=`<div class="row"><button onclick="closeEdit()">← 返回</button><h2 class="grow">${id?'編輯':'新增'}釉藥</h2></div>
@@ -508,7 +507,7 @@ function pickPhotos(input){[...input.files].forEach(f=>{const img=new Image();
  img.src=URL.createObjectURL(f)})}
 function closeEdit(){if(editDirty&&!confirm("尚未儲存，確定離開？"))return;editDirty=false;closeSheet("edit")}
 function saveEdit(){const ings=[...document.querySelectorAll("#e-ings .ing")].map(r=>{
- const[a,b,c]=r.querySelectorAll("input");return{name:a.value.trim(),parts:parseFloat(b.value)||0,note:c.value.trim()}}).filter(i=>i.name);
+ const[a,b]=r.querySelectorAll("input");const old=(editId?(DB.glazes.find(x=>x.id===editId)?.ingredients||[]):[]).find(i=>i.name===a.value.trim());return{name:a.value.trim(),parts:parseFloat(b.value)||0,note:old?.note||""}}).filter(i=>i.name);
  const names=ings.map(i=>i.name);
  if(new Set(names).size!==names.length)return toast("原料重複，請檢查");
  if(!$("e-name").value.trim()&&!$("e-code").value.trim())return toast("編號或名稱至少填一個");
