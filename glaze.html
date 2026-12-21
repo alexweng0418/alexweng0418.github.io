@@ -413,7 +413,7 @@ body:has(#similar-sheet.on){overflow:hidden}
 <p class="mut">含被排除原料（或該氧化物）的釉不會顯示，點標籤可移除。</p></div>
 <div class="advrow"><label>顏色搜尋（點色找相近燒成色）</label>
 <div id="color-swatches" class="colorsw"></div>
-<p class="mut">依 Seger 預測氧化／還原呈色與分類顏色比對，由最接近排起，實際以試燒為準。</p></div>
+<p class="mut">依該釉燒成氣氛比對 Seger 預測呈色與分類顏色，分類已標其他顏色者不會混入，由最接近排起，實際以試燒為準。</p></div>
 <div class="row" style="margin-top:10px"><button id="view-card" class="on" data-action="list-mode" data-mode="card">卡片</button>
 <button id="view-table" data-action="list-mode" data-mode="table">總表</button>
 <button data-action="clear-filters">清除全部篩選</button></div>
@@ -442,8 +442,8 @@ body:has(#similar-sheet.on){overflow:hidden}
 <details class="faq"><summary>有備份功能嗎？</summary><p>有。上面「備份 / 還原 → 匯出備份檔」會下載一個備份檔，建議定期匯出、存在自己找得到的地方。換手機或資料不見時，在新手機按「匯入還原」選備份檔即可。匯入前會先顯示預覽（新增幾支、跳過幾支），確認後才寫入，不會直接覆蓋舊資料。</p></details>
 <details class="faq"><summary>自己新增的配方，會有 Seger（塞格式）分析嗎？</summary><p>會。只要原料名稱是系統認得的，新增的配方一樣會算 Seger 分析、比例落點、氧化／還原呈色預測和建議燒成溫度。如果原料名稱打錯、或是不常見的原料，詳情裡會寫「未辨識原料（未計入）」，那幾種就不會算進去，分析會比較不準。碳酸鹽和氧化物是不同原料（例如碳酸銅≠氧化銅），照原名填，不要互換。色料成分未知，顏色預測會標明無法判斷，這是正常的。</p></details>
 <details class="faq"><summary>字會不會太小？</summary><p>這一版特別把操作和資訊的字放大，釉名小一點不搶畫面，試片圖、Cone 溫度、氧化／還原色票一眼看得到，長輩看不吃力。</p></details>
-<details class="faq"><summary>狀態分級、排除原料、顏色搜尋、相似釉怎麼用？</summary><p>總表上方「草稿／試燒中／可量產」可依階段篩選，階段在編輯頁可改。「篩選與排序」裡可加入要排除的原料（例：鋰輝石、硼熔塊）找替代配方，也可點顏色找相近燒成色。卡片或詳情點「相似釉」，會從下方彈出化學比例最接近的釉，不會打亂原本畫面，關閉就回原位置。</p></details>
-<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-features，看到這個版本就是新的。</p></details>
+<details class="faq"><summary>狀態分級、排除原料、顏色搜尋、相似釉怎麼用？</summary><p>總表上方「草稿／試燒中／可量產」可依階段篩選，階段在編輯頁可改。「篩選與排序」裡可加入要排除的原料（例：鋰輝石、硼熔塊）找替代配方，也可點顏色找相近燒成色（只比該釉氣氛的預測色，分類已標異色者不混入）。卡片或詳情點「相似釉」，會從下方彈出化學比例最接近的釉，不會打亂原本畫面，關閉就回原位置。</p></details>
+<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-colorfix，看到這個版本就是新的。</p></details>
 <p class="mut" id="storage-info"></p></div>
 </section></main>
 <nav><button data-v="home" class="on" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>總表</span></button><button data-v="verify" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>核對</span></button><button data-v="fav" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 9.5l5.2-.7z"/></svg><span>最愛</span></button><button data-v="set" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>設定</span></button></nav>
@@ -457,7 +457,7 @@ body:has(#similar-sheet.on){overflow:hidden}
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.21-features";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.21-colorfix";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
 let curCat="",curStage="",excludeMats=[],colorPick="",colorPickName="",catNavOpen=false,curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home";
@@ -863,11 +863,50 @@ const COLOR_PRESETS=[["藍","#2b4fa2","藍色"],["藍綠","#3f8f7a","藍綠"],["
 function hexRgb(h){const n=parseInt(String(h).replace("#",""),16);return [(n>>16)&255,(n>>8)&255,n&255]}
 function colorDist(a,b){const x=hexRgb(a),y=hexRgb(b);
  return Math.sqrt(.30*(x[0]-y[0])**2+.59*(x[1]-y[1])**2+.11*(x[2]-y[2])**2)}
-function glazeColorDist(g){if(!colorPick)return 0;const s=seger(g);
- let d=s?Math.min(colorDist(colorPick,s.oxCol),colorDist(colorPick,s.redCol)):999;
- const preset=COLOR_PRESETS.find(c=>c[0]===colorPickName);
- if(preset&&(g.categories||[]).some(c=>c.includes(preset[2])||preset[2].includes(c)))d=Math.max(0,d-35);
- return d}
+/* 顏色搜尋（2026-12-21 收緊）：Lab 距離＋色相／飽和罰分；只比該釉氣氛對應的預測色
+   （氧化釉不拿還原色湊、反之亦然；氣氛篩選有選時只比該氣氛）。
+   分類顏色是實際紀錄：同色系可救援預測偏淡的釉，分類已標異色者不混入；
+   無顏色分類者用嚴格距離。自選色依最接近的色系套同一規則，排序仍依自選色距離。 */
+const COLOR_FAM={藍:{exact:["藍色","鈷藍"],near:["藍綠","青瓷","紫色"],nearCap:32,plainCap:30},
+藍綠:{exact:["藍綠"],near:["藍色","鈷藍","綠色","青瓷"],nearCap:32,plainCap:30},
+綠:{exact:["綠色"],near:["藍綠","青瓷"],nearCap:32,plainCap:30},
+紅:{exact:["紅色","銅紅","鐵紅"],near:["粉紅","橙色"],nearCap:32,plainCap:30},
+粉紅:{exact:["粉紅"],near:["紅色","銅紅","鐵紅"],nearCap:26,plainCap:24},
+黃:{exact:["黃色"],near:["橙色"],nearCap:32,plainCap:30},
+褐:{exact:["棕色"],near:["鐵紅","橙色","黑色","天目"],nearCap:32,plainCap:30},
+白:{exact:["白色"],near:["透明","灰色"],nearCap:14,plainCap:13},
+灰:{exact:["灰色"],near:["白色","黑色","藍色","鈷藍"],nearCap:22,plainCap:22},
+黑:{exact:["黑色"],near:["天目","棕色"],nearCap:32,plainCap:30}};
+const COLOR_CATS=["藍色","鈷藍","藍綠","綠色","青瓷","銅紅","紅色","鐵紅","粉紅","橙色","紫色","黃色","白色","灰色","黑色","棕色","透明","天目"];
+function colorLab(hex){const[r,g,b]=hexRgb(hex).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});
+ const x=(r*.4124+g*.3576+b*.1805)/.95047,y=r*.2126+g*.7152+b*.0722,z=(r*.0193+g*.1192+b*.9505)/1.08883,
+ f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116,fx=f(x),fy=f(y),fz=f(z);
+ return[116*fy-16,500*(fx-fy),200*(fy-fz)]}
+function colorHsl(hex){const[r,g,b]=hexRgb(hex).map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
+ if(!d)return[0,0,l];const s=l>.5?d/(2-mx-mn):d/(mx+mn);
+ const h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?(b-r)/d+2:(r-g)/d+4;return[h*60,s,l]}
+function colorScore(hex,col){const tl=colorLab(hex),cl=colorLab(col),th=colorHsl(hex),ch=colorHsl(col);
+ let d=Math.hypot(tl[0]-cl[0],tl[1]-cl[1],tl[2]-cl[2]);
+ if(th[1]>.22&&ch[1]>.10){let hd=Math.abs(th[0]-ch[0]);hd=Math.min(hd,360-hd);d+=Math.max(0,hd-40)*.45}
+ d+=Math.max(0,Math.abs(th[1]-ch[1])-.28)*28;return d}
+function colorFamilyName(){if(COLOR_FAM[colorPickName])return colorPickName;
+ let best="",bd=1e9;for(const[name,hex]of COLOR_PRESETS){const d=colorScore(colorPick,hex);if(d<bd){bd=d;best=name}}return best}
+function colorThreshold(){return 39}
+function glazeColorDist(g){if(!colorPick)return 0;const s=seger(g);if(!s)return 999;
+ const atFilter=(typeof $==="function"&&$("f-atmo"))?$("f-atmo").value:"";
+ const at=g.atmosphere||"";let cols=[];
+ if(atFilter==="氧化"||atFilter==="還原")cols=[atFilter==="氧化"?s.oxCol:s.redCol];
+ else{if(!at||at.includes("氧化"))cols.push(s.oxCol);
+  if(!at||at.includes("還原"))cols.push(s.redCol);
+  if(!cols.length)cols=[s.oxCol,s.redCol]}
+ const best=Math.min(...cols.map(c=>colorScore(colorPick,c)));
+ const fam=COLOR_FAM[colorFamilyName()];if(!fam)return best;
+ const cats=g.categories||[],exact=cats.some(c=>fam.exact.includes(c)),
+ near=cats.some(c=>fam.near.includes(c)),hasColor=cats.some(c=>COLOR_CATS.includes(c));
+ if(exact)return best<=30?best-6:30+Math.min(9,(best-30)/6);
+ if(near)return best-3<=fam.nearCap?best-3:999;
+ if(hasColor)return 999;
+ return best<=fam.plainCap?best:999}
 function renderColorSwatches(){const el=$("color-swatches");if(!el)return;
  el.innerHTML=COLOR_PRESETS.map(([name,hex])=>`<button style="background:${hex}" class="${colorPickName===name?'on':''}" data-action="pick-color" data-name="${name}" data-hex="${hex}" aria-label="搜尋${name}色" aria-pressed="${colorPickName===name}"></button>`).join("")
  +`<input type="color" id="color-custom" data-change="color-custom" value="${colorPick||"#2b4fa2"}" aria-label="自選顏色" title="自選顏色">`
@@ -902,7 +941,7 @@ function closeSimilar(){if(history.state?.layer==="similar"){history.back();retu
 function filtered(){const q=$("q").value.trim().toLowerCase(),at=$("f-atmo").value,st=$("f-status").value;
  let arr=DB.glazes.filter(g=>(!curCat||(g.categories||[]).includes(curCat))
  &&(!curStage||stageOf(g)===curStage)&&!excludedHit(g)
- &&(!colorPick||glazeColorDist(g)<=55)
+ &&(!colorPick||glazeColorDist(g)<=colorThreshold())
  &&(!at||g.atmosphere===at||((at==="氧化"||at==="還原")&&(g.atmosphere||"").includes(at)))
  &&(!st||(st==="pending"?!g.verified:st==="done"?!!g.verified:g.status===st))
  &&(!q||[g.code,g.name,(g.categories||[]).join(),g.effectNotes,g.sourcePage,g.notes,g.temp,g.cone,
