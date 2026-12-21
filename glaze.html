@@ -526,6 +526,95 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 #edit{padding-bottom:calc(210px + env(safe-area-inset-bottom))}
 .live-seger{scroll-margin-top:14px}
 @media(max-width:380px){.umf-grid{gap:16px}.umf-col{padding:8px 6px 6px}.umfrow{font-size:14.5px;gap:4px}.umfrow span{min-width:34px}.umf-col h5{font-size:15.5px}.umf-seg button{padding:9px 10px}}
+
+/* AFTER 介面優化（2026-12-22 用戶圖）：呼吸感／層級／元件一致／點擊回饋，不改功能資料 */
+:root{--bg:#f7f4ed;--paper:#fbf9f4;--card:#fffefa;--card2:#f4efe4;--line:#ddd2bf;--line2:#e7dfd0;--txt:#23201c;--mut:#746e62;--teal:#5c7a68;--gold:#b98a4a}
+html,body{background:var(--bg)}
+body{line-height:1.6;letter-spacing:.01em}
+header{background:rgba(247,244,237,.98);padding:16px 20px 12px;border-bottom:1px solid var(--line2);box-shadow:none}
+header.compact{padding:9px 20px}
+main{padding-left:18px;padding-right:18px;padding-bottom:112px}
+.topbar{margin-bottom:12px}
+.avatar{width:44px;height:44px;background:#5c7a68;box-shadow:0 3px 10px rgba(92,122,104,.25)}
+.profiletxt b{font-size:17px;font-weight:800}
+.profiletxt span{font-size:13.5px}
+button.gold.addtop{background:#fffefa;border:1px solid #cfc3ab;color:var(--txt);border-radius:14px;padding:11px 16px;font-size:16px;font-weight:700;box-shadow:0 3px 12px rgba(80,66,44,.08)}
+.titlerow{align-items:center;gap:14px}
+h1{font-size:32px;font-weight:800;letter-spacing:.03em}
+.count{margin-left:auto;background:#e6ede3;color:#496554;border-radius:999px;padding:4px 13px;font-size:16px;font-weight:700;line-height:1.45}
+.subline{padding-bottom:10px;border-bottom-color:var(--line2)}
+.subline:after{width:38px;height:2px;background:#c49a58}
+.sub{font-size:14.5px!important;margin-top:4px}
+input,select,textarea{background:#fffefa;border:1px solid #ddd2bf;border-radius:14px;padding:13px 16px;min-height:52px;box-shadow:0 1px 4px rgba(80,66,44,.04)}
+input.search{min-height:54px;padding-left:48px;border-radius:15px}
+button{border-radius:999px;transition:transform .12s ease,background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid rgba(92,122,104,.38);outline-offset:2px}
+@media(hover:hover){button:hover{border-color:#b9a888;box-shadow:0 3px 12px rgba(80,66,44,.10)}}
+.stagebar{gap:8px;padding:12px 0 4px}
+.stagebar button,.chips button,.atmochips button{min-height:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-size:15.5px;font-weight:600;padding:8px 14px;background:rgba(255,254,250,.72);border:1px solid #ddd2bf;color:#3c382f;box-shadow:0 1px 4px rgba(80,66,44,.04)}
+.stagebar button.on,.chips button.on,.atmochips button.on,button.on{background:#24211d;border-color:#24211d;color:#fff;box-shadow:0 4px 14px rgba(36,33,29,.18)}
+details.filterbox{margin:10px 0 4px}
+details.filterbox>summary{background:#fffefa;border:1px solid #ddd2bf;border-radius:13px;padding:9px 15px;min-height:48px;color:#3c382f;font-size:16px;font-weight:700;box-shadow:0 1px 5px rgba(80,66,44,.05);list-style:none}
+details.filterbox>summary::-webkit-details-marker{display:none}
+details.filterbox>summary:before{content:"☰";color:var(--teal);font-size:17px;margin-right:2px}
+details.filterbox[open]>summary{border-color:#b9a888;background:#fbf7ee}
+.favhead{margin:16px 0 6px;gap:10px}
+.favtitle{font-size:23px;font-weight:800}
+.seg{background:#ece4d3;border-radius:13px;padding:4px;gap:3px}
+.seg button{min-height:40px;height:40px;border-radius:10px;font-size:15px;padding:7px 12px}
+.seg button.on{background:#fffefa;box-shadow:0 2px 8px rgba(80,66,44,.14)}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 7px 24px rgba(80,66,44,.07)}
+.card.glaze{padding:20px 20px 16px}
+.card.glaze:active{border-color:#c9b995;transform:scale(.995)}
+.cardmain{gap:18px}
+.cardleft{width:96px}
+.thumb,.thumbph{width:96px;height:118px;border-radius:16px;border:1px solid var(--line2);box-shadow:0 4px 14px rgba(80,66,44,.10)}
+.thumbph{background:linear-gradient(155deg,#9db5a2,#6f8d78);color:#fff}
+.codestat{font-size:15px;color:#5c7a68;letter-spacing:.04em}
+.name{font-size:22px;font-weight:800;line-height:1.35;margin:3px 0 5px}
+.catline{font-size:16px;color:var(--mut);line-height:1.55}
+.coneline{font-size:17px;line-height:1.55}
+.stagebadge,.badge{border-radius:999px;padding:4px 12px;font-size:14px;line-height:1.45}
+.predrow{gap:18px;margin-top:11px}
+.pred{font-size:16px;gap:8px}
+.plab{font-weight:700}
+.pdot{width:24px;height:24px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(60,48,30,.22),0 2px 7px rgba(60,48,30,.16)}
+.cardfoot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line2);font-size:16px;line-height:1.55;gap:16px}
+.cardfoot-info{gap:4px}
+.similarbtn{background:#fffefa;border:1px solid #cfc3ab;border-radius:12px;padding:10px 16px;font-size:16px;font-weight:600;box-shadow:0 2px 8px rgba(80,66,44,.06)}
+.star{color:#c2b294;background:none;border:0;box-shadow:none}
+.star.on{color:#c49a58;background:none;border:0;box-shadow:none}
+h2{font-size:28px;font-weight:800;letter-spacing:.02em;margin:18px 0 10px}
+h3{font-size:20px}
+label{margin:18px 0 7px;font-weight:600;color:#5c564a}
+details{background:var(--card);border-radius:18px}
+.sheet{background:var(--bg);padding-left:18px;padding-right:18px}
+.stickybar{background:rgba(251,249,244,.98);box-shadow:0 -8px 28px rgba(80,66,44,.10)}
+.stickybar button{border-radius:14px;min-height:52px;font-weight:700}
+nav{background:rgba(251,249,244,.98);border-top:1px solid var(--line2);box-shadow:0 -6px 24px rgba(80,66,44,.07);padding:7px 10px calc(7px + env(safe-area-inset-bottom))}
+nav button{min-height:56px;border-radius:14px;font-size:15px;gap:3px;color:#8a8375}
+nav button.on{color:#24211d;background:#f0e9da;box-shadow:none}
+nav button.on:after{bottom:3px;background:#b98a4a}
+.mat-item,.sim-item,.check{border-radius:16px}
+.umfbox,.stull,.live-seger{border-radius:20px;padding:16px;box-shadow:0 5px 18px rgba(80,66,44,.05)}
+@media(max-width:600px){
+ header{padding:14px 17px 11px}header.compact{padding:8px 17px}
+ main{padding-left:15px;padding-right:15px}
+ h1{font-size:31px}.avatar{width:42px;height:42px}
+ button.gold.addtop{font-size:15.5px;padding:10px 14px}
+ .card{padding:18px;border-radius:21px;margin:15px 0}
+ .card.glaze{padding:18px 18px 15px}
+ .cardleft{width:90px}.thumb,.thumbph{width:90px;height:112px}
+ .cardmain{gap:16px}.name{font-size:21px}
+ .stagebar button{font-size:14.5px;padding:8px 3px;white-space:nowrap;line-height:1.2;letter-spacing:0}
+}
+@media(max-width:360px){
+ .cardleft{width:80px}.thumb,.thumbph{width:80px;height:104px}
+ .card.glaze{padding:16px 15px 14px}.cardmain{gap:13px}
+ .count{padding:3px 10px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active,.card.glaze:active{transform:none}}
 </style></head><body>
 <header id="app-header"><div class="topbar"><button class="profilebtn" data-action="open-profile" aria-label="個人資料"><span class="avatar" id="profile-avatar">釉</span><span class="profiletxt"><b id="profile-name">建立個人資料</b><span id="profile-sub">姓名／工作室，點此輸入</span></span></button><button class="gold addtop" data-action="open-edit">+ 新增釉藥</button></div><div class="titlerow"><h1>釉藥建檔</h1><span class="count" id="stats-count"></span></div><div class="subline"><span class="sub" id="stats">資料只存在這支手機</span></div></header>
 <main>
@@ -579,7 +668,7 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 <details class="faq"><summary>狀態分級、排除原料、顏色搜尋、相似釉怎麼用？</summary><p>總表上方「草稿／試燒中／已試燒」可依階段篩選，階段在編輯頁可改。點「篩選 · 顏色／分類／排除」展開後，顏色用一條拉桿選（左黑、右白、中間色域，下方明暗微調），也可選氣氛、表面分類、風格精選（青瓷、銅紅、天目、志野、結晶、灰釉、鐵紅、兔毫，數字是目前支數；其他分類打搜尋找得到）、加入要排除的原料（例：鋰輝石、硼熔塊）找替代配方；「清除全部篩選」一次清掉搜尋、階段、顏色、分類、氣氛與排除。卡片或詳情點「相似釉」，會從下方彈出化學比例＋預測呈色一起看的相似釉，顏色明顯不同的會往後排，每支有「顏色接近／顏色不同」小標示；不會打亂原本畫面，關閉就回原位置，實際呈色以試燒為準。詳情的 Seger 分析裡有曲線表（Stull 圖）：星星是這支釉的落點，圓點是相似釉（點了看那支），分未熔、開片、霧面、半霧面、5–6 過渡帶、亮面、未熔／失透等傾向區（圖文同一套邊界），下方有帶錐號、硼與結晶條件的白話判讀；原圖 Cone 11、助熔固定，換錐號／助熔／冷卻邊界會移，只看方向、不能取代試燒。切換擴展 UMF 時主星星不動，只顯示空心對照星。</p></details>
 <details class="faq"><summary>配釉時可以邊改邊算 Seger 嗎？</summary><p>可以。新增或編輯釉藥時，原料下方有「配釉即時 Seger」：改原料或份數（克數比例），比例落點白話、建議試燒溫度與曲線表星星會馬上更新，不用先儲存。原料很多、完整面板在畫面外時，底部儲存列上方有一條即時小條（比例落點＋白話區＋建議 Cone），改上面原料也看得到；點小條會跳到完整曲線表。先只看白話判讀就好；三欄數字（助熔／穩定／玻璃形成）收在下方，點開才看，也可切 UMF／擴展 UMF。試算不會改到已儲存的配方，按「儲存」才寫入；取消離開就捨棄試算。</p></details>
 <details class="faq"><summary>曲線判讀準嗎？校準依據是什麼？</summary><p>2026-12-22 用 Glazy 公開配方做聚合校準，共 163 支（第一批 74 支定邊界，第二批 89 支獨立驗證：霧面 27、緞面／半霧 36、亮面 26，含 Cone 04–10 與誤差區補樣），只用表面標示、錐號與 UMF 組成統計，不複製配方與照片。只看矽鋁比的舊規則在獨立樣本嚴格命中 58%（52/89）；加入鎂／鍶／鋇結晶、鈦／鋅、高鋁、高鈣（CaO>0.55，Digitalfire 極限公式方向）降亮與硼升亮的校準分數後，重複分層交叉驗證嚴格命中約 61%，誤差多半只差一級（霧↔緞或緞↔亮，相鄰命中約 99%）。緞面本身與霧、亮大量重疊，化學組成判不到完美，冷卻、厚度、胎體與實際錐號仍會翻面；判讀只給傾向。外部大樣本對照：GlazyBench 23,148 支（表面標示訓練 6,844＋測試 3,730，九分類最佳模型 42.1%）與 Stull Atlas 10,000+ 支均顯示霧／緞／亮大量重疊，支持只給傾向；Digitalfire／Cushing 極限公式支持高鎂高鈣降亮。資料來源：Glazy.org 貢獻者，CC BY-NC-SA 4.0（https://help.glazy.org/about/data-use-policy）；本校準為非商業聚合統計，不複製配方。</p></details>
-<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方的版本號，最新版是 2026.12.22-twprice，看到這個版本就是新的。</p></details>
+<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方的版本號，最新版是 2026.12.22-ui-after，看到這個版本就是新的。</p></details>
 <p class="mut" id="storage-info"></p><div class="credit">本系統由翁健鑫建置<br>一抹煦 · 造所</div></div>
 </section></main>
 <nav><button data-v="home" class="on" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>總表</span></button><button data-v="verify" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>核對</span></button><button data-v="fav" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 9.5l5.2-.7z"/></svg><span>最愛</span></button><button data-v="set" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>設定</span></button></nav>
@@ -593,7 +682,7 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.22-twprice";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.22-ui-after";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
 let curCat="",curStage="",curAtmo="",excludeMats=[],colorPick="",colorPickName="",colorPos=52,colorLight=45,catNavOpen=false,curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home",umfMode="umf";
