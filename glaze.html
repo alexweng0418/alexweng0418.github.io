@@ -370,9 +370,9 @@ details.faq>summary{font-size:18px}details.faq p,details.faq li{font-size:17px}
 <input id="q" class="search" placeholder="搜尋名稱、編號或原料" aria-label="搜尋釉藥">
 <div id="cats"></div>
 <details class="filterbox" id="filter-box"><summary><span id="filter-summary">篩選與排序</span></summary>
-<div class="row"><select id="f-atmo" class="grow"><option value="">全部氣氛</option><option value="氧化">氧化</option><option value="還原">還原</option><option value="未定">未定</option></select>
+<div class="row"><select id="f-atmo" class="grow"><option value="">全部氣氛</option><option value="氧化">氧化</option><option value="還原">還原</option><option value="氧化／還原">氧化／還原</option><option value="氧化／中性／還原">氧化／中性／還原</option><option value="未定">未定</option></select>
 <select id="f-status" class="grow"><option value="">全部狀態</option><option value="pending">待核對</option><option value="done">已核對</option><option value="untested">未試燒</option><option value="tested">已試燒</option></select>
-<select id="sort" class="grow"><option value="name">名稱排序</option><option value="score">評分高到低</option><option value="new">建立時間</option></select></div>
+<select id="sort" class="grow"><option value="name">名稱排序</option><option value="score">比例落點高到低</option><option value="new">建立時間</option></select></div>
 <div class="row" style="margin-top:10px"><button id="view-card" class="on" data-action="list-mode" data-mode="card">卡片</button>
 <button id="view-table" data-action="list-mode" data-mode="table">總表</button>
 <button data-action="clear-filters">清除全部篩選</button></div>
@@ -393,15 +393,15 @@ details.faq>summary{font-size:18px}details.faq p,details.faq li{font-size:17px}
 <input type="file" id="imp" accept=".json,application/json" hidden data-change="import"></div>
 <p class="mut">匯入會先顯示預覽（新增／跳過／價格覆蓋），確認後才寫入，不會直接覆蓋。</p>
 <div class="row" style="margin-top:10px"><button class="teal grow" data-action="export-excel">Excel 匯出（CSV）</button></div></div>
-<div class="card"><h3>說明</h3><p class="mut">固定程式，每個人打開介面與流程都一樣，只換自己的配方資料。照片判讀請回 Muse 聊天確認後，再把結果輸入或匯入這裡。Seger（塞格式）把助熔劑總和正規化為 1，看 SiO₂、Al₂O₃ 與助熔組成判斷亮霧、流動、裂紋與氧化／還原呈色；評分五項各 20 分，是參考，不能取代試燒，特殊效果釉分數低不代表不好。</p><h4 class="faqtitle">常見問題</h4>
+<div class="card"><h3>說明</h3><p class="mut">固定程式，每個人打開介面與流程都一樣，只換自己的配方資料。照片判讀請回 Muse 聊天確認後，再把結果輸入或匯入這裡。Seger（塞格式）把助熔劑總和正規化為 1，看 SiO₂、Al₂O₃ 與助熔組成判斷亮霧、流動、裂紋與氧化／還原呈色；比例落點五項各 20 分，只看是否落在通用比例帶，不是品質評分，不能取代試燒；結晶、志野、泥漿土等特殊釉型會標示「特殊釉型」，不適用通用比例帶。原料成分用典型分析值，依供應商批次浮動。</p><h4 class="faqtitle">常見問題</h4>
 <details class="faq"><summary>為什麼每個人可以填自己的名字？</summary><p>沒有帳號伺服器。左上角姓名、工作室只是存在自己手機瀏覽器裡的個人資料，每個人填自己的，互不影響，也不會傳到別處。打開就能用，不用安裝、不用註冊帳號。</p></details>
 <details class="faq"><summary>容量夠用嗎？可以放多少支釉？</summary><p>純文字配方可以放上千支，瓶頸是照片。每支放一張照片的話，估計約 50–100 支。下方「說明」最後一行可以看到目前本機資料用了多少 MB，接近上限時系統會提醒先備份、減少照片。</p></details>
 <details class="faq"><summary>預設的 31 支範例可以刪嗎？</summary><p>可以，每支都能刪，刪掉不會自動補回。刪掉範例，空間就多出來給自己的配方。</p></details>
 <details class="faq"><summary>有什麼風險？</summary><p>資料只存在這支手機的瀏覽器裡，所以：</p><ol><li>清除瀏覽器資料，配方會不見。</li><li>換手機前沒備份，配方帶不過去。</li><li>請固定用同一個瀏覽器開啟（例如 Chrome 或 Safari）。在 LINE、IG 裡面點開的內建瀏覽器，儲存空間是分開的，看起來會像資料不見，其實是開錯瀏覽器。</li></ol></details>
 <details class="faq"><summary>有備份功能嗎？</summary><p>有。上面「備份 / 還原 → 匯出備份檔」會下載一個備份檔，建議定期匯出、存在自己找得到的地方。換手機或資料不見時，在新手機按「匯入還原」選備份檔即可。匯入前會先顯示預覽（新增幾支、跳過幾支），確認後才寫入，不會直接覆蓋舊資料。</p></details>
-<details class="faq"><summary>自己新增的配方，會有 Seger（塞格式）分析嗎？</summary><p>會。只要原料名稱是系統認得的，新增的配方一樣會算 Seger 分析、評分、氧化／還原呈色預測和建議燒成溫度。如果原料名稱打錯、或是不常見的原料，詳情裡會寫「未辨識原料（未計入）」，那幾種就不會算進去，分析會比較不準。碳酸鹽和氧化物是不同原料（例如碳酸銅≠氧化銅），照原名填，不要互換。色料成分未知，顏色預測會標明無法判斷，這是正常的。</p></details>
+<details class="faq"><summary>自己新增的配方，會有 Seger（塞格式）分析嗎？</summary><p>會。只要原料名稱是系統認得的，新增的配方一樣會算 Seger 分析、比例落點、氧化／還原呈色預測和建議燒成溫度。如果原料名稱打錯、或是不常見的原料，詳情裡會寫「未辨識原料（未計入）」，那幾種就不會算進去，分析會比較不準。碳酸鹽和氧化物是不同原料（例如碳酸銅≠氧化銅），照原名填，不要互換。色料成分未知，顏色預測會標明無法判斷，這是正常的。</p></details>
 <details class="faq"><summary>字會不會太小？</summary><p>這一版特別把操作和資訊的字放大，釉名小一點不搶畫面，試片圖、Cone 溫度、氧化／還原色票一眼看得到，長輩看不吃力。</p></details>
-<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-atmoplain，看到這個版本就是新的。</p></details>
+<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-segercal，看到這個版本就是新的。</p></details>
 <p class="mut" id="storage-info"></p></div>
 </section></main>
 <nav><button data-v="home" class="on" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>總表</span></button><button data-v="verify" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>核對</span></button><button data-v="fav" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 9.5l5.2-.7z"/></svg><span>最愛</span></button><button data-v="set" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>設定</span></button></nav>
@@ -414,7 +414,7 @@ details.faq>summary{font-size:18px}details.faq p,details.faq li{font-size:17px}
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.21-atmoplain";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.21-segercal";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
 let curCat="",catNavOpen=false,curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home";
@@ -536,6 +536,26 @@ if(!bootError&&!localStorage.getItem("glaze-example-seeded-v3")){
  try{localStorage.setItem(KEY,JSON.stringify(DB));localStorage.setItem("glaze-example-seeded-v3","1")}catch(e){}
 }
 
+// Seger 校準遷移（2026-12-21）：只修範例釉的翻譯與氣氛，不覆蓋使用者自建資料；刪除的範例不補回。
+if(!bootError&&!localStorage.getItem("glaze-seger-calibration-v1")){
+ try{localStorage.setItem("glaze-seger-calibration-v1","1")}catch(e){}
+ const atmoFix={"example-glazy-1524":"氧化／還原","example-glazy-343908":"氧化／還原","example-glazy-29031":"氧化／還原","example-glazy-58416":"氧化／中性／還原"};
+ let changed=false;
+ DB.glazes.forEach(g=>{
+  if(atmoFix[g.id]&&g.atmosphere==="氧化"){g.atmosphere=atmoFix[g.id];changed=true}
+  if(!String(g.id||"").startsWith("example-"))return;
+  (g.ingredients||[]).forEach(i=>{
+   const note=String(i.note||"");
+   if(i.name==="球狀黏土"&&note==="Kentucky Stone"){i.name="肯塔基石粉";changed=true}
+   else if(i.name==="硼酸鈣熔塊"&&note==="Gillespie Borate"){i.name="Gillespie硼酸鈣";changed=true}
+   else if(i.name==="硼酸鈣熔塊"&&note==="Gerstley Borate"){i.name="Gerstley硼酸鈣";changed=true}
+   else if(i.name==="氧化鐵"&&/^Crocus martis$/i.test(note)){i.name="Crocus Martis鐵氧化物";changed=true}
+  })});
+ DB.prices=DB.prices||{};DB.priceNotes=DB.priceNotes||{};
+ const priceFix={"肯塔基石粉":[35,"暫以球狀黏土參考價估算，非實際售價（2026-12-21校準遷移）"],"Gillespie硼酸鈣":[320,"暫以Gerstley硼酸鈣參考價估算，非實際售價（2026-12-21校準遷移）"],"Gerstley硼酸鈣":[320,"參考價：釉藥堂美國硬硼酸鈣Gerstley Borate 1kg價，2026-12-20查，查核時售完、供貨困難"],"Crocus Martis鐵氧化物":[195,"暫以紅氧化鐵參考價估算，非實際售價（2026-12-21校準遷移）"]};
+ Object.entries(priceFix).forEach(([n,v])=>{if(DB.prices[n]==null){DB.prices[n]=v[0];if(!DB.priceNotes[n])DB.priceNotes[n]=v[1];changed=true}});
+ if(changed){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+}
 function showAlert(html,info){const a=$("alertbar");a.innerHTML=html;a.className="on"+(info?" info":"")}
 function hideAlert(){const a=$("alertbar");a.className="";a.innerHTML=""}
 function saveFailAlert(){showAlert(`<b>儲存失敗：本機容量不足或瀏覽器拒絕寫入。</b><br>資料目前只在畫面記憶體裡，重新整理會不見。請先匯出備份，再刪照片或減少資料後重新儲存。
@@ -588,26 +608,32 @@ addEventListener("scroll",()=>{if(_hdrTick)return;_hdrTick=true;requestAnimation
 function go(v,btn,noPush){if(!noPush&&curView!==v)history.pushState({layer:v},"");curView=v;document.querySelectorAll(".view").forEach(e=>e.classList.remove("on"));$("v-"+v).classList.add("on");
 document.querySelectorAll("nav button").forEach(e=>e.classList.toggle("on",e.dataset.v===v));window.scrollTo(0,0);render()}
 // ---- Seger: material -> [molar mass, {oxide: moles per mole material}] (approx. typical analyses)
+// Seger 校準（2026-12-21）：16 種關鍵原料改典型實測分析（wt%），標示為典型值、依供應商批次浮動。
+// 來源：Digitalfire 原料頁（霞石正長石/Custer長石/EP高嶺/球土/Alberta/Ravenscrag/Gerstley/Gillespie/Frit 3134/3124/3110/3195/膨潤土）、
+// Walker Ceramics 典型分析（鈉長石）、Glazy 原料頁（Kentucky Stone/金紅石）、Digitalfire 六種木灰平均（草木灰）。
+const OXMW={SiO2:60.08,Al2O3:101.96,B2O3:69.62,K2O:94.2,Na2O:61.98,Li2O:29.88,CaO:56.08,MgO:40.3,BaO:153.33,SrO:103.62,ZnO:81.38,TiO2:79.87,Fe2O3:159.69,P2O5:141.94,MnO:70.94,ZrO2:123.22};
+function matWt(w){const o={};for(const k in w)o[k]=w[k]/OXMW[k];return[100,o]}
 const MAT={
 "石英":[60.1,{SiO2:1}],"矽石":[60.1,{SiO2:1}],"氧化鋁":[102,{Al2O3:1}],
-"鉀長石":[278,{K2O:.5,Al2O3:.5,SiO2:3}],"鈉長石":[262,{Na2O:.5,Al2O3:.5,SiO2:3}],
-"霞石正長石":[270,{K2O:.25,Na2O:.75,Al2O3:1,SiO2:2.2}],"釜戶長石":[270,{K2O:.3,Na2O:.2,Al2O3:.5,SiO2:3}],
+"鉀長石":matWt({SiO2:68.5,Al2O3:17,K2O:10,Na2O:3,CaO:.3,Fe2O3:.1}),"鈉長石":matWt({SiO2:68.5,Al2O3:18.5,Na2O:10.6,K2O:.2,Fe2O3:.2}),
+"霞石正長石":matWt({SiO2:60.7,Al2O3:23.3,Na2O:9.8,K2O:4.6,CaO:.7,MgO:.1,Fe2O3:.1}),"釜戶長石":[270,{K2O:.3,Na2O:.2,Al2O3:.5,SiO2:3}],
 "日化長石":[270,{K2O:.3,Na2O:.2,Al2O3:.5,SiO2:3}],"鋰輝石":[186,{Li2O:.5,Al2O3:.5,SiO2:2}],
 "碳酸鈣":[100,{CaO:1}],"石灰":[56,{CaO:1}],"矽灰石":[116,{CaO:1,SiO2:1}],
 "白雲石":[184,{CaO:1,MgO:1}],"碳酸鎂":[84,{MgO:1}],"氧化鎂":[40,{MgO:1}],"滑石":[379,{MgO:3,SiO2:4}],
 "碳酸鋇":[197,{BaO:1}],"碳酸鍶":[148,{SrO:1}],"碳酸鈉":[106,{Na2O:1}],"蘇打":[106,{Na2O:1}],
 "碳酸鉀":[138,{K2O:1}],"碳酸鋰":[74,{Li2O:1}],"硼砂":[382,{Na2O:1,B2O3:2}],"硼酸":[62,{B2O3:.5}],
 "氧化鋅":[81,{ZnO:1}],"骨灰":[310,{CaO:3,P2O5:1}],"磷酸鈣":[310,{CaO:3,P2O5:1}],
-"美國高嶺土":[258,{Al2O3:1,SiO2:2}],"高嶺土":[258,{Al2O3:1,SiO2:2}],"陶土":[258,{Al2O3:.9,SiO2:2.1}],
-"球狀黏土":[258,{Al2O3:.9,SiO2:2.1}],"蛙目土":[260,{Al2O3:1,SiO2:2.2}],"馬來土":[258,{Al2O3:1,SiO2:2}],
+"美國高嶺土":matWt({SiO2:45.73,Al2O3:37.36,CaO:.18,K2O:.33,MgO:.1,Na2O:.06,TiO2:.37,P2O5:.24,Fe2O3:.79}),"高嶺土":matWt({SiO2:45.73,Al2O3:37.36,CaO:.18,K2O:.33,MgO:.1,Na2O:.06,TiO2:.37,P2O5:.24,Fe2O3:.79}),"陶土":[258,{Al2O3:.9,SiO2:2.1}],
+"球狀黏土":matWt({SiO2:59,Al2O3:25,CaO:.3,K2O:.9,MgO:.3,Na2O:.4,TiO2:1,Fe2O3:1}),"蛙目土":[260,{Al2O3:1,SiO2:2.2}],"馬來土":[258,{Al2O3:1,SiO2:2}],
 "瓷土":[258,{Al2O3:1,SiO2:2}],"魚池土":[260,{Al2O3:.8,SiO2:2.2,Fe2O3:.03}],
 "氧化鐵":[160,{Fe2O3:1}],"赤元鐵":[160,{Fe2O3:1}],"氧化銅":[80,{CuO:1}],"碳酸銅":[124,{CuO:1}],
 "氧化鈷":[75,{CoO:1}],"碳酸鈷":[119,{CoO:1}],"氧化錳":[71,{MnO:1}],"碳酸錳":[115,{MnO:1}],
-"氧化鈦":[80,{TiO2:1}],"金紅石":[80,{TiO2:1}],"氧化錫":[151,{SnO2:1}],"矽酸鋯":[183,{ZrO2:1,SiO2:1}],
-"氧化鋯":[123,{ZrO2:1}],"合成土灰":[220,{CaO:.55,K2O:.08,MgO:.08,SiO2:1.6,Al2O3:.15}],"栗皮灰":[220,{CaO:.55,K2O:.08,MgO:.08,SiO2:1.6,Al2O3:.15}],"玻璃粉":[180,{Na2O:.25,CaO:.25,SiO2:2.2}],"碳酸鍶":[148,{SrO:1}],"氧化鉻":[152,{Cr2O3:1}],"氧化鎳":[75,{NiO:1}],"冰晶石":[210,{Na2O:1.5,Al2O3:.5}],"硼熔塊3134":[200,{CaO:.7,Na2O:.12,Al2O3:.13,B2O3:.66,SiO2:1.55}],"膨潤土":[360,{Al2O3:1,SiO2:4,MgO:.3}]};
-Object.assign(MAT,{"長石":[272,{K2O:.25,Na2O:.25,Al2O3:.5,SiO2:3}],"霞石":[270,{K2O:.25,Na2O:.75,Al2O3:1,SiO2:2.2}],"透鋰長石":[306,{Li2O:.5,Al2O3:.5,SiO2:4}],"鋰長石":[306,{Li2O:.5,Al2O3:.5,SiO2:4}],"紅土":[260,{Al2O3:.8,SiO2:2.2,Fe2O3:.08}],"黃土":[260,{Al2O3:.8,SiO2:2.2,Fe2O3:.04}],"草木灰":[220,{CaO:.55,K2O:.08,MgO:.08,SiO2:1.6,Al2O3:.15}],"木灰":[220,{CaO:.55,K2O:.08,MgO:.08,SiO2:1.6,Al2O3:.15}],"稻殼灰":[70,{SiO2:1,K2O:.02}],"骨粉":[310,{CaO:3,P2O5:1}],"氧化亞銅":[143,{CuO:2}],"二氧化錳":[87,{MnO:1}],"二氧化鈦":[80,{TiO2:1}],"三氧化二鐵":[160,{Fe2O3:1}],"四氧化三鐵":[232,{Fe2O3:1.33}],"氫氧化鋁":[78,{Al2O3:.5}],"煅燒高嶺":[222,{Al2O3:1,SiO2:2}],"硼熔塊":[200,{CaO:.5,Na2O:.2,B2O3:.6,SiO2:1.6}],"熔塊":[200,{CaO:.5,Na2O:.2,B2O3:.6,SiO2:1.6}],"氧化鋇":[153,{BaO:1}],"氧化鍶":[104,{SrO:1}],"重晶石":[233,{BaO:1}],"螢石":[78,{CaO:1}],"磷酸三鈣":[310,{CaO:3,P2O5:1}]});
-Object.assign(MAT,{"硼熔塊3124":[200,{CaO:.65,Na2O:.08,Al2O3:.18,B2O3:.55,SiO2:1.8}],"硼熔塊3110":[190,{Na2O:.55,K2O:.1,CaO:.15,B2O3:.35,SiO2:2.2}],"硼熔塊3195":[195,{CaO:.6,Na2O:.1,Al2O3:.1,B2O3:.7,SiO2:1.4}],"硼酸鈣熔塊":[180,{CaO:.55,Na2O:.1,B2O3:.8,SiO2:.5}],"Ravenscrag泥漿土":[265,{Al2O3:.9,SiO2:2.3,Fe2O3:.04,K2O:.03}],"Alberta泥漿土":[265,{Al2O3:.85,SiO2:2.3,Fe2O3:.06,K2O:.03}],"煅燒氧化鋁":[102,{Al2O3:1}],"黃氧化鐵":[89,{Fe2O3:.5}],"黃赭石":[120,{Fe2O3:.35,Al2O3:.2,SiO2:.6}]});
-const ALIAS={"蘇打":"碳酸鈉","小蘇打":"碳酸鈉","石灰粉":"碳酸鈣","白粉":"碳酸鈣","矽粉":"石英","高嶺":"美國高嶺土","瓷石":"瓷土","球土":"球狀黏土","土灰":"合成土灰","灰":"合成土灰"};
+"氧化鈦":[80,{TiO2:1}],"金紅石":matWt({TiO2:90,Fe2O3:9.9,SiO2:.1}),"氧化錫":[151,{SnO2:1}],"矽酸鋯":[183,{ZrO2:1,SiO2:1}],
+"氧化鋯":[123,{ZrO2:1}],"合成土灰":[220,{CaO:.55,K2O:.08,MgO:.08,SiO2:1.6,Al2O3:.15}],"栗皮灰":[220,{CaO:.55,K2O:.08,MgO:.08,SiO2:1.6,Al2O3:.15}],"玻璃粉":[180,{Na2O:.25,CaO:.25,SiO2:2.2}],"碳酸鍶":[148,{SrO:1}],"氧化鉻":[152,{Cr2O3:1}],"氧化鎳":[75,{NiO:1}],"冰晶石":[210,{Na2O:1.5,Al2O3:.5}],"硼熔塊3134":matWt({SiO2:45.56,Al2O3:2,Na2O:10.14,CaO:19.51,B2O3:22.79}),"膨潤土":matWt({SiO2:60.34,Al2O3:19.28,Fe2O3:3.48,Na2O:2.34,MgO:1.67,CaO:.38,TiO2:.22})};
+Object.assign(MAT,{"長石":matWt({SiO2:66,Al2O3:18,K2O:7,Na2O:4,CaO:.5,Fe2O3:.1}),"霞石":matWt({SiO2:60.7,Al2O3:23.3,Na2O:9.8,K2O:4.6,CaO:.7,MgO:.1,Fe2O3:.1}),"透鋰長石":[306,{Li2O:.5,Al2O3:.5,SiO2:4}],"鋰長石":[306,{Li2O:.5,Al2O3:.5,SiO2:4}],"紅土":[260,{Al2O3:.8,SiO2:2.2,Fe2O3:.08}],"黃土":[260,{Al2O3:.8,SiO2:2.2,Fe2O3:.04}],"草木灰":matWt({CaO:37,MgO:11,K2O:16,Na2O:1,P2O5:9,SiO2:7,Fe2O3:1,MnO:2}),"木灰":matWt({CaO:37,MgO:11,K2O:16,Na2O:1,P2O5:9,SiO2:7,Fe2O3:1,MnO:2}),"稻殼灰":[70,{SiO2:1,K2O:.02}],"骨粉":[310,{CaO:3,P2O5:1}],"氧化亞銅":[143,{CuO:2}],"二氧化錳":[87,{MnO:1}],"二氧化鈦":[80,{TiO2:1}],"三氧化二鐵":[160,{Fe2O3:1}],"四氧化三鐵":[232,{Fe2O3:1.33}],"氫氧化鋁":[78,{Al2O3:.5}],"煅燒高嶺":[222,{Al2O3:1,SiO2:2}],"硼熔塊":[200,{CaO:.5,Na2O:.2,B2O3:.6,SiO2:1.6}],"熔塊":[200,{CaO:.5,Na2O:.2,B2O3:.6,SiO2:1.6}],"氧化鋇":[153,{BaO:1}],"氧化鍶":[104,{SrO:1}],"重晶石":[233,{BaO:1}],"螢石":[78,{CaO:1}],"磷酸三鈣":[310,{CaO:3,P2O5:1}]});
+Object.assign(MAT,{"硼熔塊3124":matWt({SiO2:54.94,Al2O3:10.01,Na2O:6.4,K2O:.68,CaO:14.28,B2O3:13.74}),"硼熔塊3110":matWt({SiO2:69.77,Al2O3:3.69,Na2O:15.24,K2O:2.36,CaO:6.29,B2O3:2.64}),"硼熔塊3195":matWt({SiO2:48.35,Al2O3:11.98,Na2O:5.69,CaO:11.36,B2O3:22.62}),"硼酸鈣熔塊":matWt({CaO:19.4,K2O:.4,MgO:3.5,Na2O:4,B2O3:26.8,Al2O3:1,SiO2:14.8}),"Ravenscrag泥漿土":matWt({BaO:.3,MgO:1.7,CaO:10.1,K2O:3,Na2O:.5,TiO2:.4,Al2O3:12.6,SiO2:61.8,Fe2O3:.8}),"Alberta泥漿土":matWt({CaO:5.9,Na2O:2.2,MgO:3.9,TiO2:.3,Al2O3:15.2,P2O5:.1,SiO2:53.54,Fe2O3:4.5,K2O:3.5}),"煅燒氧化鋁":[102,{Al2O3:1}],"黃氧化鐵":[89,{Fe2O3:.5}],"黃赭石":[120,{Fe2O3:.35,Al2O3:.2,SiO2:.6}]});
+Object.assign(MAT,{"Gillespie硼酸鈣":matWt({SiO2:11.8,B2O3:24.5,Al2O3:1.7,SrO:.45,Na2O:3.77,MgO:3.9,CaO:23}),"Gerstley硼酸鈣":matWt({CaO:19.4,K2O:.4,MgO:3.5,Na2O:4,B2O3:26.8,Al2O3:1,SiO2:14.8}),"肯塔基石粉":matWt({SiO2:69,Al2O3:20,CaO:.2,K2O:1.2,MgO:.5,Na2O:.2,TiO2:1.3,Fe2O3:1.8}),"Crocus Martis鐵氧化物":matWt({Fe2O3:88,SiO2:4,Al2O3:3,CaO:1})});
+const ALIAS={"蘇打":"碳酸鈉","小蘇打":"碳酸鈉","石灰粉":"碳酸鈣","白粉":"碳酸鈣","矽粉":"石英","高嶺":"美國高嶺土","瓷石":"瓷土","球土":"球狀黏土","土灰":"合成土灰","灰":"合成土灰","Kentucky Stone":"肯塔基石粉","Gillespie Borate":"Gillespie硼酸鈣","Gerstley Borate":"Gerstley硼酸鈣","Crocus Martis":"Crocus Martis鐵氧化物","Crocus martis":"Crocus Martis鐵氧化物"};
 function matOf(name){let n=String(name||"").trim();if(MAT[n])return[n,MAT[n]];if(ALIAS[n])return[ALIAS[n],MAT[ALIAS[n]]];
  const inside=n.match(/[（(]([^）)]+)[）)]/)?.[1]?.trim();const outside=n.replace(/[（(][^）)]*[）)]/g,"").trim();
  for(const c of[outside,inside]){if(c&&MAT[c])return[c,MAT[c]];if(c&&ALIAS[c])return[ALIAS[c],MAT[ALIAS[c]]]}
@@ -619,9 +645,9 @@ const segerCache=new Map();
 function seger(g){const key=JSON.stringify(g.ingredients||[]);
  if(segerCache.has(key))return segerCache.get(key);
  const r=segerCalc(g);if(segerCache.size>600)segerCache.clear();segerCache.set(key,r);return r}
-function segerCalc(g){const ox={},unknown=[],contrib={};let tot=0;
+function segerCalc(g){const ox={},unknown=[],contrib={};let tot=0,knownParts=0;
  for(const i of g.ingredients||[]){const pv=partsVal(i);tot+=pv;const[mn,m]=matOf(i.name);
-  if(!m){unknown.push(i.name);continue}const mol=pv/m[0];
+  if(!m){unknown.push(i.name);continue}knownParts+=pv;const mol=pv/m[0];
   for(const k in m[1]){ox[k]=(ox[k]||0)+mol*m[1][k];(contrib[k]=contrib[k]||[]).push([i.name,mol*m[1][k]])}}
  const flux=FLUX.reduce((s,k)=>s+(ox[k]||0),0);if(!flux||!tot)return null;
  const u={};for(const k in ox)u[k]=ox[k]/flux;
@@ -635,11 +661,27 @@ function segerCalc(g){const ox={},unknown=[],contrib={};let tot=0;
   {name:"表面亮霧",score:band(ratio,6,11,4,14),note:`SiO₂/Al₂O₃ ${ratio.toFixed(2)}`},
   {name:"穩定抗流",score:band(u.Al2O3||0,.25,.6,.18,.75),note:`Al₂O₃ ${u.Al2O3?.toFixed(2)}，主因 ${mainCause("Al2O3")}`},
   {name:"裂紋風險",score:alkali>.35||u.SiO2>5.5?7:alkali>.25||u.SiO2>5?13:19,note:`鹼金屬占比 ${(alkali*100).toFixed(0)}%（K₂O+Na₂O+Li₂O），越高越易開片`},
-  {name:"助熔組成",score:Math.max(4,20-Math.min(10,unknown.length*4)-((fluxComp[0]?.[1]||0)>.75?5:0)-((u.B2O3||0)>.4?3:0)),note:`主要助熔劑 ${fluxComp[0]?.[0]||"—"} ${((fluxComp[0]?.[1]||0)*100).toFixed(0)}%${unknown.length?"，未辨識 "+unknown.length+" 種扣分":""}`}];
+  {name:"助熔組成",score:Math.max(4,20-((fluxComp[0]?.[1]||0)>.75?5:0)-((u.B2O3||0)>.4?3:0)),note:`主要助熔劑 ${fluxComp[0]?.[0]||"—"} ${((fluxComp[0]?.[1]||0)*100).toFixed(0)}%${unknown.length?"，未辨識原料未計入（覆蓋率 "+Math.round(knownParts/tot*100)+"%）":""}`}];
  const score=subs.reduce((a,x)=>a+x.score,0);
- const surface=ratio>10?"偏亮面、流動性較高":ratio<5?"偏霧面、較不流動":"亮霧適中";
+ const mgCa=(u.MgO||0)+(u.CaO||0);
+ const special=(()=>{const cats=(g.categories||[]).join("、"),nm=String(g.name||"");
+  const slipParts=(g.ingredients||[]).filter(i=>/Alberta|Ravenscrag/.test(i.name||"")).reduce((a,i)=>a+partsVal(i),0);
+  if((u.Al2O3||0)<.08||ratio>25||/結晶|snowflake/i.test(cats+nm))return"結晶／無鋁特殊釉型";
+  if(/志野|shino/i.test(cats+nm)||((u.Al2O3||0)>.75&&alkali>.25))return"志野／高鋁特殊釉型";
+  if(tot&&slipParts/tot>=.3)return"泥漿土特殊釉型";
+  return""})();
+ const surfaceBase=ratio>10?"偏亮面、流動性較高":ratio<5?"偏霧面、較不流動":"亮霧適中";
+ const surfaceNotes=[];
+ if(mgCa>.75)surfaceNotes.push("MgO+CaO 高，冷卻結晶可能霧面");
+ if((u.B2O3||0)>.3)surfaceNotes.push("硼高，早熔且冷卻程序影響表面");
+ if((u.TiO2||0)>.08||(u.ZnO||0)>.2)surfaceNotes.push("鈦／鋅結晶可能乳濁或霧面");
+ if((u.SrO||0)>.3)surfaceNotes.push("鍶高，結晶霧面傾向");
+ const surface=surfaceBase+(surfaceNotes.length?"（"+surfaceNotes.join("；")+"，實際看冷卻）":"");
  const risks=[];if(u.SiO2>5)risks.push("矽高，注意開片");if(u.Al2O3<.25)risks.push("鋁低，釉易流");if((u.CaO||0)>.7)risks.push("鈣高，可能結晶霧面");
  if((u.BaO||0)>.25)risks.push("鋇含量高，留意鋇溶出，食器使用前先確認");if(alkali>.3)risks.push("鹼含量高，蘇打／鹼類可溶性與開片風險較高");
+ if((u.SrO||0)>.15)risks.push("鍶含量高，食器內釉先做溶出確認");
+ if((u.CoO||0)>.02)risks.push("鈷含量偏高，食器內釉先做溶出確認");
+ if((u.CuO||0)>.08)risks.push("銅含量偏高，食器內釉先做溶出確認");
  const has=k=>!!ox[k];let oxTxt=[],redTxt=[];
  if(has("CuO")){oxTxt.push("銅氧化偏綠");redTxt.push("銅還原可能銅紅／紫紅")}
  if(has("Fe2O3")){oxTxt.push("鐵氧化黃褐／鐵紅");redTxt.push("鐵還原青綠、黑褐或兔毫方向");}
@@ -666,13 +708,15 @@ function segerCalc(g){const ox={},unknown=[],contrib={};let tot=0;
  const cause=fluxComp.length?`主要助熔劑 ${fluxComp[0][0]}（${(fluxComp[0][1]*100).toFixed(0)}%），最影響熔融與流動。`:"";
  const reasons=[`SiO₂ ${u.SiO2?.toFixed(2)}`,`Al₂O₃ ${u.Al2O3?.toFixed(2)}`,`SiO₂/Al₂O₃ ${ratio.toFixed(2)}`,`鹼占比 ${(alkali*100).toFixed(0)}%`];
  // 建議試燒溫度：以 SiO2/Al2O3 骨架量扣掉硼與鹼的助熔力估熔融難度，只是試燒起點。
- const refractory=(u.SiO2||0)+2.1*(u.Al2O3||0)-2.6*(u.B2O3||0)-.9*alkali-.45*(u.Li2O||0)-.25*(u.ZnO||0);
+ const refractory=(u.SiO2||0)+1.8*(u.Al2O3||0)-3.5*(u.B2O3||0)-1.45*alkali-.75*(u.Li2O||0)-.55*(u.ZnO||0)-.6*(u.CaO||0)-.5*(u.MgO||0)-.25*((u.SrO||0)+(u.BaO||0))-.8*(u.Fe2O3||0);
  let tempAdvice;
- if(refractory<1.9)tempAdvice={cone:"Cone 4–6",temp:"約 1160–1220°C",basis:"骨架偏少或助熔偏強，預估較早熔融，先低溫試，避免流釉。"};
- else if(refractory<2.95)tempAdvice={cone:"Cone 5–7",temp:"約 1180–1240°C",basis:"熔融難度偏中低，建議先以 Cone 6 附近試燒，再依表面調整。"};
- else if(refractory<4.05)tempAdvice={cone:"Cone 7–9",temp:"約 1240–1280°C",basis:"矽鋁骨架較多，需要較高熱量才容易熔平。"};
- else if(refractory<5.05)tempAdvice={cone:"Cone 9–10",temp:"約 1280–1305°C",basis:"骨架偏高，屬高溫方向；溫度不足容易乾澀、霧面或未熔。"};
+ if(refractory<2.0)tempAdvice={cone:"Cone 4–6",temp:"約 1160–1220°C",basis:"骨架偏少或助熔偏強，預估較早熔融，先低溫試，避免流釉。"};
+ else if(refractory<3.55)tempAdvice={cone:"Cone 5–7",temp:"約 1180–1240°C",basis:"熔融難度偏中低，建議先以 Cone 6 附近試燒，再依表面調整。"};
+ else if(refractory<4.45)tempAdvice={cone:"Cone 7–9",temp:"約 1240–1280°C",basis:"矽鋁骨架較多，需要較高熱量才容易熔平。"};
+ else if(refractory<5.2)tempAdvice={cone:"Cone 9–10",temp:"約 1280–1305°C",basis:"骨架偏高，屬高溫方向；溫度不足容易乾澀、霧面或未熔。"};
  else tempAdvice={cone:"Cone 10 以上",temp:"約 1300°C 以上",basis:"矽鋁量很高，預估耐火；若窯溫到不了，優先改配方助熔，不要只靠拉長保溫。"};
+ if(/青瓷|銅紅|鐵紅/.test((g.categories||[]).join("、")))tempAdvice.basis+=" 青瓷／銅紅／鐵紅等高溫還原效果常另外燒到 Cone 9–10，此區間是化學熔融估計、不是效果溫度。";
+ if(/結晶/.test(special))tempAdvice={cone:"Cone 9–10",temp:"約 1280–1305°C",basis:"結晶釉熔融可能較早，但長晶效果通常需要高溫與控冷；此為效果溫度，不是單純熔融溫度。"};
  const fixes=[];
  if(unknown.length)fixes.push(`先確認未辨識原料「${unknown.join("、")}」的成分，否則溫度與顏色評估都會偏。`);
  if((u.SiO2||0)<2.2)fixes.push("SiO₂ 偏低：若流釉、針孔或太亮，下一版小量加石英（先試 +3～5 份）補玻璃骨架。");
@@ -692,14 +736,14 @@ function segerCalc(g){const ox={},unknown=[],contrib={};let tot=0;
  if((u.Fe2O3||0)>.28)fixes.push("鐵含量偏高：容易深褐／黑、流動與結晶增加；想清亮一點先減鐵原料梯度試燒。");
  if(!fixes.length)fixes.push("目前 Seger 比例大致落在可試燒範圍；先照建議溫度做一片，再只依實際表面決定加矽、加鋁或調整助熔。");
  fixes.push("試燒方法：一次只改一個變因，做「原配方／小改／再小改」3 片梯度，同厚度、同窯位比較。");
- return{u,ratio,score,subs,surface,risks,color,colorOx,colorRed,oxCol,redCol,unknown,fluxComp,cause,reasons,alkali,tempAdvice,fixes}}
+ return{u,ratio,score,scoreLabel:special?"特殊釉型":String(score),special,coverage:tot?knownParts/tot:0,subs,surface,risks,color,colorOx,colorRed,oxCol,redCol,unknown,fluxComp,cause,reasons,alkali,tempAdvice,fixes}}
 function cost(g,grams){const tot=(g.ingredients||[]).reduce((s,i)=>s+partsVal(i),0);if(!tot||!(grams>0))return{amt:null,partial:0,missing:[],per:[]};
  let amt=0;const missing=[],per=[];for(const i of g.ingredients){const p=DB.prices[i.name.trim()];const gr=grams*partsVal(i)/tot;
   if(p==null){missing.push(i.name);per.push({name:i.name,g:gr,amt:null})}else{const a=gr/1000*p;amt+=a;per.push({name:i.name,g:gr,amt:a})}}
  return{amt:missing.length?null:amt,partial:amt,missing,per}}
 function costText(c,prefix=""){if(c.amt!=null)return `${prefix}NT$${c.amt.toFixed(1)}`;
  if(c.missing.length)return `${prefix}至少 NT$${c.partial.toFixed(1)}（缺 ${c.missing.length} 種價）`;return prefix+"未定價"}
-function atmoBadge(a){a=a||"未定";const cls=a==="氧化"?"ox":a==="還原"?"red":"und";return `<span class="atmo ${cls}">${esc(a)}</span>`}
+function atmoBadge(a){a=a||"未定";const cls=a==="氧化"?"ox":a==="還原"?"red":/氧化/.test(a)&&/還原/.test(a)?"ox":"und";return `<span class="atmo ${cls}">${esc(a)}</span>`}
 function grams(g,total){const tot=(g.ingredients||[]).reduce((s,i)=>s+partsVal(i),0);
  return (g.ingredients||[]).map(i=>({...i,g:tot&&total>0?total*partsVal(i)/tot:0}))}
 function coneTempText(g){
@@ -730,7 +774,7 @@ function card(g){const s=seger(g),c=cost(g,1000);
  ${ct?`<div class="coneline">${esc(ct)}</div>`:""}
  ${predSwatches(s)}
  </div></div>
- <div class="cardfoot"><span>評分 ${s?s.score:"—"}</span><span>1kg ${costText(c)}</span><span class="grow"></span><span class="viewlink">查看配方 ›</span></div></div>`}
+ <div class="cardfoot"><span>比例落點 ${s?s.scoreLabel:"—"}</span><span>1kg ${costText(c)}</span><span class="grow"></span><span class="viewlink">查看配方 ›</span></div></div>`}
 function statusText(g){return g.status==="pending_review"?"待核對":g.status==="tested"?"已試燒":"未試燒"}
 function renderFavZone(){const favs=DB.glazes.filter(g=>g.fav);
  $("favzone").innerHTML=favs.length?`<section class="favzone" aria-label="我的最愛">
@@ -749,7 +793,7 @@ function toggleFav(id){const g=DB.glazes.find(x=>x.id===id);if(!g)return;g.fav=!
  const delta=$("list").offsetTop-listTopBefore;
  if(below&&delta)window.scrollTo(0,window.scrollY+delta)}
 function filtered(){const q=$("q").value.trim().toLowerCase(),at=$("f-atmo").value,st=$("f-status").value;
- let arr=DB.glazes.filter(g=>(!curCat||(g.categories||[]).includes(curCat))&&(!at||g.atmosphere===at)
+ let arr=DB.glazes.filter(g=>(!curCat||(g.categories||[]).includes(curCat))&&(!at||g.atmosphere===at||((at==="氧化"||at==="還原")&&(g.atmosphere||"").includes(at)))
  &&(!st||(st==="pending"?!g.verified:st==="done"?!!g.verified:g.status===st))
  &&(!q||[g.code,g.name,(g.categories||[]).join(),g.effectNotes,g.sourcePage,g.notes,g.temp,g.cone,
    (g.ingredients||[]).map(i=>i.name+" "+(i.note||"")).join()].join().toLowerCase().includes(q)));
@@ -811,8 +855,8 @@ function render(opts){opts=opts||{};renderProfile();const n=DB.glazes.length,don
  $("list").innerHTML=!arr.length?(DB.glazes.length&&filtering
   ?`<div class="empty">篩選後沒有符合的釉（資料還在，共 ${DB.glazes.length} 支）<br><button data-action="clear-filters" style="margin-top:10px">清除全部篩選</button></div>`
   :`<div class="empty">還沒有釉藥資料<br>按「＋ 新增釉藥」建立第一支，<br>或到設定匯入備份還原。</div>`)
- :listMode==="table"?`<div class="tablewrap"><table><tr><th>★</th><th>編號</th><th>名稱</th><th>分類</th><th>氣氛</th><th>溫度</th><th>狀態</th><th>評分</th><th>1kg成本</th></tr>
- ${arr.map(g=>{const s=seger(g),c=cost(g,1000);return `<tr tabindex="0" data-action="open-detail" data-id="${esc(g.id)}"><td>${g.fav?'★':'☆'}</td><td>${esc(g.code)}</td><td>${esc(g.name)}</td><td>${esc((g.categories||[]).join('、'))}</td><td>${atmoBadge(g.atmosphere)}</td><td>${esc(coneTempText(g))}</td><td>${statusText(g)}</td><td>${s?s.score:'—'}</td><td>${costText(c)}</td></tr>`}).join("")}</table></div>`
+ :listMode==="table"?`<div class="tablewrap"><table><tr><th>★</th><th>編號</th><th>名稱</th><th>分類</th><th>氣氛</th><th>溫度</th><th>狀態</th><th>比例落點</th><th>1kg成本</th></tr>
+ ${arr.map(g=>{const s=seger(g),c=cost(g,1000);return `<tr tabindex="0" data-action="open-detail" data-id="${esc(g.id)}"><td>${g.fav?'★':'☆'}</td><td>${esc(g.code)}</td><td>${esc(g.name)}</td><td>${esc((g.categories||[]).join('、'))}</td><td>${atmoBadge(g.atmosphere)}</td><td>${esc(coneTempText(g))}</td><td>${statusText(g)}</td><td>${s?s.scoreLabel:'—'}</td><td>${costText(c)}</td></tr>`}).join("")}</table></div>`
  :arr.map(card).join("");}
  if(curView==="verify"){renderVerify();renderSourceOverview()}
  if(curView==="fav")$("favlist").innerHTML=favs.length?favs.map(card).join(""):`<div class="empty">尚未收藏。點卡片上的 ☆ 打星。</div>`;
@@ -852,7 +896,7 @@ function openDetail(id,noPush,opts){opts=opts||{};const g=DB.glazes.find(x=>x.id
  <div class="progress"><i id="batch-progress" style="width:0%"></i></div><p class="mut" id="batch-progress-text">秤量進度 0/${rows.length}（打勾會存在本機）</p>
  <button data-action="hide-cost" data-id="${esc(g.id)}">${hideCost?'顯示成本':'隱藏成本'}</button>
  <button class="teal" data-action="copy-recipe" data-id="${esc(g.id)}">複製配方文字</button></div>
- <div class="card"><h3>Seger 分析 ${s?`<span class="score">${s.score} 分</span>`:""}</h3>
+ <div class="card"><h3>Seger 分析 ${s?`<span class="score">比例落點 ${s.scoreLabel}${s.special?"":" 分"}</span>`:""}</h3>
  ${s?`<p>${s.surface}。SiO₂/Al₂O₃ = ${s.ratio.toFixed(2)}。${esc(s.risks.join('；'))}</p>
  <p><span class="atmo ox">氧化</span> <span class="swatch" style="background:${s.oxCol}"></span>${esc(s.colorOx)}</p>
  <p><span class="atmo red">還原</span> <span class="swatch" style="background:${s.redCol}"></span>${esc(s.colorRed)}</p>
@@ -861,17 +905,18 @@ function openDetail(id,noPush,opts){opts=opts||{};const g=DB.glazes.find(x=>x.id
   <p class="mut">${esc(s.tempAdvice.basis)}${g.temp||g.cone?` 目前紀錄：${esc(g.temp||"—")}${g.cone?"／錐 "+esc(g.cone):""}；若已燒得好，以實際紀錄為準，建議值只作下一次試燒起點。`:" 目前尚未填燒成溫度，可先用這個範圍試燒。"}</p>
   <b>配方未來修正方向</b><ul>${s.fixes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
   <p class="mut">溫度是依 Seger 骨架與助熔力估的起點，會受土、厚度、升溫曲線與窯位影響，不能取代試燒。</p></div>
-  ${s.unknown.length?`<p class="warn">未辨識原料（未計入）：${esc(s.unknown.join('、'))}</p>`:""}
- <h4>五項評分明細（各 20 分）</h4>
+  ${s.unknown.length?`<p class="warn">未辨識原料（未計入，覆蓋率 ${Math.round(s.coverage*100)}%）：${esc(s.unknown.join('、'))}</p>`:""}
+ ${s.special?`<p class="warn">${esc(s.special)}：不適用通用比例帶，五項明細只供看比例方向，不是品質判斷。</p>`:""}
+ <h4>五項比例落點明細（各 20 分，通用比例帶參考）</h4>
  ${s.subs.map(x=>`<div class="subscore"><span>${x.name}</span><span class="bar"><i style="width:${x.score*5}%"></i></span><b>${x.score}/20</b></div><p class="mut" style="margin:0 0 6px 94px">${esc(x.note)}</p>`).join("")}
- <p class="mut">${esc(s.cause)} 評分依據：${esc(s.reasons.join('、'))}。</p>
+ <p class="mut">${esc(s.cause)} 比例落點依據：${esc(s.reasons.join('、'))}。</p>
  <details id="seger-details"><summary>Seger 細節（助熔劑 = 1）</summary>
  <p class="mut">助熔劑組成（RO＋R₂O 合計正規化為 1）：</p>
  <div class="fluxbar">${s.fluxComp.map(([k,v],i)=>`<i style="width:${v*100}%;background:${["#f5b921","#2ee6c8","#38bdf8","#ff9f2e","#c084fc","#94a3b8","#f472b6","#a3e635"][i%8]}" title="${k}"></i>`).join("")}</div>
  <p class="mut">${s.fluxComp.map(([k,v])=>k+" "+(v*100).toFixed(0)+"%").join("、")}</p>
  <table><tr><th>氧化物</th><th>Seger 係數</th><th>組別</th></tr>${Object.entries(s.u).sort().map(([k,v])=>`<tr><td>${k}</td><td>${v.toFixed(3)}</td><td class="mut">${FLUX.includes(k)?"助熔 RO/R₂O":["Al2O3","B2O3","Fe2O3","Cr2O3"].includes(k)?"中間 R₂O₃":"玻璃形成 RO₂/其他"}</td></tr>`).join("")}</table>
- <p class="mut">塞格式說明：每種原料先用「份數 ÷ 莫耳質量 × 氧化物係數」換成氧化物莫耳數，再把全部助熔劑（K₂O、Na₂O、Li₂O、CaO、MgO、BaO、SrO、ZnO）總和縮放為 1，其餘氧化物同比例縮放。SiO₂ 看玻璃骨架與亮霧，Al₂O₃ 看黏度與抗流，兩者比值判斷表面；鹼金屬占比越高越易開片。原料組成用常見典型分析近似，長石、土、灰各地有差，評分只作篩選參考，不能取代試燒；特殊效果釉（縮釉、結晶、志野等）分數自然偏低。</p></details>
- <p class="mut">評分是參考，不能取代試燒。氧化／還原呈色以實際燒成為準。</p>`
+ <p class="mut">塞格式說明：每種原料先用「份數 ÷ 莫耳質量 × 氧化物係數」換成氧化物莫耳數，再把全部助熔劑（K₂O、Na₂O、Li₂O、CaO、MgO、BaO、SrO、ZnO）總和縮放為 1，其餘氧化物同比例縮放。SiO₂ 看玻璃骨架與亮霧，Al₂O₃ 看黏度與抗流，兩者比值判斷表面；鹼金屬占比越高越易開片。原料組成用典型實測分析近似（2026-12-21 校準），長石、土、灰依供應商批次浮動；比例落點只作篩選參考、不是品質評分，不能取代試燒；結晶、志野、泥漿土等特殊釉型標示「特殊釉型」。</p></details>
+ <p class="mut">比例落點是參考、不是品質評分，不能取代試燒。氧化／還原呈色以實際燒成為準。</p>`
  :"<p class='mut'>原料不足或未辨識，無法計算 Seger。</p>"}</div>
  <div class="card"><h3>試燒紀錄</h3>
  ${(g.firingLogs||[]).map((l,i)=>`<div class="log"><b>${esc(l.date||'未填日期')}</b> ${esc(l.temp||'')} ${esc(l.cone||'')} ${atmoBadge(l.atmosphere)} ${esc(l.kiln||'')}
@@ -881,7 +926,7 @@ function openDetail(id,noPush,opts){opts=opts||{};const g=DB.glazes.find(x=>x.id
  <label>日期</label><input type="date" id="log-date">
  <div class="row"><div class="grow"><label>溫度（選項）</label><select id="log-temp" data-change="sync-tempcone" data-prefix="log" data-src="temp">${tempOptions()}</select></div>
  <div class="grow"><label>錐號（選項）</label><select id="log-cone" data-change="sync-tempcone" data-prefix="log" data-src="cone">${coneOptions()}</select></div>
- <div class="grow"><label>氣氛</label><select id="log-atmo"><option value="未定">未定</option><option value="氧化">氧化</option><option value="還原">還原</option></select></div>
+ <div class="grow"><label>氣氛</label><select id="log-atmo"><option value="未定">未定</option><option value="氧化">氧化</option><option value="還原">還原</option><option value="氧化／還原">氧化／還原</option><option value="氧化／中性／還原">氧化／中性／還原</option></select></div>
  <div class="grow"><label>窯</label><input id="log-kiln"></div></div>
  <p class="mut" id="log-temp-hint"></p><label>結果</label><textarea id="log-result" rows="2"></textarea>
  <label>備註</label><textarea id="log-notes" rows="2"></textarea>
@@ -1077,7 +1122,7 @@ function openEdit(id){matCatalogCache=null;editId=id||null;const g=id?DB.glazes.
  <label>編號</label><input id="e-code" value="${esc(g.code||'')}">
  <label>名稱</label><input id="e-name" value="${esc(g.name||'')}">
  <label>分類（逗號分隔，可多個）</label><input id="e-cats" value="${esc((g.categories||[]).join(','))}">
- <div class="row"><div class="grow"><label>氣氛</label><select id="e-atmo">${[["未定","未定"],["氧化","氧化"],["還原","還原"]].map(([a,t])=>`<option value="${a}" ${g.atmosphere===a?'selected':''}>${t}</option>`).join("")}</select></div>
+ <div class="row"><div class="grow"><label>氣氛</label><select id="e-atmo">${[["未定","未定"],["氧化","氧化"],["還原","還原"],["氧化／還原","氧化／還原"],["氧化／中性／還原","氧化／中性／還原"]].map(([a,t])=>`<option value="${a}" ${g.atmosphere===a?'selected':''}>${t}</option>`).join("")}</select></div>
  <div class="grow"><label>燒成溫度（選項）</label><select id="e-temp" data-change="sync-tempcone" data-prefix="e" data-src="temp">${tempOptions(g.temp||'')}</select></div>
  <div class="grow"><label>錐號（選項）</label><select id="e-cone" data-change="sync-tempcone" data-prefix="e" data-src="cone">${coneOptions(g.cone||'')}</select></div></div><p class="mut" id="e-temp-hint"></p>
  <label>原料（連續填：填完份數按 Enter 自動下一列）</label>
@@ -1270,10 +1315,10 @@ function undoImport(){
  const cur=DB;DB=lastImportBackup;
  if(!save()){DB=cur;render();toast("復原未儲存（容量不足）");return}
  lastImportBackup=null;toast("已復原匯入前資料")}
-function exportExcel(){const rows=[["編號","名稱","分類","氣氛","溫度","錐號","Seger建議溫度","Seger建議錐號","配方修正方向","狀態","最愛","評分","1kg成本","原料(份數)","原料1kg克數","效果備註","來源頁","試燒紀錄","備註"]];
+function exportExcel(){const rows=[["編號","名稱","分類","氣氛","溫度","錐號","Seger建議溫度","Seger建議錐號","配方修正方向","狀態","最愛","比例落點","1kg成本","原料(份數)","原料1kg克數","效果備註","來源頁","試燒紀錄","備註"]];
  for(const g of DB.glazes){const s=seger(g),c=cost(g,1000);
  rows.push([g.code,g.name,(g.categories||[]).join("、"),g.atmosphere,g.temp,g.cone,s?s.tempAdvice.temp:"",s?s.tempAdvice.cone:"",s?s.fixes.join("；"):"",statusText(g),g.fav?"★":"",
- s?s.score:"",costText(c),
+ s?s.scoreLabel:"",costText(c),
  (g.ingredients||[]).map(i=>`${i.name}:${i.parts}`).join("；"),
  grams(g,1000).map(r=>`${r.name}:${r.g.toFixed(1)}g`).join("；"),g.effectNotes||"",g.sourcePage||"",
  (g.firingLogs||[]).map(l=>[l.date,l.temp,l.cone,l.atmosphere,l.result].filter(Boolean).join(" ")).join("；"),g.notes||""])}
