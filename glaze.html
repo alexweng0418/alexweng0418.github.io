@@ -459,6 +459,19 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 .priceadd #p-unit{grid-column:2;width:118px}
 .priceadd #p-note{grid-column:1}
 .priceadd button{grid-column:2;white-space:nowrap}
+
+/* 錄影問題修復2（2026-12-21）：原料清單滑動殘影重疊／底部中間^壓鈕／自動列表被鍵盤遮 */
+/* 原料清單：取消 contain 與 grid（Android 巢狀捲動重繪殘影、成分文字溢出卡片），改單欄實底列，文字在卡內換行 */
+.mat-list{display:block;contain:none;background:#fff;border:1px solid var(--line2);border-radius:14px;padding:8px;overflow-y:auto;overscroll-behavior:contain}
+.mat-item{display:block;width:100%;margin:0 0 8px;background:#faf7f0;overflow:hidden;overflow-wrap:anywhere;text-align:left}
+.mat-item:last-child{margin-bottom:0}
+.mat-item b,.mat-item span{overflow-wrap:anywhere;word-break:break-word}
+/* 底部取消／儲存：兩鈕中間留大間距，瀏覽器浮動 ^ 落在間距不壓按鈕；上緣加留白 */
+.stickybar{gap:56px;padding-top:16px}
+.stickybar.detailbar{gap:7px;padding-top:12px}
+@media(max-width:380px){.stickybar{gap:44px}.stickybar.detailbar{gap:6px}}
+/* 自動列表：下方空間不足（鍵盤遮擋）時改往上開 */
+.ing-suggest.up{top:auto;bottom:calc(100% + 4px);box-shadow:0 -14px 34px rgba(60,48,30,.18)}
 </style></head><body>
 <header id="app-header"><div class="topbar"><button class="profilebtn" data-action="open-profile" aria-label="個人資料"><span class="avatar" id="profile-avatar">釉</span><span class="profiletxt"><b id="profile-name">建立個人資料</b><span id="profile-sub">姓名／工作室，點此輸入</span></span></button><button class="gold addtop" data-action="open-edit">+ 新增釉藥</button></div><div class="titlerow"><h1>釉藥建檔</h1><span class="count" id="stats-count"></span></div><div class="subline"><span class="sub" id="stats">資料只存在這支手機</span></div></header>
 <main>
@@ -509,7 +522,7 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 <details class="faq"><summary>自己新增的配方，會有 Seger（塞格式）分析嗎？</summary><p>會。只要原料名稱是系統認得的，新增的配方一樣會算 Seger 分析、比例落點、氧化／還原呈色預測和建議燒成溫度。如果原料名稱打錯、或是不常見的原料，詳情裡會寫「未辨識原料（未計入）」，那幾種就不會算進去，分析會比較不準。碳酸鹽和氧化物是不同原料（例如碳酸銅≠氧化銅），照原名填，不要互換。色料成分未知，顏色預測會標明無法判斷，這是正常的。</p></details>
 <details class="faq"><summary>字會不會太小？</summary><p>這一版特別把操作和資訊的字放大，釉名小一點不搶畫面，試片圖、Cone 溫度、氧化／還原色票一眼看得到，長輩看不吃力。</p></details>
 <details class="faq"><summary>狀態分級、排除原料、顏色搜尋、相似釉怎麼用？</summary><p>總表上方「草稿／試燒中／已試燒」可依階段篩選，階段在編輯頁可改。點「篩選 · 顏色／分類／排除」展開後，顏色用一條拉桿選（左黑、右白、中間色域，下方明暗微調），也可選氣氛、表面分類、風格精選（青瓷、銅紅、天目、志野、結晶、灰釉、鐵紅、兔毫，數字是目前支數；其他分類打搜尋找得到）、加入要排除的原料（例：鋰輝石、硼熔塊）找替代配方；「清除全部篩選」一次清掉搜尋、階段、顏色、分類、氣氛與排除。卡片或詳情點「相似釉」，會從下方彈出化學比例＋預測呈色一起看的相似釉，顏色明顯不同的會往後排，每支有「顏色接近／顏色不同」小標示；不會打亂原本畫面，關閉就回原位置，實際呈色以試燒為準。</p></details>
-<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-dedup，看到這個版本就是新的。</p></details>
+<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-matfix，看到這個版本就是新的。</p></details>
 <p class="mut" id="storage-info"></p></div>
 </section></main>
 <nav><button data-v="home" class="on" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>總表</span></button><button data-v="verify" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>核對</span></button><button data-v="fav" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 9.5l5.2-.7z"/></svg><span>最愛</span></button><button data-v="set" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>設定</span></button></nav>
@@ -523,7 +536,7 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.21-dedup";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.21-matfix";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
 let curCat="",curStage="",curAtmo="",excludeMats=[],colorPick="",colorPickName="",colorPos=52,colorLight=45,catNavOpen=false,curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home";
@@ -1371,7 +1384,11 @@ function showIngSuggest(input){const row=input.closest(".ing");if(!row)return;
  if(!arr.length||(arr.length===1&&arr[0].name===input.value.trim()))return;
  const box=document.createElement("div");box.className="ing-suggest";box.setAttribute("role","listbox");
  box.innerHTML=arr.map(e=>`<button type="button" data-action="ing-suggest" data-name="${esc(e.name)}"><b>${esc(e.name)}</b>${e.price!=null?`<span>NT$${e.price}/kg</span>`:""}</button>`).join("");
- row.appendChild(box)}
+ row.appendChild(box);
+ try{const r=input.getBoundingClientRect(),vv=window.visualViewport,vh=vv?vv.height:innerHeight,vo=vv?vv.offsetTop:0;
+  const below=vo+vh-r.bottom-8,above=r.top-vo-8,bh=box.offsetHeight;
+  if(below<Math.min(bh,150)&&above>below){box.classList.add("up");box.style.maxHeight=Math.max(96,Math.min(252,above))+"px"}
+  else box.style.maxHeight=Math.max(96,Math.min(252,below))+"px"}catch(e){}}
 function focusIngInput(input){if(!input)return;
  try{input.focus({preventScroll:true})}catch(e){input.focus()}
  try{const r=input.getBoundingClientRect(),vh=(window.visualViewport?visualViewport.height:innerHeight);
