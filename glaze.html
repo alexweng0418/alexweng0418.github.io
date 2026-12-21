@@ -311,7 +311,7 @@ details.faq ol{margin:2px 0 12px;padding-left:24px}
 .catbar>.chips{flex:1;min-width:0}
 .catbar>.cat-toggle{flex:none;min-height:44px;border:1px solid var(--line)!important;border-radius:999px;background:var(--paper)!important;color:var(--txt)!important;font-size:16px!important;font-weight:700;padding:9px 14px!important;white-space:nowrap}
 
-/* 卡片精簡與字體放大（2026-12-21）：刪卡片原料預覽行；氧化太陽／還原月亮線條符號在左、預測色票在右；非標題字體與造型放大一階，標題與釉名不動 */
+/* 卡片精簡與字體放大（2026-12-21）：刪卡片原料預覽行；氧化／還原文字在左、預測色票在右（2026-12-21 用戶要求刪標示符號）；非標題字體與造型放大一階，標題與釉名不動 */
 body{font-size:18px}
 .profiletxt b{font-size:18px}.profiletxt span{font-size:15px}
 button.gold.addtop{font-size:17px}
@@ -370,7 +370,7 @@ details.faq>summary{font-size:18px}details.faq p,details.faq li{font-size:17px}
 <input id="q" class="search" placeholder="搜尋名稱、編號或原料" aria-label="搜尋釉藥">
 <div id="cats"></div>
 <details class="filterbox" id="filter-box"><summary><span id="filter-summary">篩選與排序</span></summary>
-<div class="row"><select id="f-atmo" class="grow"><option value="">全部氣氛</option><option value="氧化">◎ 氧化</option><option value="還原">◐ 還原</option><option value="未定">○ 未定</option></select>
+<div class="row"><select id="f-atmo" class="grow"><option value="">全部氣氛</option><option value="氧化">氧化</option><option value="還原">還原</option><option value="未定">未定</option></select>
 <select id="f-status" class="grow"><option value="">全部狀態</option><option value="pending">待核對</option><option value="done">已核對</option><option value="untested">未試燒</option><option value="tested">已試燒</option></select>
 <select id="sort" class="grow"><option value="name">名稱排序</option><option value="score">評分高到低</option><option value="new">建立時間</option></select></div>
 <div class="row" style="margin-top:10px"><button id="view-card" class="on" data-action="list-mode" data-mode="card">卡片</button>
@@ -401,7 +401,7 @@ details.faq>summary{font-size:18px}details.faq p,details.faq li{font-size:17px}
 <details class="faq"><summary>有備份功能嗎？</summary><p>有。上面「備份 / 還原 → 匯出備份檔」會下載一個備份檔，建議定期匯出、存在自己找得到的地方。換手機或資料不見時，在新手機按「匯入還原」選備份檔即可。匯入前會先顯示預覽（新增幾支、跳過幾支），確認後才寫入，不會直接覆蓋舊資料。</p></details>
 <details class="faq"><summary>自己新增的配方，會有 Seger（塞格式）分析嗎？</summary><p>會。只要原料名稱是系統認得的，新增的配方一樣會算 Seger 分析、評分、氧化／還原呈色預測和建議燒成溫度。如果原料名稱打錯、或是不常見的原料，詳情裡會寫「未辨識原料（未計入）」，那幾種就不會算進去，分析會比較不準。碳酸鹽和氧化物是不同原料（例如碳酸銅≠氧化銅），照原名填，不要互換。色料成分未知，顏色預測會標明無法判斷，這是正常的。</p></details>
 <details class="faq"><summary>字會不會太小？</summary><p>這一版特別把操作和資訊的字放大，釉名小一點不搶畫面，試片圖、Cone 溫度、氧化／還原色票一眼看得到，長輩看不吃力。</p></details>
-<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-patrol，看到這個版本就是新的。</p></details>
+<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-atmoplain，看到這個版本就是新的。</p></details>
 <p class="mut" id="storage-info"></p></div>
 </section></main>
 <nav><button data-v="home" class="on" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>總表</span></button><button data-v="verify" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>核對</span></button><button data-v="fav" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 9.5l5.2-.7z"/></svg><span>最愛</span></button><button data-v="set" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>設定</span></button></nav>
@@ -414,7 +414,7 @@ details.faq>summary{font-size:18px}details.faq p,details.faq li{font-size:17px}
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.21-patrol";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.21-atmoplain";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
 let curCat="",catNavOpen=false,curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home";
@@ -699,8 +699,7 @@ function cost(g,grams){const tot=(g.ingredients||[]).reduce((s,i)=>s+partsVal(i)
  return{amt:missing.length?null:amt,partial:amt,missing,per}}
 function costText(c,prefix=""){if(c.amt!=null)return `${prefix}NT$${c.amt.toFixed(1)}`;
  if(c.missing.length)return `${prefix}至少 NT$${c.partial.toFixed(1)}（缺 ${c.missing.length} 種價）`;return prefix+"未定價"}
-const ATMO_ICO={"氧化":`<svg class="atmo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>`,"還原":`<svg class="atmo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>`,"未定":`<svg class="atmo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7" stroke-dasharray="3.5 3.5"/></svg>`};
-function atmoBadge(a){a=a||"未定";const cls=a==="氧化"?"ox":a==="還原"?"red":"und";return `<span class="atmo ${cls}">${ATMO_ICO[a]||ATMO_ICO["未定"]}${esc(a)}</span>`}
+function atmoBadge(a){a=a||"未定";const cls=a==="氧化"?"ox":a==="還原"?"red":"und";return `<span class="atmo ${cls}">${esc(a)}</span>`}
 function grams(g,total){const tot=(g.ingredients||[]).reduce((s,i)=>s+partsVal(i),0);
  return (g.ingredients||[]).map(i=>({...i,g:tot&&total>0?total*partsVal(i)/tot:0}))}
 function coneTempText(g){
@@ -714,8 +713,8 @@ function displayName(g){
  const n=String(g.name||g.code||"").trim();
  return n.replace(/[（(]範例[，,]可刪除[）)]\s*$/,"").trim()||n}
 function predSwatches(s){
- if(!s)return `<div class="predrow" aria-label="Seger 預測呈色"><span class="pred"><span class="plab ox">${ATMO_ICO["氧化"]}氧化</span><span class="pdot" style="background:#cfc8b8"></span></span><span class="pred"><span class="plab red">${ATMO_ICO["還原"]}還原</span><span class="pdot" style="background:#b9b2a2"></span></span><span class="predcap">Seger 無法預測</span></div>`;
- return `<div class="predrow" aria-label="Seger 預測呈色"><span class="pred" title="氧化預測：${esc(s.colorOx)}"><span class="plab ox">${ATMO_ICO["氧化"]}氧化</span><span class="pdot" style="background:${s.oxCol}"></span></span><span class="pred" title="還原預測：${esc(s.colorRed)}"><span class="plab red">${ATMO_ICO["還原"]}還原</span><span class="pdot" style="background:${s.redCol}"></span></span></div>`}
+ if(!s)return `<div class="predrow" aria-label="Seger 預測呈色"><span class="pred"><span class="plab ox">氧化</span><span class="pdot" style="background:#cfc8b8"></span></span><span class="pred"><span class="plab red">還原</span><span class="pdot" style="background:#b9b2a2"></span></span><span class="predcap">Seger 無法預測</span></div>`;
+ return `<div class="predrow" aria-label="Seger 預測呈色"><span class="pred" title="氧化預測：${esc(s.colorOx)}"><span class="plab ox">氧化</span><span class="pdot" style="background:${s.oxCol}"></span></span><span class="pred" title="還原預測：${esc(s.colorRed)}"><span class="plab red">還原</span><span class="pdot" style="background:${s.redCol}"></span></span></div>`}
 function card(g){const s=seger(g),c=cost(g,1000);
  const thumb=safeImgSrc((g.testPhotos||[])[0]||g.testPhoto);
  const cats=(g.categories||[]).filter(x=>x!=="範例"||(g.categories||[]).length===1);
@@ -855,8 +854,8 @@ function openDetail(id,noPush,opts){opts=opts||{};const g=DB.glazes.find(x=>x.id
  <button class="teal" data-action="copy-recipe" data-id="${esc(g.id)}">複製配方文字</button></div>
  <div class="card"><h3>Seger 分析 ${s?`<span class="score">${s.score} 分</span>`:""}</h3>
  ${s?`<p>${s.surface}。SiO₂/Al₂O₃ = ${s.ratio.toFixed(2)}。${esc(s.risks.join('；'))}</p>
- <p><span class="atmo ox">${ATMO_ICO["氧化"]}氧化</span> <span class="swatch" style="background:${s.oxCol}"></span>${esc(s.colorOx)}</p>
- <p><span class="atmo red">${ATMO_ICO["還原"]}還原</span> <span class="swatch" style="background:${s.redCol}"></span>${esc(s.colorRed)}</p>
+ <p><span class="atmo ox">氧化</span> <span class="swatch" style="background:${s.oxCol}"></span>${esc(s.colorOx)}</p>
+ <p><span class="atmo red">還原</span> <span class="swatch" style="background:${s.redCol}"></span>${esc(s.colorRed)}</p>
   <div class="advice"><h4>Seger 建議試燒溫度與修正方向</h4>
   <p><span class="tempbig">${esc(s.tempAdvice.temp)}</span> <b>${esc(s.tempAdvice.cone)}</b></p>
   <p class="mut">${esc(s.tempAdvice.basis)}${g.temp||g.cone?` 目前紀錄：${esc(g.temp||"—")}${g.cone?"／錐 "+esc(g.cone):""}；若已燒得好，以實際紀錄為準，建議值只作下一次試燒起點。`:" 目前尚未填燒成溫度，可先用這個範圍試燒。"}</p>
@@ -882,7 +881,7 @@ function openDetail(id,noPush,opts){opts=opts||{};const g=DB.glazes.find(x=>x.id
  <label>日期</label><input type="date" id="log-date">
  <div class="row"><div class="grow"><label>溫度（選項）</label><select id="log-temp" data-change="sync-tempcone" data-prefix="log" data-src="temp">${tempOptions()}</select></div>
  <div class="grow"><label>錐號（選項）</label><select id="log-cone" data-change="sync-tempcone" data-prefix="log" data-src="cone">${coneOptions()}</select></div>
- <div class="grow"><label>氣氛</label><select id="log-atmo"><option value="未定">○ 未定</option><option value="氧化">◎ 氧化</option><option value="還原">◐ 還原</option></select></div>
+ <div class="grow"><label>氣氛</label><select id="log-atmo"><option value="未定">未定</option><option value="氧化">氧化</option><option value="還原">還原</option></select></div>
  <div class="grow"><label>窯</label><input id="log-kiln"></div></div>
  <p class="mut" id="log-temp-hint"></p><label>結果</label><textarea id="log-result" rows="2"></textarea>
  <label>備註</label><textarea id="log-notes" rows="2"></textarea>
@@ -1078,7 +1077,7 @@ function openEdit(id){matCatalogCache=null;editId=id||null;const g=id?DB.glazes.
  <label>編號</label><input id="e-code" value="${esc(g.code||'')}">
  <label>名稱</label><input id="e-name" value="${esc(g.name||'')}">
  <label>分類（逗號分隔，可多個）</label><input id="e-cats" value="${esc((g.categories||[]).join(','))}">
- <div class="row"><div class="grow"><label>氣氛</label><select id="e-atmo">${[["未定","○ 未定"],["氧化","◎ 氧化"],["還原","◐ 還原"]].map(([a,t])=>`<option value="${a}" ${g.atmosphere===a?'selected':''}>${t}</option>`).join("")}</select></div>
+ <div class="row"><div class="grow"><label>氣氛</label><select id="e-atmo">${[["未定","未定"],["氧化","氧化"],["還原","還原"]].map(([a,t])=>`<option value="${a}" ${g.atmosphere===a?'selected':''}>${t}</option>`).join("")}</select></div>
  <div class="grow"><label>燒成溫度（選項）</label><select id="e-temp" data-change="sync-tempcone" data-prefix="e" data-src="temp">${tempOptions(g.temp||'')}</select></div>
  <div class="grow"><label>錐號（選項）</label><select id="e-cone" data-change="sync-tempcone" data-prefix="e" data-src="cone">${coneOptions(g.cone||'')}</select></div></div><p class="mut" id="e-temp-hint"></p>
  <label>原料（連續填：填完份數按 Enter 自動下一列）</label>
