@@ -578,8 +578,8 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 <details class="faq"><summary>字會不會太小？</summary><p>這一版特別把操作和資訊的字放大，釉名小一點不搶畫面，試片圖、Cone 溫度、氧化／還原色票一眼看得到，長輩看不吃力。</p></details>
 <details class="faq"><summary>狀態分級、排除原料、顏色搜尋、相似釉怎麼用？</summary><p>總表上方「草稿／試燒中／已試燒」可依階段篩選，階段在編輯頁可改。點「篩選 · 顏色／分類／排除」展開後，顏色用一條拉桿選（左黑、右白、中間色域，下方明暗微調），也可選氣氛、表面分類、風格精選（青瓷、銅紅、天目、志野、結晶、灰釉、鐵紅、兔毫，數字是目前支數；其他分類打搜尋找得到）、加入要排除的原料（例：鋰輝石、硼熔塊）找替代配方；「清除全部篩選」一次清掉搜尋、階段、顏色、分類、氣氛與排除。卡片或詳情點「相似釉」，會從下方彈出化學比例＋預測呈色一起看的相似釉，顏色明顯不同的會往後排，每支有「顏色接近／顏色不同」小標示；不會打亂原本畫面，關閉就回原位置，實際呈色以試燒為準。詳情的 Seger 分析裡有曲線表（Stull 圖）：星星是這支釉的落點，圓點是相似釉（點了看那支），分未熔、開片、霧面、半霧面、5–6 過渡帶、亮面、未熔／失透等傾向區（圖文同一套邊界），下方有帶錐號、硼與結晶條件的白話判讀；原圖 Cone 11、助熔固定，換錐號／助熔／冷卻邊界會移，只看方向、不能取代試燒。切換擴展 UMF 時主星星不動，只顯示空心對照星。</p></details>
 <details class="faq"><summary>配釉時可以邊改邊算 Seger 嗎？</summary><p>可以。新增或編輯釉藥時，原料下方有「配釉即時 Seger」：改原料或份數（克數比例），比例落點白話、建議試燒溫度與曲線表星星會馬上更新，不用先儲存。原料很多、完整面板在畫面外時，底部儲存列上方有一條即時小條（比例落點＋白話區＋建議 Cone），改上面原料也看得到；點小條會跳到完整曲線表。先只看白話判讀就好；三欄數字（助熔／穩定／玻璃形成）收在下方，點開才看，也可切 UMF／擴展 UMF。試算不會改到已儲存的配方，按「儲存」才寫入；取消離開就捨棄試算。</p></details>
-<details class="faq"><summary>曲線判讀準嗎？校準依據是什麼？</summary><p>2026-12-22 用 Glazy 公開配方做聚合校準，共 163 支（第一批 74 支定邊界，第二批 89 支獨立驗證：霧面 27、緞面／半霧 36、亮面 26，含 Cone 04–10 與誤差區補樣），只用表面標示、錐號與 UMF 組成統計，不複製配方與照片。只看矽鋁比的舊規則在獨立樣本嚴格命中 58%（52/89）；加入鎂／鍶／鋇結晶、鈦／鋅、高鋁降亮與硼升亮的校準分數後，重複分層交叉驗證嚴格命中約 61%，誤差多半只差一級（霧↔緞或緞↔亮，相鄰命中約 99%）。緞面本身與霧、亮大量重疊，化學組成判不到完美，冷卻、厚度、胎體與實際錐號仍會翻面；判讀只給傾向。資料來源：Glazy.org 貢獻者，CC BY-NC-SA 4.0（https://help.glazy.org/about/data-use-policy）；本校準為非商業聚合統計。</p></details>
-<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方的版本號，最新版是 2026.12.22-glazycal2，看到這個版本就是新的。</p></details>
+<details class="faq"><summary>曲線判讀準嗎？校準依據是什麼？</summary><p>2026-12-22 用 Glazy 公開配方做聚合校準，共 163 支（第一批 74 支定邊界，第二批 89 支獨立驗證：霧面 27、緞面／半霧 36、亮面 26，含 Cone 04–10 與誤差區補樣），只用表面標示、錐號與 UMF 組成統計，不複製配方與照片。只看矽鋁比的舊規則在獨立樣本嚴格命中 58%（52/89）；加入鎂／鍶／鋇結晶、鈦／鋅、高鋁、高鈣（CaO>0.55，Digitalfire 極限公式方向）降亮與硼升亮的校準分數後，重複分層交叉驗證嚴格命中約 61%，誤差多半只差一級（霧↔緞或緞↔亮，相鄰命中約 99%）。緞面本身與霧、亮大量重疊，化學組成判不到完美，冷卻、厚度、胎體與實際錐號仍會翻面；判讀只給傾向。外部大樣本對照：GlazyBench 23,148 支（表面標示訓練 6,844＋測試 3,730，九分類最佳模型 42.1%）與 Stull Atlas 10,000+ 支均顯示霧／緞／亮大量重疊，支持只給傾向；Digitalfire／Cushing 極限公式支持高鎂高鈣降亮。資料來源：Glazy.org 貢獻者，CC BY-NC-SA 4.0（https://help.glazy.org/about/data-use-policy）；本校準為非商業聚合統計，不複製配方。</p></details>
+<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方的版本號，最新版是 2026.12.22-cal3，看到這個版本就是新的。</p></details>
 <p class="mut" id="storage-info"></p><div class="credit">本系統由翁健鑫建置<br>一抹煦 · 造所</div></div>
 </section></main>
 <nav><button data-v="home" class="on" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>總表</span></button><button data-v="verify" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>核對</span></button><button data-v="fav" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 9.5l5.2-.7z"/></svg><span>最愛</span></button><button data-v="set" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>設定</span></button></nav>
@@ -593,7 +593,7 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.22-glazycal2";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.22-cal3";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
 let curCat="",curStage="",curAtmo="",excludeMats=[],colorPick="",colorPickName="",colorPos=52,colorLight=45,catNavOpen=false,curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home",umfMode="umf";
@@ -888,7 +888,7 @@ function segerCalc(g){const ox={},unknown=[],contrib={};let tot=0,knownParts=0;
   return""})();
  const crystalMatte=(u.MgO||0)>=.25||(u.SrO||0)>=.2||(u.BaO||0)>=.1;
  // Glazy 163 支聚合校準（89 支獨立驗證＋重複分層交叉驗證）：結晶氧化物/鈦鋅/高鋁把表面降亮，硼升亮。
- const adjRatio=ratio*Math.exp(-1.2*((u.MgO||0)+(u.SrO||0)+(u.BaO||0))-.5*((u.TiO2||0)+(u.ZnO||0))-2*Math.max(0,(u.Al2O3||0)-.45)+.6*(u.B2O3||0));
+ const adjRatio=ratio*Math.exp(-1.2*((u.MgO||0)+(u.SrO||0)+(u.BaO||0))-.5*((u.TiO2||0)+(u.ZnO||0))-2*Math.max(0,(u.Al2O3||0)-.45)-.8*Math.max(0,(u.CaO||0)-.55)+.6*(u.B2O3||0));
  const surfaceBase=ratio>12&&(u.B2O3||0)<.3?"矽鋁比過高，未燒熟／失透風險":adjRatio<4.18?"霧面傾向（校準後仍偏霧）":adjRatio<6.54?"緞面／半霧傾向（校準後落在霧與亮之間，冷卻與厚度最容易翻面）":"亮面傾向（校準後仍偏亮）";
  const surfaceNotes=[];
  if(mgCa>.75)surfaceNotes.push("MgO+CaO 高，冷卻結晶可能霧面");
