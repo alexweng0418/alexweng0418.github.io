@@ -475,7 +475,7 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 /* 自動列表：下方空間不足（鍵盤遮擋）時改往上開 */
 .ing-suggest.up{top:auto;bottom:calc(100% + 4px);box-shadow:0 -14px 34px rgba(60,48,30,.18)}
 
-/* Stull 曲線表（2026-12-21）：Glazy 邊界校準，星星本釉、圓點相似釉 */
+/* Stull 曲線表＋UMF 三欄（2026-12-21）：星星本釉、圓點相似釉；助熔/穩定/玻璃形成白話標籤 */
 .stull{margin:14px 0 6px;background:#fffdf7;border:1px solid var(--line2);border-radius:16px;padding:12px 10px 8px}
 .stull h4{margin:2px 4px 8px}
 .stull svg{display:block;width:100%;height:auto}
@@ -485,28 +485,22 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 .stull .simdot{cursor:pointer}
 .stull-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 4px 2px;font-size:15px}
 .stull-read{margin:8px 4px 4px;font-size:16px;line-height:1.55}
-/* UMF/擴展UMF 三欄括號（2026-12-21）：助熔/穩定/玻璃形成，白話標籤、長輩可讀 */
-.umfbox{margin:10px 0 14px;background:#fffdf7;border:1px solid var(--line2);border-radius:16px;padding:12px}
-.umf-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.umf-head b{font-size:17px}
-.umf-seg{display:inline-flex;background:#ece4d4;border-radius:12px;padding:4px;gap:2px;margin-left:auto}
-.umf-seg button{border:0;background:transparent;font-size:16px;font-weight:700;padding:9px 14px;border-radius:9px;min-height:44px;color:#5c564a}
-.umf-seg button.on{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(80,66,44,.16)}
-.umf-desc{margin:8px 0 10px;font-size:15px;line-height:1.55}
-.umf-grid{display:grid;grid-template-columns:1.18fr .92fr .92fr;gap:20px}
-.umf-col{position:relative;min-width:0;padding:9px 8px 7px;background:#fbf6ea;border-radius:12px}
-.umf-col:not(:last-child)::after{content:"}";position:absolute;right:-17px;top:50%;transform:translateY(-54%) scaleY(2.6);font-size:30px;font-weight:300;color:#b39b62}
-.umf-col h5{margin:0 0 2px;font-size:17px;line-height:1.25}
-.umf-col h5 small{display:block;font-size:12.5px;font-weight:600;color:#7a6f58;margin-top:2px;line-height:1.35}
-.umf-col .plain{display:block;font-size:13px;color:#6b6252;margin:0 0 7px;line-height:1.35}
-.umfrow{display:flex;align-items:baseline;gap:6px;font-size:16px;line-height:1.5;white-space:nowrap}
-.umfrow span{min-width:38px;text-align:right;font-variant-numeric:tabular-nums;color:#4c4638}
-.umfrow b{font-weight:700}
-.umfrow.r2o b{color:#b3543f}.umfrow.ro b{color:#38618c}.umfrow.stab b{color:#3d7a52}.umfrow.glass b{color:#7a5b8f}
-.umf-other{margin:10px 2px 0;font-size:15px;line-height:1.55}
-.umf-ratios{margin:8px 2px 0;font-size:16px;line-height:1.55}
-.umf-ratios b{background:#eef3e6;border-radius:8px;padding:1px 7px;white-space:nowrap}
-.umf-plain{margin:8px 2px 2px;font-size:15.5px;line-height:1.6}
+.umfbox{margin:12px 0;background:#fffdf7;border:1px solid var(--line2);border-radius:16px;padding:12px}
+.umf-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.umf-seg{display:flex;border:1.5px solid #b9a888;border-radius:999px;overflow:hidden}
+.umf-seg button{border:0;background:transparent;padding:10px 16px;font-size:16px;min-height:44px;cursor:pointer}
+.umf-seg button.on{background:#33513a;color:#fff;font-weight:700}
+.umf-desc{margin:8px 2px}
+.umf-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:8px}
+.umf-col{position:relative;background:#faf7f0;border:1px solid var(--line2);border-radius:12px;padding:10px 8px 8px}
+.umf-col:not(:last-child)::after{content:"}";position:absolute;right:-19px;top:50%;transform:translateY(-50%);font-size:34px;color:#b9a888}
+.umf-col h5{margin:0 0 2px;font-size:17px}
+.umf-col h5 small{display:block;font-size:12.5px;color:#6b6252;font-weight:400}
+.umf-col .plain{display:block;font-size:13.5px;color:#33513a;margin-bottom:6px}
+.umfrow{display:flex;gap:6px;align-items:baseline;font-size:15.5px;padding:2px 0}
+.umfrow span{min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.umfrow.r2o b{color:#b23a2e}.umfrow.ro b{color:#2b5ea7}.umfrow.stab b{color:#2e7d4f}.umfrow.glass b{color:#7a4a8c}
+.umf-other,.umf-ratios,.umf-plain{margin:10px 2px 0;font-size:15.5px;line-height:1.55}
 /* 配釉即時 Seger（2026-12-21）：編輯克數即時試算，白話先行、三欄收合 */
 .live-seger{margin:14px 0 6px;background:#fffdf7;border:1.5px solid #b9a888;border-radius:18px;padding:14px 12px 10px}
 .live-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -573,18 +567,18 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 <input type="file" id="imp" accept=".json,application/json" hidden data-change="import"></div>
 <p class="mut">匯入會先顯示預覽（新增／跳過／價格覆蓋），確認後才寫入，不會直接覆蓋。</p>
 <div class="row" style="margin-top:10px"><button class="teal grow" data-action="export-excel">Excel 匯出（CSV）</button></div></div>
-<div class="card"><h3>說明</h3><p class="mut">固定程式，每個人打開介面與流程都一樣，只換自己的配方資料。照片判讀請回 Muse 聊天確認後，再把結果輸入或匯入這裡。Seger（塞格式）把助熔劑總和正規化為 1，看 SiO₂、Al₂O₃ 與助熔組成判斷亮霧、流動、裂紋與氧化／還原呈色；比例落點五項各 20 分，85 分以上「接近成熟帶」、70–84「大致成熟」、低分多為偏霧面／偏流動／比例偏特殊，只看是否落在通用比例帶，不是品質評分，不能取代試燒；結晶、志野、泥漿土等特殊釉型會標示「特殊釉型」，不適用通用比例帶。原料成分用典型分析值，依供應商批次浮動。</p><h4 class="faqtitle">常見問題</h4>
+<div class="card"><h3>說明</h3><p class="mut">固定程式，每個人打開介面與流程都一樣，只換自己的配方資料。照片判讀請回 Muse 聊天確認後，再把結果輸入或匯入這裡。Seger（塞格式）把助熔劑總和正規化為 1，看 SiO₂、Al₂O₃ 與助熔組成判斷亮霧、流動、裂紋與氧化／還原呈色；比例落點五項各 20 分，85 分以上「接近通用比例帶」、70–84「大致落在通用帶」、低分多為偏霧面傾向／半霧過渡／未燒熟風險／比例偏特殊，只看是否落在通用比例帶，不是品質評分，不能取代試燒；結晶、志野、泥漿土等特殊釉型會標示「特殊釉型」，不適用通用比例帶。原料成分用典型分析值，依供應商批次浮動。</p><h4 class="faqtitle">常見問題</h4>
 <details class="faq"><summary>為什麼每個人可以填自己的名字？</summary><p>沒有帳號伺服器。左上角姓名、工作室只是存在自己手機瀏覽器裡的個人資料，每個人填自己的，互不影響，也不會傳到別處。打開就能用，不用安裝、不用註冊帳號。</p></details>
 <details class="faq"><summary>容量夠用嗎？可以放多少支釉？</summary><p>純文字配方可以放上千支，瓶頸是照片。瀏覽器本機空間常見約 5 MB，31 支範例（含照片）約占 1.4 MB；新增照片會自動壓縮（試片／試燒照片最長邊 1200px、約 0.08–0.23 MB；來源紙本保留 1600px 方便看清數字），手機原圖幾 MB 也會先縮小再存，畫面看仍清楚。匯入的照片若太大，也會在匯入前自動壓縮，不會把原圖直接塞進來。下方「說明」可以看到目前用了多少 MB，接近上限時系統會提醒先備份；不用範例時刪掉可釋放空間。</p></details>
 <details class="faq"><summary>預設的 31 支範例可以刪嗎？</summary><p>可以，每支都能刪，刪掉不會自動補回。刪掉範例，空間就多出來給自己的配方。</p></details>
 <details class="faq"><summary>有什麼風險？</summary><p>資料只存在這支手機的瀏覽器裡，所以：</p><ol><li>清除瀏覽器資料，配方會不見。</li><li>換手機前沒備份，配方帶不過去。</li><li>請固定用同一個瀏覽器開啟（例如 Chrome 或 Safari）。在 LINE、IG 裡面點開的內建瀏覽器，儲存空間是分開的，看起來會像資料不見，其實是開錯瀏覽器。</li></ol></details>
 <details class="faq"><summary>有備份功能嗎？</summary><p>有。上面「備份 / 還原 → 匯出備份檔」會下載一個備份檔，建議定期匯出、存在自己找得到的地方。換手機或資料不見時，在新手機按「匯入還原」選備份檔即可。匯入前會先顯示預覽（新增幾支、跳過幾支），確認後才寫入，不會直接覆蓋舊資料。</p></details>
 <details class="faq"><summary>自己新增的配方，會有 Seger（塞格式）分析嗎？</summary><p>會。只要原料名稱是系統認得的，新增的配方一樣會算 Seger 分析、比例落點、氧化／還原呈色預測和建議燒成溫度。如果原料名稱打錯、或是不常見的原料，詳情裡會寫「未辨識原料（未計入）」，那幾種就不會算進去，分析會比較不準。碳酸鹽和氧化物是不同原料（例如碳酸銅≠氧化銅），照原名填，不要互換。原料別名只保留查證同內容物的（例如皂土＝膨潤土）；小蘇打≠碳酸鈉、熟石灰≠石灰，分開計算；瓷石、鐵粉這類相近但成分不同的，只會提示「可能是」哪一種，不會自動換算。色料成分未知，顏色預測會標明無法判斷，這是正常的。</p></details>
-<details class="faq"><summary>UMF 和擴展 UMF 差在哪？三欄怎麼看？</summary><p>詳情 Seger 分析上方可以切換。UMF（傳統）只把基本助熔劑合計當 1，鐵、銅、鈷等色料先放在「其他」；擴展 UMF 把鐵、銅、鈷、錫也算進助熔，鈦、鎳算進穩定，看色料本身對熔融的影響。三欄由左到右：助熔（讓釉熔化流動，合計固定 1.00）、穩定（抗流、撐住表面）、玻璃形成（玻璃骨架）；欄與欄之間的括號表示三組一起決定熔融。切換時下方曲線表的星星和相似釉圓點會同步移動，移得越多，代表色料越影響熔融。比例落點和建議溫度固定用傳統 UMF 當基準，不會因切換跳動。日常判成熟看 UMF，鐵釉、銅釉、鈷釉等色料重的再切擴展對照。</p></details>
+<details class="faq"><summary>UMF 和擴展 UMF 差在哪？三欄怎麼看？</summary><p>詳情 Seger 分析上方可以切換。UMF（傳統）只把基本助熔劑合計當 1，鐵、銅、鈷等色料先放在「其他」；擴展 UMF 把鐵、銅、鈷、錫也算進助熔，鈦、鎳算進穩定，看色料本身對熔融的影響。三欄由左到右：助熔（讓釉熔化流動，合計固定 1.00）、穩定（抗流、撐住表面）、玻璃形成（玻璃骨架）；欄與欄之間的括號表示三組一起決定熔融。切換時曲線表主星星固定傳統 UMF 不動，擴展 UMF 以空心星＋箭頭對照移動量，移得越多代表色料越影響熔融，但不改判分區。比例落點和建議溫度固定用傳統 UMF 當基準，不會因切換跳動。日常判成熟看 UMF，鐵釉、銅釉、鈷釉等色料重的再切擴展對照。</p></details>
 <details class="faq"><summary>字會不會太小？</summary><p>這一版特別把操作和資訊的字放大，釉名小一點不搶畫面，試片圖、Cone 溫度、氧化／還原色票一眼看得到，長輩看不吃力。</p></details>
-<details class="faq"><summary>狀態分級、排除原料、顏色搜尋、相似釉怎麼用？</summary><p>總表上方「草稿／試燒中／已試燒」可依階段篩選，階段在編輯頁可改。點「篩選 · 顏色／分類／排除」展開後，顏色用一條拉桿選（左黑、右白、中間色域，下方明暗微調），也可選氣氛、表面分類、風格精選（青瓷、銅紅、天目、志野、結晶、灰釉、鐵紅、兔毫，數字是目前支數；其他分類打搜尋找得到）、加入要排除的原料（例：鋰輝石、硼熔塊）找替代配方；「清除全部篩選」一次清掉搜尋、階段、顏色、分類、氣氛與排除。卡片或詳情點「相似釉」，會從下方彈出化學比例＋預測呈色一起看的相似釉，顏色明顯不同的會往後排，每支有「顏色接近／顏色不同」小標示；不會打亂原本畫面，關閉就回原位置，實際呈色以試燒為準。詳情的 Seger 分析裡有曲線表（Stull 圖）：星星是這支釉的落點，圓點是相似釉（點了看那支），分未熔、霧面、半霧面、亮面、未燒熟五區，下方有白話判讀；邊界參考 Glazy，只看方向、不能取代試燒。切換 UMF／擴展 UMF 時，星星與圓點會同步移動。</p></details>
+<details class="faq"><summary>狀態分級、排除原料、顏色搜尋、相似釉怎麼用？</summary><p>總表上方「草稿／試燒中／已試燒」可依階段篩選，階段在編輯頁可改。點「篩選 · 顏色／分類／排除」展開後，顏色用一條拉桿選（左黑、右白、中間色域，下方明暗微調），也可選氣氛、表面分類、風格精選（青瓷、銅紅、天目、志野、結晶、灰釉、鐵紅、兔毫，數字是目前支數；其他分類打搜尋找得到）、加入要排除的原料（例：鋰輝石、硼熔塊）找替代配方；「清除全部篩選」一次清掉搜尋、階段、顏色、分類、氣氛與排除。卡片或詳情點「相似釉」，會從下方彈出化學比例＋預測呈色一起看的相似釉，顏色明顯不同的會往後排，每支有「顏色接近／顏色不同」小標示；不會打亂原本畫面，關閉就回原位置，實際呈色以試燒為準。詳情的 Seger 分析裡有曲線表（Stull 圖）：星星是這支釉的落點，圓點是相似釉（點了看那支），分未熔、開片、霧面、半霧面、5–6 過渡帶、亮面、未熔／失透等傾向區（圖文同一套邊界），下方有帶錐號、硼與結晶條件的白話判讀；原圖 Cone 11、助熔固定，換錐號／助熔／冷卻邊界會移，只看方向、不能取代試燒。切換擴展 UMF 時主星星不動，只顯示空心對照星。</p></details>
 <details class="faq"><summary>配釉時可以邊改邊算 Seger 嗎？</summary><p>可以。新增或編輯釉藥時，原料下方有「配釉即時 Seger」：改原料或份數（克數比例），比例落點白話、建議試燒溫度與曲線表星星會馬上更新，不用先儲存。原料很多、完整面板在畫面外時，底部儲存列上方有一條即時小條（比例落點＋白話區＋建議 Cone），改上面原料也看得到；點小條會跳到完整曲線表。先只看白話判讀就好；三欄數字（助熔／穩定／玻璃形成）收在下方，點開才看，也可切 UMF／擴展 UMF。試算不會改到已儲存的配方，按「儲存」才寫入；取消離開就捨棄試算。</p></details>
-<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方的版本號，最新版是 2026.12.21-strip，看到這個版本就是新的。</p></details>
+<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方的版本號，最新版是 2026.12.21-stullfix，看到這個版本就是新的。</p></details>
 <p class="mut" id="storage-info"></p><div class="credit">本系統由翁健鑫建置<br>一抹煦 · 造所</div></div>
 </section></main>
 <nav><button data-v="home" class="on" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>總表</span></button><button data-v="verify" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>核對</span></button><button data-v="fav" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 9.5l5.2-.7z"/></svg><span>最愛</span></button><button data-v="set" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>設定</span></button></nav>
@@ -598,7 +592,7 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.21-strip";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.21-stullfix";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
 let curCat="",curStage="",curAtmo="",excludeMats=[],colorPick="",colorPickName="",colorPos=52,colorLight=45,catNavOpen=false,curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home",umfMode="umf";
@@ -879,7 +873,7 @@ function segerCalc(g){const ox={},unknown=[],contrib={};let tot=0,knownParts=0;
  const fluxComp=FLUX.filter(k=>u[k]).map(k=>[k,u[k]]).sort((a,b)=>b[1]-a[1]);
  const subs=[
   {name:"熔融平衡",score:band(u.SiO2||0,2.5,5,2,6),note:`SiO₂ ${u.SiO2?.toFixed(2)}，主因 ${mainCause("SiO2")}`},
-  {name:"表面亮霧",score:band(ratio,6,11,4,14),note:`SiO₂/Al₂O₃ ${ratio.toFixed(2)}`},
+  {name:"表面亮霧",score:band(ratio,6,12,4,14),note:`SiO₂/Al₂O₃ ${ratio.toFixed(2)}`},
   {name:"穩定抗流",score:band(u.Al2O3||0,.25,.6,.18,.75),note:`Al₂O₃ ${u.Al2O3?.toFixed(2)}，主因 ${mainCause("Al2O3")}`},
   {name:"裂紋風險",score:alkali>.35||u.SiO2>5.5?7:alkali>.25||u.SiO2>5?13:19,note:`鹼金屬占比 ${(alkali*100).toFixed(0)}%（K₂O+Na₂O+Li₂O），越高越易開片`},
   {name:"助熔組成",score:Math.max(4,20-((fluxComp[0]?.[1]||0)>.75?5:0)-((u.B2O3||0)>.4?3:0)),note:`主要助熔劑 ${fluxComp[0]?.[0]||"—"} ${((fluxComp[0]?.[1]||0)*100).toFixed(0)}%${unknown.length?"，未辨識原料未計入（覆蓋率 "+Math.round(knownParts/tot*100)+"%）":""}`}];
@@ -891,7 +885,7 @@ function segerCalc(g){const ox={},unknown=[],contrib={};let tot=0,knownParts=0;
   if(/志野|shino/i.test(cats+nm)||((u.Al2O3||0)>.75&&alkali>.25))return"志野／高鋁特殊釉型";
   if(tot&&slipParts/tot>=.3)return"泥漿土特殊釉型";
   return""})();
- const surfaceBase=ratio>10?"偏亮面、流動性較高":ratio<5?"偏霧面、較不流動":"亮霧適中";
+ const surfaceBase=ratio>12?"矽鋁比過高，未燒熟／失透風險":ratio>=6?"亮面傾向":ratio>=5?"過渡帶（緞面／半光，Cone 6 常仍霧）":ratio>=4?"半霧面傾向":"霧面傾向、較不流動";
  const surfaceNotes=[];
  if(mgCa>.75)surfaceNotes.push("MgO+CaO 高，冷卻結晶可能霧面");
  if((u.B2O3||0)>.3)surfaceNotes.push("硼高，早熔且冷卻程序影響表面");
@@ -944,8 +938,9 @@ function segerCalc(g){const ox={},unknown=[],contrib={};let tot=0,knownParts=0;
  if((u.SiO2||0)>5.2)fixes.push("SiO₂ 偏高：若乾澀未熔、霧面粗糙，先減石英或小量增加長石／助熔劑，不要一次大改。");
  if((u.Al2O3||0)<.22)fixes.push("Al₂O₃ 偏低：釉較容易流，垂直面先薄塗；修正可小量加高嶺土／球狀黏土（先試 +2～4 份）。");
  if((u.Al2O3||0)>.68)fixes.push("Al₂O₃ 偏高：容易霧、乾、橘皮；想更亮可減土類，或小量增加石英與助熔劑。");
- if(ratio<4.5)fixes.push("SiO₂/Al₂O₃ 偏低：表面偏霧是配方方向；若目標是亮面，提高矽鋁比或試燒溫度往上一個錐號。");
- if(ratio>11)fixes.push("SiO₂/Al₂O₃ 偏高：偏亮且可能流動；若垂流或開片，增加高嶺土／氧化鋁方向修正。");
+ if(ratio<5)fixes.push("SiO₂/Al₂O₃ 偏低：表面偏霧是配方方向；若已熔平且目標是亮面，才小量加石英提高矽鋁比；未熔先減土／補助熔／確認溫度。");
+ if(ratio>12)fixes.push("SiO₂/Al₂O₃ 過高：未燒熟／失透風險；若乾霧未熔平，先確認溫度與助熔，或減少石英，不要只加石英。");
+ if(ratio>=6&&ratio<=12&&(u.Al2O3||0)<.22)fixes.push("亮面傾向但鋁偏低：可能流動或開片，垂直面先薄塗試燒。");
  if(alkali>.32)fixes.push("鹼金屬占比高：開片風險較高；可把一部分鹼性長石／蘇打換成碳酸鈣、白雲石或滑石方向試驗，並留意呈色改變。");
  if((u.B2O3||0)>.38)fixes.push("B₂O₃ 偏高：早熔、流動與針孔要留意；若過流，下一版減少硼熔塊／硼酸方向。");
  if((u.CaO||0)>.72)fixes.push("CaO 偏高：可能結晶霧面；想更透明亮面，可小量減碳酸鈣或提高矽量。");
@@ -957,7 +952,7 @@ function segerCalc(g){const ox={},unknown=[],contrib={};let tot=0,knownParts=0;
  if((u.Fe2O3||0)>.28)fixes.push("鐵含量偏高：容易深褐／黑、流動與結晶增加；想清亮一點先減鐵原料梯度試燒。");
  if(!fixes.length)fixes.push("目前 Seger 比例大致落在可試燒範圍；先照建議溫度做一片，再只依實際表面決定加矽、加鋁或調整助熔。");
  fixes.push("試燒方法：一次只改一個變因，做「原配方／小改／再小改」3 片梯度，同厚度、同窯位比較。");
- const plainLabel=special?"特殊釉型":score>=85?"接近成熟帶":score>=70?"大致成熟":ratio<5?"偏霧面":ratio>10?"偏流動":"比例偏特殊";
+ const plainLabel=special?"特殊釉型":score>=85?"接近通用比例帶":score>=70?"大致落在通用帶":ratio<4?"偏霧面傾向":ratio<6?"半霧／過渡傾向":ratio>12?"未燒熟風險":"比例偏特殊";
  return{u,variants,ratio,score,scoreLabel:special?"特殊釉型":String(score),plainLabel,special,coverage:tot?knownParts/tot:0,subs,surface,risks,color,colorOx,colorRed,oxCol,redCol,unknown,fluxComp,cause,reasons,alkali,tempAdvice,fixes}}
 function cost(g,grams){const tot=(g.ingredients||[]).reduce((s,i)=>s+partsVal(i),0);if(!tot||!(grams>0))return{amt:null,partial:0,missing:[],per:[]};
  let amt=0;const missing=[],per=[];for(const i of g.ingredients){const p=DB.prices[i.name.trim()];const gr=grams*partsVal(i)/tot;
@@ -1166,11 +1161,11 @@ function umfBox(g,s,opts){opts=opts||{};const live=!!opts.live;
   :"其他：無。所有氧化物都已分進三欄。";
  const r2oPct=Math.round(v.r2oSum*100);
  const fluxPlain=r2oPct>=36?"R₂O 組偏高，助熔強、較易流，開片要留意":r2oPct>=18?"R₂O 組在常見範圍，助熔力道大致平衡":"R₂O 組偏低，強助熔少，表面可能較霧、需要較高燒成溫度";
- const ratioPlain=s.ratio>10?"矽鋁比高，偏亮面、流動性較高":s.ratio>8?"矽鋁比偏高，偏亮面方向":s.ratio<5?"矽鋁比低，偏霧面、較不流動":"矽鋁比適中，亮霧大致平衡";
+ const ratioPlain=s.ratio>12?"矽鋁比過高，未燒熟／失透風險":s.ratio>=6?"矽鋁比 6–12，亮面傾向":s.ratio>=5?"矽鋁比 5–6 過渡帶，緞面／半光，Cone 6 常仍霧":s.ratio>=4?"矽鋁比 4–5，半霧面傾向":"矽鋁比低於 4，霧面傾向、較不流動";
  const alPlain=(s.u.Al2O3||0)<.22?"鋁偏低，抗流弱、垂直面容易垂流":(s.u.Al2O3||0)>.68?"鋁偏高，抗流強但容易霧、乾、橘皮":"鋁量適中，抗流大致夠";
  const modePlain=mode==="extended"
-  ?(moved<.02?"這支色料很少，擴展與傳統落點幾乎一樣，看傳統就夠。":`星星由 UMF（SiO₂ ${(base.u.SiO2||0).toFixed(2)}、Al₂O₃ ${(base.u.Al2O3||0).toFixed(2)}）移到擴展（SiO₂ ${(ext.u.SiO2||0).toFixed(2)}、Al₂O₃ ${(ext.u.Al2O3||0).toFixed(2)}），移得越多，代表色料越在幫忙熔融。`)
-  :(extraKeys.length?`這支有 ${extraKeys.map(oxideLabel).join("、")}，切擴展 UMF 可看它們算進助熔後，曲線表星星移多少。`:"這支色料很少，擴展 UMF 落點會和傳統幾乎一樣。");
+  ?(moved<.02?"這支色料很少，擴展與傳統落點幾乎一樣，看傳統就夠。":`曲線表主星星固定傳統 UMF（SiO₂ ${(base.u.SiO2||0).toFixed(2)}、Al₂O₃ ${(base.u.Al2O3||0).toFixed(2)}），擴展以空心星對照（SiO₂ ${(ext.u.SiO2||0).toFixed(2)}、Al₂O₃ ${(ext.u.Al2O3||0).toFixed(2)}）；空心星移得越多，代表色料越在幫忙熔融，但不改判分區。`)
+  :(extraKeys.length?`這支有 ${extraKeys.map(oxideLabel).join("、")}，切擴展 UMF 可看它們算進助熔後，曲線表空心對照星移多少（主星星不動）。`:"這支色料很少，擴展 UMF 落點會和傳統幾乎一樣。");
  return `<div class="umfbox" id="${live?'umf-box-live':'umf-box'}">
  <div class="umf-head"><b>分析種類</b><div class="umf-seg" role="group" aria-label="分析種類切換">
  <button class="${mode==="umf"?"on":""}" data-action="${live?'live-umf-mode':'umf-mode'}" data-mode="umf" data-id="${esc(g.id)}" aria-pressed="${mode==="umf"}">UMF</button>
@@ -1184,22 +1179,48 @@ function umfBox(g,s,opts){opts=opts||{};const live=!!opts.live;
  <p class="umf-other">${otherTxt}${(v.u.B2O3||0)>.003?" 硼（B₂O₃）是特殊助熔，放在穩定欄一起看：硼越高越早熔。":""}</p>
  <p class="umf-ratios">R₂O 組 : RO 組 <b>${v.r2oSum.toFixed(2)} : ${v.roSum.toFixed(2)}</b>　SiO₂ : Al₂O₃ <b>${s.ratio.toFixed(2)}</b></p>
  <p class="umf-plain"><b>白話怎麼看：</b>${fluxPlain}；${alPlain}；${ratioPlain}。${modePlain}</p>
- <p class="mut" style="margin:4px 2px 0">比例落點與建議溫度固定用傳統 UMF 當基準，切換不會跳動；${live?"上方曲線表星星會跟著切換同步移動。":"下方曲線表會跟著切換同步移動。"}</p></div>`}
+ <p class="mut" style="margin:4px 2px 0">比例落點與建議溫度固定用傳統 UMF 當基準，切換不會跳動；${live?"上方曲線表主星星固定傳統 UMF，擴展只顯示空心對照星。":"下方曲線表主星星固定傳統 UMF，擴展只顯示空心對照星。"}</p></div>`}
 
-/* Stull 曲線表：邊界依 Glazy 說明校準——霧面/半霧面界線 SiO2:Al2O3≈4、半霧面/亮面≈5；
-   未熔（左上高鋁低矽）與未燒熟（右下高矽低鋁）依 Glazy 圖面多邊形。原圖為 Cone 11、助熔固定，
-   其他錐號/助熔會移動邊界，只作方向判讀、不能取代試燒。 */
+/* Stull 曲線表（2026-12-21 準確性修正）：圖面多邊形與文字判讀同一套幾何。
+   矽鋁比 <4 霧面傾向、4–5 半霧面、5–6 過渡（Cone 6 常仍霧）、6–12 亮面傾向、>12 未燒熟風險；
+   左上未熔、右下未熔／失透、左下開片為覆蓋區。原圖 Cone 11、助熔固定，條件不同邊界會移。 */
 function stullZone(si,al){
- if(al>=.45&&si<=.65+1.55*al)return{key:"unfused",name:"未熔區",plain:"鋁偏高、矽偏低，表面容易乾澀粗糙、還沒熔成玻璃。想更熔：小量加石英，或減少土類／氧化鋁。"};
- if(si>=1.9&&al<=.12*(si-1.9))return{key:"underfired",name:"未燒熟區",plain:"矽偏多、鋁偏少，熱量或助熔不足時容易乾霧、未熔平。先確認燒成溫度；想更亮可小量增加助熔，或減少石英。"};
  const r=al?si/al:99;
- if(r<4)return{key:"matte",name:"霧面區",plain:"矽鋁比偏低，表面偏霧面、較不流動。想要半霧或亮面，可小量加石英提高矽鋁比。"};
- if(r<5)return{key:"semi",name:"半霧面區",plain:"落在霧面和亮面之間，常見緞面、半光效果。比例小改就會往霧或亮移動，適合微調。"};
- return{key:"bright",name:"亮面區（成熟帶）",plain:(r<6?"靠近半霧面邊界，":"")+"矽鋁比在成熟亮面方向，熔融後通常較亮、較平。仍要看助熔組成與實際燒成溫度，太流或開片再往半霧面方向微調。"};
+ if(si<1.8&&al<.25)return{key:"crazing",name:"開片傾向區",plain:"矽鋁都低，玻璃骨架不足，容易開片、流動或針孔；Stull 通用判讀不適用，先看胎體膨脹與實際試燒。"};
+ if(al>=.45&&si<=.65+1.55*al)return{key:"unfused",name:"未熔傾向區",plain:"鋁偏高、矽偏低，表面容易乾澀粗糙、還沒熔成玻璃。想更熔：先減土類／氧化鋁、補助熔或確認溫度；不要先加石英，高鋁未熔加矽會更難熔。"};
+ if(si>=1.9&&al<=.12*(si-1.9))return{key:"devitrified",name:"未熔／失透傾向區",plain:"矽偏多、鋁偏少，容易乾霧、失透、熔不平（不等於窯溫不足）。先確認燒成溫度與助熔；想更亮可小量增加助熔或減少石英。"};
+ if(r<4)return{key:"matte",name:"霧面傾向區",plain:"矽鋁比低於 4，表面偏霧面、較不流動。若已熔平、想要半霧或亮面，才小量加石英提高矽鋁比。"};
+ if(r<5)return{key:"semi",name:"半霧面傾向區",plain:"矽鋁比 4–5，落在霧面和亮面之間，常見緞面、半光效果。比例小改就會往霧或亮移動，適合微調。"};
+ if(r<6)return{key:"transition",name:"過渡帶（5–6）",plain:"矽鋁比 5–6 是過渡帶：Cone 11 原圖已近亮面，但 Cone 6 實務常仍是緞面／半霧，不要直接當成熟亮面。"};
+ if(r<=12)return{key:"bright",name:"亮面傾向區",plain:"矽鋁比 6–12，熔融後通常較亮、較平；這只是傾向，不等於成熟，仍要看絕對量、助熔、錐號與冷卻。"};
+ return{key:"underfired",name:"未燒熟風險區",plain:"矽鋁比高於 12，矽相對太多，容易未燒熟、失透或乾霧。先確認溫度與助熔，或減少石英；加石英只會更偏。"};
 }
+function stullGuards(si,al){
+ const w=[];
+ if(al<.15||si<1.8)w.push("低鋁／低矽護欄：Al₂O₃<0.15 或 SiO₂<1.8，易流、開片或屬特殊釉型，Stull 不適用通用判讀");
+ if(al>.75||si>5.5)w.push("骨架高護欄：Al₂O₃>0.75 或 SiO₂>5.5，確認錐號是否熔得平，右上矽鋁都高同樣可能未熔");
+ return w}
+function stullConditions(g,s){
+ const u=s.u,notes=[];
+ const coneNums=String(g.cone||"").match(/\d+(?:\.\d+)?/g)?.map(Number)||[];
+ const adviceNums=String(s.tempAdvice.cone||"").match(/\d+(?:\.\d+)?/g)?.map(Number)||[];
+ if(coneNums.length&&adviceNums.length){
+  const gc=Math.max(...coneNums),lo=Math.min(...adviceNums),hi=Math.max(...adviceNums);
+  if(gc<lo-1)notes.push(`紀錄錐號 ${g.cone} 比建議 ${s.tempAdvice.cone} 低兩錐以上，先確認燒成再判表面`);
+  else if(gc>hi+1)notes.push(`紀錄錐號 ${g.cone} 比建議 ${s.tempAdvice.cone} 高，留意流釉與呈色變化`);
+  else notes.push(`紀錄錐號 ${g.cone}，與建議 ${s.tempAdvice.cone} 接近`)}
+ else if(g.temp||g.cone)notes.push(`紀錄燒成 ${[g.temp,g.cone].filter(Boolean).join("／")}，以實際結果為準`);
+ else notes.push(`尚未填錐號，判讀先以建議 ${s.tempAdvice.cone} 為前提`);
+ if((u.B2O3||0)>=.15)notes.push("硼 B₂O₃≥0.15 幫忙早熔，低錐號也可熔，邊界會往低溫移");
+ if((u.MgO||0)>=.25)notes.push("MgO 偏高，結晶可能霧面，亮面判讀打折");
+ if((u.CaO||0)>=.6)notes.push("CaO 偏高，冷卻結晶可能霧面，亮面判讀打折");
+ if((u.TiO2||0)>=.08||(u.ZnO||0)>=.2||(u.SrO||0)>=.2)notes.push("鈦／鋅／鍶結晶可能乳濁或霧面，加石英不一定變亮");
+ if(s.alkali>=.3)notes.push("鹼金屬占比高，開片風險較高");
+ return notes}
 function stullChart(g,s,opts){opts=opts||{};const live=!!opts.live;
- const mode=umfMode==="extended"?"extended":"umf",modeName=mode==="extended"?"擴展 UMF":"UMF",vu=umfVariant(s,mode).u;
- const si=vu.SiO2||0,al=vu.Al2O3||0,zone=stullZone(si,al);
+ const mode=umfMode==="extended"?"extended":"umf";
+ const base=umfVariant(s,"umf").u,ext=umfVariant(s,"extended").u;
+ const si=base.SiO2||0,al=base.Al2O3||0,zone=stullZone(si,al),guards=stullGuards(si,al),conds=stullConditions(g,s);
  const W=640,H=560,L=58,R=18,T=16,B=52,pw=W-L-R,ph=H-T-B;
  const x0=.5,x1=7.5,y0=0,y1=1;
  const X=v=>L+(Math.max(x0,Math.min(x1,v))-x0)/(x1-x0)*pw;
@@ -1210,32 +1231,56 @@ function stullChart(g,s,opts){opts=opts||{};const live=!!opts.live;
  for(let v=0;v<=1.001;v+=.1){grid.push(`<line x1="${L}" y1="${Y(v)}" x2="${L+pw}" y2="${Y(v)}" stroke="#00000010"/>`);
   if(Math.round(v*10)%2===0)grid.push(`<text class="tick" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`)}
  const sims=live?[]:similarGlazes(g,5).filter(({s:x})=>x&&(x.u.SiO2||x.u.Al2O3));
- const dots=sims.map(({g:x,s:xs,pct})=>{const xu=umfVariant(xs,mode).u;return `<circle class="simdot" data-action="open-detail" data-id="${esc(x.id)}" cx="${X(xu.SiO2||0).toFixed(1)}" cy="${Y(xu.Al2O3||0).toFixed(1)}" r="8" fill="#2f7f76" fill-opacity=".78" stroke="#fff" stroke-width="2.5"><title>${esc(x.code)} ${esc(displayName(x))} · 相似 ${pct}% · ${modeName} SiO₂ ${(xu.SiO2||0).toFixed(2)}、Al₂O₃ ${(xu.Al2O3||0).toFixed(2)}（點圓點看這支）</title></circle>`}).join("");
- const sx=X(si),sy=Y(al),star=[];
- for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?8:19;star.push((sx+rr*Math.cos(a)).toFixed(1)+","+(sy+rr*Math.sin(a)).toFixed(1))}
- const out=(si<x0||si>x1||al>y1)?"（落點超出圖面範圍，星星貼在邊緣顯示）":"";
- return `<div class="stull"><h4>Seger 曲線表（Stull 圖 · ${modeName}）</h4>
+ const dots=sims.map(({g:x,s:xs,pct})=>{const xu=umfVariant(xs,"umf").u;return `<circle class="simdot" data-action="open-detail" data-id="${esc(x.id)}" cx="${X(xu.SiO2||0).toFixed(1)}" cy="${Y(xu.Al2O3||0).toFixed(1)}" r="8" fill="#2f7f76" fill-opacity=".78" stroke="#fff" stroke-width="2.5"><title>${esc(x.code)} ${esc(displayName(x))} · 相似 ${pct}% · UMF SiO₂ ${(xu.SiO2||0).toFixed(2)}、Al₂O₃ ${(xu.Al2O3||0).toFixed(2)}（點圓點看這支）</title></circle>`}).join("");
+ const starPts=(cx,cy,r1,r2)=>{const a=[];for(let i=0;i<10;i++){const ang=-Math.PI/2+i*Math.PI/5,rr=i%2?r2:r1;a.push((cx+rr*Math.cos(ang)).toFixed(1)+","+(cy+rr*Math.sin(ang)).toFixed(1))}return a.join(" ")};
+ const sx=X(si),sy=Y(al);
+ const ex=X(ext.SiO2||0),ey=Y(ext.Al2O3||0);
+ const showExt=mode==="extended"&&(Math.abs(ex-sx)>4||Math.abs(ey-sy)>4);
+ const outParts=[];
+ if(si<x0)outParts.push(`SiO₂ ${si.toFixed(2)} 在圖左外`);
+ if(si>x1)outParts.push(`SiO₂ ${si.toFixed(2)} 在圖右外`);
+ if(al>y1)outParts.push(`Al₂O₃ ${al.toFixed(2)} 在圖上方外`);
+ const out=outParts.length?`（實際落點${outParts.join("、")}，星星貼邊並以箭頭標示方向）`:"";
+ const arrow=outParts.length?`<text x="${Math.min(W-70,Math.max(L+30,sx))}" y="${al>y1?T+34:T+ph-14}" text-anchor="middle" font-size="22" fill="#c2410c" font-weight="700">${al>y1?"↑":si>x1?"→":"←"} ${si.toFixed(2)}／${al.toFixed(2)}</text>`:"";
+ return `<div class="stull"><h4>Seger 曲線表（Stull 圖 · 主星星固定 UMF${mode==="extended"?" · 空心星＝擴展對照":""}）</h4>
  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Stull 曲線表：本釉落在${zone.name}，SiO2 ${si.toFixed(2)}，Al2O3 ${al.toFixed(2)}">
+ <defs><pattern id="stull-hatch" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#f3e5b8"/><line x1="0" y1="0" x2="0" y2="9" stroke="#c9a227" stroke-width="2.5"/></pattern>
+ <pattern id="stull-craze" width="8" height="8" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e8d8c8"/><line x1="0" y1="0" x2="0" y2="8" stroke="#b08968" stroke-width="2"/></pattern></defs>
  <rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="#fff8ea"/>
- <polygon points="${P([[.95,.25],[1.43,.5],[2.2,1],[4,1],[2,.5],[1.2,.3],[1.05,0],[.5,0],[.5,.12]])}" fill="#a9c6a2"/>
- <polygon points="${P([[4,1],[5,1],[2.5,.5],[1.5,.3],[1.25,0],[1.05,0],[1.2,.3],[2,.5]])}" fill="#cfe3c8"/>
- <polygon points="${P([[.5,.12],[.5,1],[2.2,1],[1.43,.5],[.95,.25]])}" fill="#7fb069"/>
- <polygon points="${P([[1.9,0],[7.5,0],[7.5,.67]])}" fill="#9fc5a8"/>
+ <polygon points="${P([[.5,.125],[.5,1],[4,1]])}" fill="#a9c6a2"/>
+ <polygon points="${P([[.5,.1],[.5,.125],[4,1],[5,1]])}" fill="#cfe3c8"/>
+ <polygon points="${P([[.5,.0833],[.5,.1],[5,1],[6,1]])}" fill="url(#stull-hatch)"/>
+ <polygon points="${P([[.5,.0417],[.5,.0833],[6,1],[7.5,1],[7.5,.625]])}" fill="#e3efc9"/>
+ <polygon points="${P([[.5,0],[7.5,0],[7.5,.625],[.5,.0417]])}" fill="#f0e0c0"/>
+ <polygon points="${P([[1.9,0],[7.5,0],[7.5,.672]])}" fill="#9fc5a8"/>
+ <polygon points="${P([[.5,.45],[.5,1],[2.2,1],[1.3475,.45]])}" fill="#7fb069"/>
+ <polygon points="${P([[.5,0],[1.8,0],[1.8,.25],[.5,.25]])}" fill="url(#stull-craze)"/>
+ <rect x="${L}" y="${T}" width="${pw}" height="${(Y(.75)-T).toFixed(1)}" fill="#7fb069" fill-opacity=".28"/>
+ <line x1="${L}" y1="${Y(.75)}" x2="${L+pw}" y2="${Y(.75)}" stroke="#5b7a4a" stroke-dasharray="6 5"/>
+ <line x1="${X(5.5)}" y1="${T}" x2="${X(5.5)}" y2="${T+ph}" stroke="#5b7a4a" stroke-dasharray="6 5"/>
+ <line x1="${X(1.8)}" y1="${T}" x2="${X(1.8)}" y2="${T+ph}" stroke="#b08968" stroke-dasharray="3 5"/>
+ <line x1="${L}" y1="${Y(.15)}" x2="${L+pw}" y2="${Y(.15)}" stroke="#b08968" stroke-dasharray="3 5"/>
  ${grid.join("")}
  <rect x="${L}" y="${T}" width="${pw}" height="${ph}" fill="none" stroke="#b9a888" stroke-width="1.5"/>
- <text class="zone" x="${X(1.02)}" y="${Y(.84)}" transform="rotate(-52 ${X(1.02)} ${Y(.84)})">未熔</text>
- <text class="zone" x="${X(2.62)}" y="${Y(.84)}" transform="rotate(-52 ${X(2.62)} ${Y(.84)})">霧面</text>
- <text class="zone" x="${X(4.02)}" y="${Y(.84)}" transform="rotate(-52 ${X(4.02)} ${Y(.84)})">半霧面</text>
- <text class="zone" x="${X(6.05)}" y="${Y(.8)}">亮面</text>
- <text class="zone" x="${X(4.55)}" y="${Y(.15)}">未燒熟</text>
+ <text class="zone" x="${X(1.0)}" y="${Y(.82)}" transform="rotate(-52 ${X(1.0)} ${Y(.82)})">未熔</text>
+ <text class="zone" x="${X(2.7)}" y="${Y(.82)}" transform="rotate(-52 ${X(2.7)} ${Y(.82)})">霧面傾向</text>
+ <text class="zone" x="${X(4.15)}" y="${Y(.8)}" transform="rotate(-52 ${X(4.15)} ${Y(.8)})">半霧面</text>
+ <text class="zone" x="${X(5.35)}" y="${Y(.9)}" font-size="13">過渡5–6</text>
+ <text class="zone" x="${X(4.75)}" y="${Y(.6)}">亮面傾向</text>
+ <text class="zone" x="${X(5.1)}" y="${Y(.16)}">未熔／失透</text>
+ <text class="zone" x="${X(.72)}" y="${Y(.1)}" font-size="13">開片傾向</text>
+ <text class="axis" x="${L+pw-4}" y="${Y(.88)}" text-anchor="end">骨架高 ↑</text>
  <text class="axis" x="${L+4}" y="${T+18}">Al₂O₃ 鋁 ↑</text>
  <text class="axis" x="${L+pw-4}" y="${T+ph-8}" text-anchor="end">SiO₂ 矽 →</text>
  ${dots}
- <polygon points="${star.join(" ")}" fill="#e07b24" stroke="#fff" stroke-width="2.5"><title>本釉 ${esc(g.code)} ${esc(displayName(g))} · ${modeName} SiO₂ ${si.toFixed(2)}、Al₂O₃ ${al.toFixed(2)}</title></polygon>
+ ${showExt?`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="5 4"/><polygon points="${starPts(ex,ey,15,6.5)}" fill="none" stroke="#c2410c" stroke-width="2.5"><title>擴展 UMF 對照 SiO₂ ${(ext.SiO2||0).toFixed(2)}、Al₂O₃ ${(ext.Al2O3||0).toFixed(2)}（不改判分區）</title></polygon>`:""}
+ <polygon points="${starPts(sx,sy,19,8)}" fill="#e07b24" stroke="#fff" stroke-width="2.5"><title>本釉 ${esc(g.code)} ${esc(displayName(g))} · UMF SiO₂ ${si.toFixed(2)}、Al₂O₃ ${al.toFixed(2)}</title></polygon>
+ ${arrow}
  </svg>
- <div class="stull-legend"><span>★ 星星＝${live?"目前試算落點（改克數即時移動）":"這支釉"}</span>${live?"":'<span>● 圓點＝相似釉（點了看那支）</span>'}</div>
+ <div class="stull-legend"><span>★ 星星＝${live?"目前試算落點（傳統 UMF，改克數即時移動）":"這支釉（傳統 UMF）"}</span>${mode==="extended"?'<span>☆ 空心星＝擴展 UMF 對照（不改判分區）</span>':""}${live?"":'<span>● 圓點＝相似釉（點了看那支）</span>'}</div>
  <p class="stull-read"><b>白話判讀：落在${zone.name}</b>（SiO₂ ${si.toFixed(2)}、Al₂O₃ ${al.toFixed(2)}、矽鋁比 ${s.ratio.toFixed(2)}）${out}。${zone.plain}</p>
- <p class="mut" style="margin:4px">目前是 ${modeName} 落點；${live?"在下方三欄切換分析種類，星星會同步移動":"切換上方分析種類，星星與相似釉圓點會同步移動"}（矽鋁比不變，變的是相對助熔的矽鋁量）。邊界參考 Glazy 的 Stull 圖（原圖 Cone 11、助熔比例固定）；錐號、助熔組成、土與冷卻不同，邊界會移動，只看方向、不能取代試燒。${s.special?"這支是特殊釉型，落點只供參考。":""}</p></div>`;
+ ${guards.length?`<p class="warn">${guards.join("；")}。</p>`:""}
+ <p class="mut" style="margin:4px">條件判讀：${conds.join("；")}。邊界參考 Glazy Stull 圖（原圖 Cone 11、助熔 0.3 K₂O／0.7 CaO、無硼）；5–6 斜紋為 Cone 6 實務過渡帶。錐號、助熔、硼、土與冷卻不同，邊界會移動，只看傾向、不能取代試燒。${s.special?"這支是特殊釉型，落點只供參考。":""}</p></div>`;
 }
 
 /* 配釉即時 Seger：編輯頁改原料/份數即時試算，不寫入資料；白話先行，三欄收合。 */
@@ -1256,7 +1301,7 @@ function liveSegerHTML(){
   categories:($("e-cats")?.value||"").split(/[,，、]/).map(x=>x.trim()).filter(Boolean),ingredients:ings};
  const s=seger(g);
  if(!s)return head+`<p class="live-plain">目前還算不出來：需要至少一種系統認得、而且含助熔劑的原料。檢查原料名稱是不是打錯，碳酸鹽和氧化物不要互換。</p>${bad.length?`<p class="warn">未計入（份數未填）：${esc(bad.join("、"))}</p>`:""}`;
- const zone=stullZone(umfVariant(s).u.SiO2||0,umfVariant(s).u.Al2O3||0);
+ const zone=stullZone(umfVariant(s,"umf").u.SiO2||0,umfVariant(s,"umf").u.Al2O3||0);
  return head+`
  <p class="live-score">比例落點 ${s.scoreLabel}${s.special?"":"（"+s.plainLabel+"）"}</p>
  <p class="live-plain"><b>白話：</b>${esc(s.surface)}。星星落在${zone.name}，改上方克數就會即時移動。</p>
@@ -1275,7 +1320,7 @@ function liveStripHTML(){
   categories:($("e-cats")?.value||"").split(/[,，、]/).map(x=>x.trim()).filter(Boolean),ingredients:ings};
  const s=seger(g);
  if(!s)return `<b>★ 目前還算不出來</b><span>檢查原料名稱（碳酸鹽≠氧化物）· 點我看完整面板 ↓</span>`;
- const zone=stullZone(umfVariant(s).u.SiO2||0,umfVariant(s).u.Al2O3||0);
+ const zone=stullZone(umfVariant(s,"umf").u.SiO2||0,umfVariant(s,"umf").u.Al2O3||0);
  const warn=(s.unknown.length||bad.length)?" · 有原料未計入":"";
  return `<b>★ 比例落點 ${s.scoreLabel}${s.special?"":" · "+s.plainLabel}</b><span>${zone.name} · 建議 ${esc(s.tempAdvice.cone)}${warn} · 點我跳到曲線表 ↓</span>`}
 function updateLiveSeger(){
