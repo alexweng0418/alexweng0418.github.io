@@ -1,0 +1,17 @@
+{
+ "name": "釉藥建檔",
+ "short_name": "釉藥建檔",
+ "start_url": "glaze.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f7f2e7",
+ "theme_color": "#f3efe6",
+ "icons": [
+  {
+   "src": "glaze-icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
