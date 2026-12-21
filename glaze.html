@@ -424,6 +424,20 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 .brightslider::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid #211d18;margin-top:-7px}
 .brightslider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #211d18}
 .colordot{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid rgba(60,48,30,.35);vertical-align:-6px;margin-right:8px}
+
+/* 試燒表單對齊＋其他燒法（2026-12-21）：標籤不換行、兩欄等寬、底部列四格等寬不擠壓 */
+.loggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;align-items:end}
+.loggrid>div{min-width:0}
+.loggrid label{white-space:nowrap;margin:14px 0 6px}
+.loggrid select,.loggrid input{width:100%;min-width:0}
+.editgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;align-items:end}
+.editgrid>div{min-width:0}.editgrid label{white-space:nowrap;margin:14px 0 6px}
+.editgrid .wide{grid-column:1/-1}
+.editgrid select{width:100%;min-width:0}
+.stickybar.detailbar{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.stickybar.detailbar button{min-width:0;width:100%;padding:10px 2px;font-size:16px;white-space:nowrap}
+@media(max-width:380px){.stickybar.detailbar{gap:6px;padding-left:10px;padding-right:10px}.stickybar.detailbar button{font-size:15px}}
+.atmo.fire{color:#8a4a2b;border-color:#dcb49c;background:#fbf1e8}
 </style></head><body>
 <header id="app-header"><div class="topbar"><button class="profilebtn" data-action="open-profile" aria-label="個人資料"><span class="avatar" id="profile-avatar">釉</span><span class="profiletxt"><b id="profile-name">建立個人資料</b><span id="profile-sub">姓名／工作室，點此輸入</span></span></button><button class="gold addtop" data-action="open-edit">+ 新增釉藥</button></div><div class="titlerow"><h1>釉藥建檔</h1><span class="count" id="stats-count"></span></div><div class="subline"><span class="sub" id="stats">資料只存在這支手機</span></div></header>
 <main>
@@ -474,7 +488,7 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 <details class="faq"><summary>自己新增的配方，會有 Seger（塞格式）分析嗎？</summary><p>會。只要原料名稱是系統認得的，新增的配方一樣會算 Seger 分析、比例落點、氧化／還原呈色預測和建議燒成溫度。如果原料名稱打錯、或是不常見的原料，詳情裡會寫「未辨識原料（未計入）」，那幾種就不會算進去，分析會比較不準。碳酸鹽和氧化物是不同原料（例如碳酸銅≠氧化銅），照原名填，不要互換。色料成分未知，顏色預測會標明無法判斷，這是正常的。</p></details>
 <details class="faq"><summary>字會不會太小？</summary><p>這一版特別把操作和資訊的字放大，釉名小一點不搶畫面，試片圖、Cone 溫度、氧化／還原色票一眼看得到，長輩看不吃力。</p></details>
 <details class="faq"><summary>狀態分級、排除原料、顏色搜尋、相似釉怎麼用？</summary><p>總表上方「草稿／試燒中／已試燒」可依階段篩選，階段在編輯頁可改。點「篩選 · 顏色／分類／排除」展開後，顏色用一條拉桿選（左黑、右白、中間色域，下方明暗微調），也可選氣氛、表面分類、風格精選（青瓷、銅紅、天目、志野、結晶、灰釉、鐵紅、兔毫，數字是目前支數；其他分類打搜尋找得到）、加入要排除的原料（例：鋰輝石、硼熔塊）找替代配方；「清除全部篩選」一次清掉搜尋、階段、顏色、分類、氣氛與排除。卡片或詳情點「相似釉」，會從下方彈出化學比例＋預測呈色一起看的相似釉，顏色明顯不同的會往後排，每支有「顏色接近／顏色不同」小標示；不會打亂原本畫面，關閉就回原位置，實際呈色以試燒為準。</p></details>
-<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-cardfoot，看到這個版本就是新的。</p></details>
+<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-logform，看到這個版本就是新的。</p></details>
 <p class="mut" id="storage-info"></p></div>
 </section></main>
 <nav><button data-v="home" class="on" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>總表</span></button><button data-v="verify" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>核對</span></button><button data-v="fav" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 9.5l5.2-.7z"/></svg><span>最愛</span></button><button data-v="set" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>設定</span></button></nav>
@@ -488,7 +502,7 @@ details.filterbox>summary{position:sticky;top:var(--hdr-compact-h,108px);z-index
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.21-cardfoot";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.21-logform";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
 let curCat="",curStage="",curAtmo="",excludeMats=[],colorPick="",colorPickName="",colorPos=52,colorLight=45,catNavOpen=false,curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home";
@@ -828,7 +842,10 @@ function cost(g,grams){const tot=(g.ingredients||[]).reduce((s,i)=>s+partsVal(i)
  return{amt:missing.length?null:amt,partial:amt,missing,per}}
 function costText(c,prefix=""){if(c.amt!=null)return `${prefix}NT$${c.amt.toFixed(1)}`;
  if(c.missing.length)return `${prefix}至少 NT$${c.partial.toFixed(1)}（缺 ${c.missing.length} 種價）`;return prefix+"未定價"}
-function atmoBadge(a){a=a||"未定";const cls=a==="氧化"?"ox":a==="還原"?"red":/氧化/.test(a)&&/還原/.test(a)?"ox":"und";return `<span class="atmo ${cls}">${esc(a)}</span>`}
+const ATMO_OPTIONS=["未定","氧化","還原","中性","氧化／還原","氧化／中性／還原","柴燒","鹽釉","蘇打釉","樂燒","其他"];
+function atmoOptions(cur){const list=ATMO_OPTIONS.includes(cur)||!cur?ATMO_OPTIONS:[...ATMO_OPTIONS,cur];
+ return list.map(a=>`<option value="${esc(a)}" ${cur===a?'selected':''}>${esc(a)}</option>`).join("")}
+function atmoBadge(a){a=a||"未定";const cls=a==="氧化"?"ox":a==="還原"?"red":/柴燒|鹽釉|蘇打釉|樂燒/.test(a)?"fire":/氧化/.test(a)&&/還原/.test(a)?"ox":"und";return `<span class="atmo ${cls}">${esc(a)}</span>`}
 function grams(g,total){const tot=(g.ingredients||[]).reduce((s,i)=>s+partsVal(i),0);
  return (g.ingredients||[]).map(i=>({...i,g:tot&&total>0?total*partsVal(i)/tot:0}))}
 function coneTempText(g){
@@ -961,7 +978,7 @@ function renderColorSwatches(){const out=$("color-out");if(!out)return;
  const sl=$("color-slider");if(sl&&document.activeElement!==sl)sl.value=colorPos;
  const br=$("bright-slider");if(br&&document.activeElement!==br)br.value=colorLight}
 function renderAtmoChips(){const el=$("atmo-chips");if(!el)return;
- el.innerHTML=[["","全部"],["氧化","氧化"],["還原","還原"],["未定","未定"]].map(([v,t])=>
+ el.innerHTML=[["","全部"],["氧化","氧化"],["還原","還原"],["中性","中性"],["柴燒","柴燒"],["鹽釉","鹽釉"],["蘇打釉","蘇打釉"],["樂燒","樂燒"],["未定","未定"]].map(([v,t])=>
  `<button class="${curAtmo===v?'on':''}" data-action="set-atmo" data-atmo="${v}" aria-pressed="${curAtmo===v}">${t}</button>`).join("")}
 /* 相似釉（2026-12-21 similarfix，本地版）：化學距離是主軸，再加呈色罰分。
    預測色依目標釉的氣氛比對（氧化釉比氧化色、還原釉比還原色；雙氣氛／未定取較近者），
@@ -1160,10 +1177,10 @@ function openDetail(id,noPush,opts){opts=opts||{};const g=DB.glazes.find(x=>x.id
  ${(l.photos||[]).some(src=>safeImgSrc(src))?`<div class="thumbs">${l.photos.map((src,j)=>imgTag(src,"試燒照片 "+(j+1))).join("")}</div>`:""}
  <button class="mini" data-action="edit-log" data-id="${esc(g.id)}" data-i="${i}">編輯試燒紀錄</button> <button class="mini danger" data-action="del-log" data-id="${esc(g.id)}" data-i="${i}">刪試燒紀錄</button></div>`).join("")||'<p class="mut">尚無試燒紀錄</p>'}
  <label>日期</label><input type="date" id="log-date">
- <div class="row"><div class="grow"><label>溫度（選項）</label><select id="log-temp" data-change="sync-tempcone" data-prefix="log" data-src="temp">${tempOptions()}</select></div>
- <div class="grow"><label>錐號（選項）</label><select id="log-cone" data-change="sync-tempcone" data-prefix="log" data-src="cone">${coneOptions()}</select></div>
- <div class="grow"><label>氣氛</label><select id="log-atmo"><option value="未定">未定</option><option value="氧化">氧化</option><option value="還原">還原</option><option value="氧化／還原">氧化／還原</option><option value="氧化／中性／還原">氧化／中性／還原</option></select></div>
- <div class="grow"><label>窯</label><input id="log-kiln"></div></div>
+ <div class="loggrid"><div><label>溫度</label><select id="log-temp" data-change="sync-tempcone" data-prefix="log" data-src="temp">${tempOptions()}</select></div>
+ <div><label>錐號</label><select id="log-cone" data-change="sync-tempcone" data-prefix="log" data-src="cone">${coneOptions()}</select></div>
+ <div><label>氣氛／燒法</label><select id="log-atmo">${atmoOptions("未定")}</select></div>
+ <div><label>窯</label><input id="log-kiln" placeholder="例：電窯、柴窯"></div></div>
  <p class="mut" id="log-temp-hint"></p><label>結果</label><textarea id="log-result" rows="2"></textarea>
  <label>備註</label><textarea id="log-notes" rows="2"></textarea>
  <label>試燒照片（可多張）</label><input type="file" accept="image/*,.heic,.heif" multiple data-change="log-photos">
@@ -1172,7 +1189,7 @@ function openDetail(id,noPush,opts){opts=opts||{};const g=DB.glazes.find(x=>x.id
  <p class="ferr" id="log-error"></p>
  <div class="row" style="margin-top:12px"><button class="gold grow" id="log-save-btn" data-action="add-log" data-id="${esc(g.id)}">新增試燒紀錄</button></div></div>
  ${safeImgSrc(g.sourcePhoto)?`<div class="card"><h3>來源紙本頁${g.sourcePage?' · '+esc(g.sourcePage):''}</h3>${imgTag(g.sourcePhoto,"來源紙本頁","photo")}</div>`:""}
- <div class="stickybar"><button data-action="close-sheet" data-sheet="detail">← 返回</button>
+ <div class="stickybar detailbar"><button data-action="close-sheet" data-sheet="detail">← 返回</button>
  <button data-action="copy-recipe" data-id="${esc(g.id)}">複製配方</button>
  <button data-action="open-similar" data-id="${esc(g.id)}">相似釉</button>
  <button class="gold" data-action="open-edit" data-id="${esc(g.id)}">編輯</button></div>`;
@@ -1252,7 +1269,7 @@ async function pickLogPhotos(input){const files=[...input.files];input.value="";
  if(ok.length)toast(`已加入 ${ok.length} 張試燒照片`)}
 function editLog(id,i){const g=DB.glazes.find(x=>x.id===id),l=g.firingLogs[i];if(!l)return;editLogIdx=i;
  logPhotos=(l.photos||[]).filter(src=>safeImgSrc(src)).map(src=>({pid:uid(),src,name:"已存照片"}));renderLogPhotos();
- $("log-date").value=l.date||"";$("log-temp").innerHTML=tempOptions(l.temp||"");$("log-cone").innerHTML=coneOptions(l.cone||"");updateTempConeHint("log");$("log-atmo").value=l.atmosphere||"未定";
+ $("log-date").value=l.date||"";$("log-temp").innerHTML=tempOptions(l.temp||"");$("log-cone").innerHTML=coneOptions(l.cone||"");updateTempConeHint("log");$("log-atmo").innerHTML=atmoOptions(l.atmosphere||"未定");
  $("log-kiln").value=l.kiln||"";$("log-result").value=l.result||"";$("log-notes").value=l.notes||"";
  $("log-sync").checked=false;$("log-save-btn").textContent="儲存試燒紀錄修改";
  $("log-save-btn").scrollIntoView({behavior:"smooth"});toast("已載入這筆試燒紀錄，改完按儲存")}
@@ -1359,9 +1376,9 @@ function openEdit(id){matCatalogCache=null;editId=id||null;const g=id?DB.glazes.
  <label>編號</label><input id="e-code" value="${esc(g.code||'')}">
  <label>名稱</label><input id="e-name" value="${esc(g.name||'')}">
  <label>分類（逗號分隔，可多個）</label><input id="e-cats" placeholder="例：青瓷、霧面；風格精選：青瓷、銅紅、天目、志野、結晶、灰釉、鐵紅、兔毫" value="${esc((g.categories||[]).join(','))}">
- <div class="row"><div class="grow"><label>氣氛</label><select id="e-atmo">${[["未定","未定"],["氧化","氧化"],["還原","還原"],["氧化／還原","氧化／還原"],["氧化／中性／還原","氧化／中性／還原"]].map(([a,t])=>`<option value="${a}" ${g.atmosphere===a?'selected':''}>${t}</option>`).join("")}</select></div>
- <div class="grow"><label>燒成溫度（選項）</label><select id="e-temp" data-change="sync-tempcone" data-prefix="e" data-src="temp">${tempOptions(g.temp||'')}</select></div>
- <div class="grow"><label>錐號（選項）</label><select id="e-cone" data-change="sync-tempcone" data-prefix="e" data-src="cone">${coneOptions(g.cone||'')}</select></div></div><p class="mut" id="e-temp-hint"></p>
+ <div class="editgrid"><div class="wide"><label>氣氛／燒法</label><select id="e-atmo">${atmoOptions(g.atmosphere||"未定")}</select></div>
+ <div><label>燒成溫度</label><select id="e-temp" data-change="sync-tempcone" data-prefix="e" data-src="temp">${tempOptions(g.temp||'')}</select></div>
+ <div><label>錐號</label><select id="e-cone" data-change="sync-tempcone" data-prefix="e" data-src="cone">${coneOptions(g.cone||'')}</select></div></div><p class="mut" id="e-temp-hint"></p>
  <label>原料（連續填：填完份數按 Enter 自動下一列）</label>
  <div class="mat-picker"><input id="mat-search" placeholder="搜尋原料名稱／成分，例：石英、碳酸銅、SiO2" data-input="mat-search" aria-label="搜尋原料" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
  <div id="mat-list" class="mat-list"></div>
