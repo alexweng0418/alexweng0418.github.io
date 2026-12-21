@@ -363,16 +363,57 @@ details.faq>summary{font-size:18px}details.faq p,details.faq li{font-size:17px}
  .favhead{gap:6px}.seg button{font-size:15px;padding:7px 9px}
 }
 @media(max-width:360px){.seg button{font-size:15px;padding:7px 7px}.predrow{gap:10px}.atmo-ico{width:19px;height:19px}.pdot{width:25px;height:25px}.cardleft{width:82px}.thumb,.thumbph{width:82px;height:108px}}
-.sub,.mut,label,.catgroup h4{font-size:14px!important}.badge,.atmo,.mat-item span,.profiletxt span{font-size:13px!important}</style></head><body>
+.sub,.mut,label,.catgroup h4{font-size:14px!important}.badge,.atmo,.mat-item span,.profiletxt span{font-size:13px!important}
+/* 四功能（2026-12-21）：狀態分級／排除原料／顏色搜尋／相似釉底部彈出，不改版面骨架 */
+.stagebar{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;overscroll-behavior-x:contain}
+.stagebar::-webkit-scrollbar{display:none}
+.stagebar button{white-space:nowrap;font-size:16px;padding:9px 15px;background:transparent;min-height:44px}
+.stagebar button.on{background:#211d18;color:#fff}
+.stagebadge{flex:none;font-size:14px;font-weight:700;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.stage-draft{background:#efe9db;color:#7a6a4a}.stage-testing{background:#e7ecdf;color:#5c6e46}.stage-production{background:#dcebe2;color:#2f6b52}
+.advrow{margin-top:12px}.advrow>label{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--txt)}
+.exclchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.exclchips button{background:#f6e3dd;border-color:#d9a08f;color:#8a3b26;font-size:15px;padding:8px 13px;min-height:44px}
+.colorsw{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.colorsw button{width:44px;height:44px;min-height:44px;border-radius:50%;padding:0;border:2px solid rgba(60,48,30,.25)}
+.colorsw button.on{border-color:#211d18;box-shadow:0 0 0 3px #f3efe6,0 0 0 5px #211d18}
+.colorsw .colorclear{width:auto;height:44px;border-radius:999px;padding:8px 14px;background:#fff;font-size:15px}
+.colorsw input[type=color]{width:44px;height:44px;min-height:44px;padding:2px;border-radius:50%;background:#fff;cursor:pointer}
+.similarbtn{white-space:nowrap}
+.stickybar button{white-space:nowrap;padding-left:6px;padding-right:6px}
+#similar-sheet{position:fixed;inset:0;z-index:90;display:none}
+#similar-sheet.on{display:block}
+#similar-sheet .sim-backdrop{position:absolute;inset:0;background:rgba(45,38,28,.5)}
+#similar-sheet .sim-panel{position:absolute;left:0;right:0;bottom:0;max-width:680px;margin:auto;background:#faf7f0;border-radius:22px 22px 0 0;padding:10px 18px calc(16px + env(safe-area-inset-bottom));max-height:82dvh;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 -12px 36px rgba(60,48,30,.22);animation:simup .24s ease}
+@keyframes simup{from{transform:translateY(36px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#similar-sheet .sim-panel{animation:none}}
+.sim-handle{width:46px;height:5px;border-radius:99px;background:#cfc4ae;margin:2px auto 10px}
+.sim-head{display:flex;align-items:center;gap:10px}.sim-head h3{flex:1;margin:4px 0;font-size:20px}
+.sim-item{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 13px;margin:9px 0;min-height:64px}
+.sim-item img,.sim-thumbph{width:54px;height:64px;flex:none;border-radius:10px;object-fit:cover;background:#e9e1cf;display:flex;align-items:center;justify-content:center;font-size:20px;color:#7a6a4a}
+.sim-item .sim-main{flex:1;min-width:0}.sim-item .sim-name{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.sim-item .sim-meta{color:var(--mut);font-size:14px;margin-top:2px;line-height:1.45}
+.sim-pct{flex:none;text-align:center;color:#2f6b52}.sim-pct b{display:block;font-size:21px}.sim-pct span{font-size:13px;color:var(--mut)}
+body:has(#similar-sheet.on){overflow:hidden}
+</style></head><body>
 <header id="app-header"><div class="topbar"><button class="profilebtn" data-action="open-profile" aria-label="個人資料"><span class="avatar" id="profile-avatar">釉</span><span class="profiletxt"><b id="profile-name">建立個人資料</b><span id="profile-sub">姓名／工作室，點此輸入</span></span></button><button class="gold addtop" data-action="open-edit">+ 新增釉藥</button></div><div class="titlerow"><h1>釉藥建檔</h1><span class="count" id="stats-count"></span></div><div class="subline"><span class="sub" id="stats">資料只存在這支手機</span></div></header>
 <main>
 <section id="v-home" class="view on">
 <input id="q" class="search" placeholder="搜尋名稱、編號或原料" aria-label="搜尋釉藥">
 <div id="cats"></div>
+<div id="stagebar" class="stagebar" role="group" aria-label="狀態分級篩選"></div>
 <details class="filterbox" id="filter-box"><summary><span id="filter-summary">篩選與排序</span></summary>
 <div class="row"><select id="f-atmo" class="grow"><option value="">全部氣氛</option><option value="氧化">氧化</option><option value="還原">還原</option><option value="氧化／還原">氧化／還原</option><option value="氧化／中性／還原">氧化／中性／還原</option><option value="未定">未定</option></select>
 <select id="f-status" class="grow"><option value="">全部狀態</option><option value="pending">待核對</option><option value="done">已核對</option><option value="untested">未試燒</option><option value="tested">已試燒</option></select>
 <select id="sort" class="grow"><option value="name">名稱排序</option><option value="score">比例落點高到低</option><option value="new">建立時間</option></select></div>
+<div class="advrow"><label for="excl-input">排除原料（找替代配方）</label>
+<div class="row"><input id="excl-input" class="grow" placeholder="例：鋰輝石、硼熔塊，或氧化物 Li2O" aria-label="要排除的原料" autocomplete="off" enterkeyhint="done">
+<button data-action="add-exclude">加入排除</button></div>
+<div id="excl-chips" class="exclchips"></div>
+<p class="mut">含被排除原料（或該氧化物）的釉不會顯示，點標籤可移除。</p></div>
+<div class="advrow"><label>顏色搜尋（點色找相近燒成色）</label>
+<div id="color-swatches" class="colorsw"></div>
+<p class="mut">依 Seger 預測氧化／還原呈色與分類顏色比對，由最接近排起，實際以試燒為準。</p></div>
 <div class="row" style="margin-top:10px"><button id="view-card" class="on" data-action="list-mode" data-mode="card">卡片</button>
 <button id="view-table" data-action="list-mode" data-mode="table">總表</button>
 <button data-action="clear-filters">清除全部篩選</button></div>
@@ -401,23 +442,25 @@ details.faq>summary{font-size:18px}details.faq p,details.faq li{font-size:17px}
 <details class="faq"><summary>有備份功能嗎？</summary><p>有。上面「備份 / 還原 → 匯出備份檔」會下載一個備份檔，建議定期匯出、存在自己找得到的地方。換手機或資料不見時，在新手機按「匯入還原」選備份檔即可。匯入前會先顯示預覽（新增幾支、跳過幾支），確認後才寫入，不會直接覆蓋舊資料。</p></details>
 <details class="faq"><summary>自己新增的配方，會有 Seger（塞格式）分析嗎？</summary><p>會。只要原料名稱是系統認得的，新增的配方一樣會算 Seger 分析、比例落點、氧化／還原呈色預測和建議燒成溫度。如果原料名稱打錯、或是不常見的原料，詳情裡會寫「未辨識原料（未計入）」，那幾種就不會算進去，分析會比較不準。碳酸鹽和氧化物是不同原料（例如碳酸銅≠氧化銅），照原名填，不要互換。色料成分未知，顏色預測會標明無法判斷，這是正常的。</p></details>
 <details class="faq"><summary>字會不會太小？</summary><p>這一版特別把操作和資訊的字放大，釉名小一點不搶畫面，試片圖、Cone 溫度、氧化／還原色票一眼看得到，長輩看不吃力。</p></details>
-<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-segercal，看到這個版本就是新的。</p></details>
+<details class="faq"><summary>狀態分級、排除原料、顏色搜尋、相似釉怎麼用？</summary><p>總表上方「草稿／試燒中／可量產」可依階段篩選，階段在編輯頁可改。「篩選與排序」裡可加入要排除的原料（例：鋰輝石、硼熔塊）找替代配方，也可點顏色找相近燒成色。卡片或詳情點「相似釉」，會從下方彈出化學比例最接近的釉，不會打亂原本畫面，關閉就回原位置。</p></details>
+<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方最後一行的版本號，最新版是 2026.12.21-features，看到這個版本就是新的。</p></details>
 <p class="mut" id="storage-info"></p></div>
 </section></main>
 <nav><button data-v="home" class="on" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>總表</span></button><button data-v="verify" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg><span>核對</span></button><button data-v="fav" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 9.5l5.2-.7z"/></svg><span>最愛</span></button><button data-v="set" data-action="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>設定</span></button></nav>
 <div class="sheet" id="detail"><div class="wrap" id="detail-body"></div></div>
 <div class="sheet" id="edit"><div class="wrap" id="edit-body"></div></div>
 <div class="sheet" id="profile"><div class="wrap" id="profile-body"></div></div>
+<div id="similar-sheet" role="dialog" aria-modal="true" aria-label="相似釉"><div class="sim-backdrop" data-action="close-similar"></div><div class="sim-panel" id="similar-body"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="alertbar" role="alert"></div>
 <div id="modal" role="dialog" aria-modal="true"><div class="modalbox" id="modal-body"></div></div>
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.21-segercal";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.21-features";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
-let curCat="",catNavOpen=false,curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home";
+let curCat="",curStage="",excludeMats=[],colorPick="",colorPickName="",catNavOpen=false,curId=null,editId=null,verifyIdx=0,zoomMode="full",batch=1000,listMode="card",hideCost=false,editDirty=false,editLogIdx=null,curView="home";
 try{catNavOpen=localStorage.getItem("glaze-catnav-open")==="1"}catch(e){}
 const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // ==PURE-HELPERS-START==
@@ -452,6 +495,7 @@ function normalizeGlaze(raw,idx,errors,warnings,seenIds){
  g.effectNotes=str(raw.effectNotes);g.notes=str(raw.notes);g.sourcePage=str(raw.sourcePage).trim();
  g.status=["pending_review","untested","tested"].includes(raw.status)?raw.status:(raw.verified?"untested":"pending_review");
  g.verified=g.status!=="pending_review";g.fav=raw.fav===true;
+  g.stage=["draft","testing","production"].includes(raw.stage)?raw.stage:(g.status==="tested"?"production":g.status==="untested"?"testing":"draft");
  g.created=Number.isFinite(Number(raw.created))&&Number(raw.created)>0?Number(raw.created):Date.now();
  if(!Array.isArray(raw.ingredients)){warnings.push(`${label}：缺 ingredients 或格式不對，已補空原料清單，請補原料`);g.ingredients=[]}
  else{g.ingredients=[];
@@ -588,6 +632,7 @@ function showRecovery(){
  $("recovery").classList.add("on")}
 history.replaceState({layer:"home"},"");
 addEventListener("popstate",e=>{const L=e.state?.layer||"home";
+ if($("similar-sheet").classList.contains("on")&&L!=="similar"){$("similar-sheet").classList.remove("on");return}
  if($("edit").classList.contains("on")&&L!=="edit"){
   if(editDirty&&!confirm("尚未儲存，確定離開？未存內容會遺失。")){
    history.pushState({layer:"edit"},"");return}
@@ -767,14 +812,14 @@ function card(g){const s=seger(g),c=cost(g,1000);
  return `<div class="card glaze" role="button" tabindex="0" data-action="open-detail" data-id="${esc(g.id)}" aria-label="${esc(g.code)} ${esc(g.name)}"><div class="cardmain">
  <div class="cardleft">${thumb?imgTag(thumb,(g.code||g.name)+" 試片照片","thumb"):`<div class="thumbph">${esc((g.code||g.name||"釉").slice(0,1))}</div>`}</div>
  <div class="grow cardbody">
- <div class="cardtop"><span class="codestat">${esc(codeLine)}</span><span class="grow"></span>
+ <div class="cardtop"><span class="codestat">${esc(codeLine)}</span><span class="grow"></span><span class="stagebadge stage-${stageOf(g)}">${stageText(g)}</span>
  <button class="star ${g.fav?'on':''}" data-action="toggle-fav" data-id="${esc(g.id)}" aria-label="${g.fav?'取消最愛':'加入最愛'}">${g.fav?'★':'☆'}</button></div>
  <div class="name">${esc(displayName(g))}</div>
  ${cats.length?`<div class="catline">${esc(cats.join(" · "))}</div>`:""}
  ${ct?`<div class="coneline">${esc(ct)}</div>`:""}
  ${predSwatches(s)}
  </div></div>
- <div class="cardfoot"><span>比例落點 ${s?s.scoreLabel:"—"}</span><span>1kg ${costText(c)}</span><span class="grow"></span><span class="viewlink">查看配方 ›</span></div></div>`}
+ <div class="cardfoot"><span>比例落點 ${s?s.scoreLabel:"—"}</span><span>1kg ${costText(c)}</span><span class="grow"></span><button class="mini similarbtn" data-action="open-similar" data-id="${esc(g.id)}">相似釉</button><span class="viewlink">查看配方 ›</span></div></div>`}
 function statusText(g){return g.status==="pending_review"?"待核對":g.status==="tested"?"已試燒":"未試燒"}
 function renderFavZone(){const favs=DB.glazes.filter(g=>g.fav);
  $("favzone").innerHTML=favs.length?`<section class="favzone" aria-label="我的最愛">
@@ -792,13 +837,79 @@ function toggleFav(id){const g=DB.glazes.find(x=>x.id===id);if(!g)return;g.fav=!
  renderFavZone();
  const delta=$("list").offsetTop-listTopBefore;
  if(below&&delta)window.scrollTo(0,window.scrollY+delta)}
+
+function stageOf(g){return ["draft","testing","production"].includes(g.stage)?g.stage:(g.status==="tested"?"production":g.status==="untested"?"testing":"draft")}
+function stageText(g){return {draft:"草稿",testing:"試燒中",production:"可量產"}[stageOf(g)]}
+function renderStageBar(){const el=$("stagebar");if(!el)return;const counts={draft:0,testing:0,production:0};
+ DB.glazes.forEach(g=>counts[stageOf(g)]++);
+ const btn=(v,t)=>`<button class="${curStage===v?'on':''}" data-action="set-stage" data-stage="${v}" aria-pressed="${curStage===v}">${t}</button>`;
+ el.innerHTML=btn("","全部階段 "+DB.glazes.length)+btn("draft","草稿 "+counts.draft)+btn("testing","試燒中 "+counts.testing)+btn("production","可量產 "+counts.production)}
+function normTerm(s){return String(s||"").toLowerCase().replace(/[\s　]/g,"")}
+function excludedHit(g){if(!excludeMats.length)return false;
+ const names=(g.ingredients||[]).map(i=>normTerm(i.name));
+ const canon=(g.ingredients||[]).map(i=>normTerm(matOf(i.name)[0]));
+ let u=null;
+ return excludeMats.some(t=>{const nt=normTerm(t);if(!nt)return false;
+  if(names.some(n=>n.includes(nt)||nt.includes(n))||canon.some(n=>n.includes(nt)||nt.includes(n)))return true;
+  const ox=t.trim().replace(/₂/g,"2").replace(/₃/g,"3");
+  if(/^[A-Z][a-z]?\d?O\d?$/.test(ox)){if(u===null)u=seger(g)?.u||{};return (u[ox]||0)>.005}
+  return false})}
+function renderExcludeChips(){const el=$("excl-chips");if(!el)return;
+ el.innerHTML=excludeMats.map((t,i)=>`<button data-action="remove-exclude" data-i="${i}" aria-label="移除排除 ${esc(t)}">排除：${esc(t)} ×</button>`).join("")}
+function addExclude(){const inp=$("excl-input"),v=inp.value.trim();if(!v)return;
+ if(!excludeMats.some(t=>normTerm(t)===normTerm(v)))excludeMats.push(v);
+ inp.value="";render({skipFav:true,skipCats:true});toast("已排除含「"+v+"」的釉")}
+const COLOR_PRESETS=[["藍","#2b4fa2","藍色"],["藍綠","#3f8f7a","藍綠"],["綠","#4c7a4c","綠色"],["紅","#a63d40","紅色"],["粉紅","#d9a0a8","粉紅"],["黃","#d9b23f","黃色"],["褐","#8a5a3b","棕色"],["白","#f2ede2","白色"],["灰","#9aa3ad","灰色"],["黑","#2b2620","黑色"]];
+function hexRgb(h){const n=parseInt(String(h).replace("#",""),16);return [(n>>16)&255,(n>>8)&255,n&255]}
+function colorDist(a,b){const x=hexRgb(a),y=hexRgb(b);
+ return Math.sqrt(.30*(x[0]-y[0])**2+.59*(x[1]-y[1])**2+.11*(x[2]-y[2])**2)}
+function glazeColorDist(g){if(!colorPick)return 0;const s=seger(g);
+ let d=s?Math.min(colorDist(colorPick,s.oxCol),colorDist(colorPick,s.redCol)):999;
+ const preset=COLOR_PRESETS.find(c=>c[0]===colorPickName);
+ if(preset&&(g.categories||[]).some(c=>c.includes(preset[2])||preset[2].includes(c)))d=Math.max(0,d-35);
+ return d}
+function renderColorSwatches(){const el=$("color-swatches");if(!el)return;
+ el.innerHTML=COLOR_PRESETS.map(([name,hex])=>`<button style="background:${hex}" class="${colorPickName===name?'on':''}" data-action="pick-color" data-name="${name}" data-hex="${hex}" aria-label="搜尋${name}色" aria-pressed="${colorPickName===name}"></button>`).join("")
+ +`<input type="color" id="color-custom" data-change="color-custom" value="${colorPick||"#2b4fa2"}" aria-label="自選顏色" title="自選顏色">`
+ +(colorPick?`<button class="colorclear" data-action="clear-color">清除顏色${colorPickName?"（"+esc(colorPickName)+"）":""}</button>`:"")}
+function similarGlazes(g,n){const s0=seger(g);if(!s0)return[];
+ const feat=u=>[Math.sqrt(u.SiO2||0)*1.4,Math.sqrt(u.Al2O3||0)*2.2,Math.log(((u.SiO2||0)+.05)/((u.Al2O3||0)+.05))*.8,
+  ((u.K2O||0)+(u.Na2O||0)+(u.Li2O||0))*2,(u.CaO||0)*1.2,(u.MgO||0)*1.5,(u.B2O3||0)*1.6,(u.ZnO||0)*1.5,
+  (u.Fe2O3||0)*2.2,(u.CuO||0)*3.5,(u.CoO||0)*6,(u.Cr2O3||0)*4,(u.MnO||0)*3,(u.NiO||0)*3,(u.TiO2||0)*2.5,
+  ((u.SnO2||0)+(u.ZrO2||0))*2,(u.BaO||0)*1.5,(u.SrO||0)*1.5];
+ const f0=feat(s0.u);
+ return DB.glazes.filter(x=>x.id!==g.id).map(x=>{const s=seger(x);if(!s)return null;
+  const f=feat(s.u),d=Math.sqrt(f.reduce((sum,v,i)=>sum+(v-f0[i])**2,0));
+  return{g:x,s,pct:Math.max(1,Math.min(99,Math.round(100*Math.exp(-d*.82))))}})
+  .filter(Boolean).sort((a,b)=>b.pct-a.pct).slice(0,n||5)}
+function openSimilar(id){const g=DB.glazes.find(x=>x.id===id);if(!g)return;
+ const list=similarGlazes(g,5);
+ $("similar-body").innerHTML=`<div class="sim-handle"></div>
+ <div class="sim-head"><h3>相似釉 · ${esc(displayName(g))}</h3><button class="mini" data-action="close-similar">關閉</button></div>
+ <p class="mut">依 Seger 化學比例（矽鋁、助熔、著色氧化物）接近程度排序，實際呈色以試燒為準。</p>
+ ${list.length?list.map(({g:x,s,pct})=>{const thumb=safeImgSrc((x.testPhotos||[])[0]||x.testPhoto);
+  return `<button class="sim-item" data-action="open-similar-item" data-id="${esc(x.id)}">
+  ${thumb?imgTag(thumb,(x.code||x.name)+" 試片照片"):`<span class="sim-thumbph">${esc((x.code||x.name||"釉").slice(0,1))}</span>`}
+  <span class="sim-main"><span class="sim-name">${esc(x.code)} ${esc(displayName(x))}</span>
+  <span class="sim-meta" style="display:block">${stageText(x)} · ${esc(coneTempText(x)||"溫度未定")} · 比例落點 ${s.scoreLabel}</span>
+  <span class="sim-meta" style="display:block">氧化 <span class="swatch" style="background:${s.oxCol}"></span> 還原 <span class="swatch" style="background:${s.redCol}"></span></span></span>
+  <span class="sim-pct"><b>${pct}%</b><span>相似</span></span></button>`}).join("")
+ :`<div class="empty">這支釉無法計算 Seger，或資料庫裡還沒有其他可比對的釉。</div>`}`;
+ $("similar-sheet").classList.add("on");
+ if(history.state?.layer!=="similar")history.pushState({layer:"similar"},"")}
+function closeSimilar(){if(history.state?.layer==="similar"){history.back();return}
+ $("similar-sheet").classList.remove("on")}
 function filtered(){const q=$("q").value.trim().toLowerCase(),at=$("f-atmo").value,st=$("f-status").value;
- let arr=DB.glazes.filter(g=>(!curCat||(g.categories||[]).includes(curCat))&&(!at||g.atmosphere===at||((at==="氧化"||at==="還原")&&(g.atmosphere||"").includes(at)))
+ let arr=DB.glazes.filter(g=>(!curCat||(g.categories||[]).includes(curCat))
+ &&(!curStage||stageOf(g)===curStage)&&!excludedHit(g)
+ &&(!colorPick||glazeColorDist(g)<=55)
+ &&(!at||g.atmosphere===at||((at==="氧化"||at==="還原")&&(g.atmosphere||"").includes(at)))
  &&(!st||(st==="pending"?!g.verified:st==="done"?!!g.verified:g.status===st))
  &&(!q||[g.code,g.name,(g.categories||[]).join(),g.effectNotes,g.sourcePage,g.notes,g.temp,g.cone,
    (g.ingredients||[]).map(i=>i.name+" "+(i.note||"")).join()].join().toLowerCase().includes(q)));
  const so=$("sort").value;
- if(so==="score")arr.sort((a,b)=>(seger(b)?.score||0)-(seger(a)?.score||0));
+ if(colorPick)arr.sort((a,b)=>glazeColorDist(a)-glazeColorDist(b));
+ else if(so==="score")arr.sort((a,b)=>(seger(b)?.score||0)-(seger(a)?.score||0));
  else if(so==="new")arr.sort((a,b)=>b.created-a.created);
  else arr.sort((a,b)=>((a.code||"")+(a.name||"")).localeCompare((b.code||"")+(b.name||""),"zh-Hant"));return arr}
 const CAT_GROUPS=[["顏色",["藍色","鈷藍","藍綠","綠色","青瓷","銅紅","紅色","鐵紅","粉紅","橙色","紫色","黃色","白色","灰色","黑色","棕色"]],
@@ -844,19 +955,20 @@ function render(opts){opts=opts||{};renderProfile();const n=DB.glazes.length,don
  $("stats").textContent=`已核對 ${done}${n-done?` · 待核對 ${n-done}`:""} · 資料只存在這支手機`;
  const sc=$("stats-count");if(sc)sc.textContent=n+" 支";
  if(curView==="home"&&!opts.skipCats)renderCats();
+ if(curView==="home"){renderStageBar();renderExcludeChips();renderColorSwatches()}
  const favs=DB.glazes.filter(g=>g.fav);
  const fs=$("filter-summary");
- if(fs){const active=[curCat,$("f-atmo").value,$("f-status").value].filter(Boolean).length;
+ if(fs){const active=[curCat,curStage,$("f-atmo").value,$("f-status").value,colorPick].filter(Boolean).length+excludeMats.length;
   fs.textContent="篩選與排序"+(active?`（已選 ${active} 項${curCat?"："+curCat:""}）`:"")}
  if(curView==="home"&&!opts.skipFav)renderFavZone();
  if(curView==="home"&&!opts.skipList){const arr=filtered();$("result-count").textContent=`顯示 ${arr.length} 支`;
  $("view-card").classList.toggle("on",listMode==="card");$("view-table").classList.toggle("on",listMode==="table");
- const filtering=!!(curCat||$("f-atmo").value||$("f-status").value||$("q").value.trim());
+ const filtering=!!(curCat||curStage||excludeMats.length||colorPick||$("f-atmo").value||$("f-status").value||$("q").value.trim());
  $("list").innerHTML=!arr.length?(DB.glazes.length&&filtering
   ?`<div class="empty">篩選後沒有符合的釉（資料還在，共 ${DB.glazes.length} 支）<br><button data-action="clear-filters" style="margin-top:10px">清除全部篩選</button></div>`
   :`<div class="empty">還沒有釉藥資料<br>按「＋ 新增釉藥」建立第一支，<br>或到設定匯入備份還原。</div>`)
- :listMode==="table"?`<div class="tablewrap"><table><tr><th>★</th><th>編號</th><th>名稱</th><th>分類</th><th>氣氛</th><th>溫度</th><th>狀態</th><th>比例落點</th><th>1kg成本</th></tr>
- ${arr.map(g=>{const s=seger(g),c=cost(g,1000);return `<tr tabindex="0" data-action="open-detail" data-id="${esc(g.id)}"><td>${g.fav?'★':'☆'}</td><td>${esc(g.code)}</td><td>${esc(g.name)}</td><td>${esc((g.categories||[]).join('、'))}</td><td>${atmoBadge(g.atmosphere)}</td><td>${esc(coneTempText(g))}</td><td>${statusText(g)}</td><td>${s?s.scoreLabel:'—'}</td><td>${costText(c)}</td></tr>`}).join("")}</table></div>`
+ :listMode==="table"?`<div class="tablewrap"><table><tr><th>★</th><th>編號</th><th>名稱</th><th>分類</th><th>氣氛</th><th>溫度</th><th>狀態</th><th>階段</th><th>比例落點</th><th>1kg成本</th></tr>
+ ${arr.map(g=>{const s=seger(g),c=cost(g,1000);return `<tr tabindex="0" data-action="open-detail" data-id="${esc(g.id)}"><td>${g.fav?'★':'☆'}</td><td>${esc(g.code)}</td><td>${esc(g.name)}</td><td>${esc((g.categories||[]).join('、'))}</td><td>${atmoBadge(g.atmosphere)}</td><td>${esc(coneTempText(g))}</td><td>${statusText(g)}</td><td>${stageText(g)}</td><td>${s?s.scoreLabel:'—'}</td><td>${costText(c)}</td></tr>`}).join("")}</table></div>`
  :arr.map(card).join("");}
  if(curView==="verify"){renderVerify();renderSourceOverview()}
  if(curView==="fav")$("favlist").innerHTML=favs.length?favs.map(card).join(""):`<div class="empty">尚未收藏。點卡片上的 ☆ 打星。</div>`;
@@ -880,7 +992,7 @@ function openDetail(id,noPush,opts){opts=opts||{};const g=DB.glazes.find(x=>x.id
  <button data-action="open-edit" data-id="${esc(g.id)}">編輯</button><button data-action="copy-glaze" data-id="${esc(g.id)}">複製副本</button>
  <button class="danger" data-action="del-glaze" data-id="${esc(g.id)}">刪除</button></div>
  <h2>${esc(g.code)} ${esc(g.name)}</h2>
- <p class="mut">${esc((g.categories||[]).join('、'))} · ${atmoBadge(g.atmosphere)} · ${esc(coneTempText(g)||'溫度未定')} · ${statusText(g)}${g.sourcePage?' · 來源 '+esc(g.sourcePage):''}</p>
+ <p class="mut">${esc((g.categories||[]).join('、'))} · ${atmoBadge(g.atmosphere)} · ${esc(coneTempText(g)||'溫度未定')} · ${statusText(g)} · ${stageText(g)}${g.sourcePage?' · 來源 '+esc(g.sourcePage):''}</p>
  ${(g.testPhotos||[]).some(src=>safeImgSrc(src))?`<div class="thumbs">${g.testPhotos.map((src,i)=>imgTag(src,(g.code||g.name)+" 試片照片 "+(i+1))).join("")}</div>`:""}
  ${g.effectNotes?`<div class="card"><h3>效果備註</h3>${esc(g.effectNotes)}</div>`:""}
  ${g.notes?`<div class="card">${esc(g.notes)}</div>`:""}
@@ -938,6 +1050,7 @@ function openDetail(id,noPush,opts){opts=opts||{};const g=DB.glazes.find(x=>x.id
  ${safeImgSrc(g.sourcePhoto)?`<div class="card"><h3>來源紙本頁${g.sourcePage?' · '+esc(g.sourcePage):''}</h3>${imgTag(g.sourcePhoto,"來源紙本頁","photo")}</div>`:""}
  <div class="stickybar"><button data-action="close-sheet" data-sheet="detail">← 返回</button>
  <button data-action="copy-recipe" data-id="${esc(g.id)}">複製配方</button>
+ <button data-action="open-similar" data-id="${esc(g.id)}">相似釉</button>
  <button class="gold" data-action="open-edit" data-id="${esc(g.id)}">編輯</button></div>`;
  if(draft){$("log-date").value=draft.date;$("log-temp").innerHTML=tempOptions(draft.temp);$("log-cone").innerHTML=coneOptions(draft.cone);
   $("log-atmo").value=draft.atmo;$("log-kiln").value=draft.kiln;$("log-result").value=draft.result;$("log-notes").value=draft.notes;
@@ -1031,7 +1144,7 @@ function addLog(id){const g=DB.glazes.find(x=>x.id===id);if(!g)return;
  if(editLogIdx!=null&&g.firingLogs[editLogIdx]){idx=editLogIdx;g.firingLogs[idx]=log}
  else{idx=g.firingLogs.length;g.firingLogs.push(log)}
  if(sync){if(log.temp)g.temp=log.temp;if(log.cone)g.cone=log.cone;if(log.atmosphere!=="未定")g.atmosphere=log.atmosphere}
- if(g.status!=="pending_review")g.status="tested";g.verified=g.status!=="pending_review";
+ if(g.status!=="pending_review")g.status="tested";g.verified=g.status!=="pending_review";if(stageOf(g)==="draft")g.stage="testing";
  if(!save()){editLogIdx=idx;$("log-save-btn").textContent="儲存試燒紀錄修改";
   toast("試燒紀錄未儲存（容量不足），內容保留在畫面上，請先匯出備份");return}
  editLogIdx=null;logPhotos=[];openDetail(id,true,{freshLog:true});toast("試燒紀錄已儲存")}
@@ -1054,7 +1167,7 @@ async function copyRecipe(id){const g=DB.glazes.find(x=>x.id===id);if(!g)return;
  catch(e){copyFallback(txt)}}
 function copyGlaze(id){const src=DB.glazes.find(x=>x.id===id);if(!src)return;
  const g=JSON.parse(JSON.stringify(src));
- g.id=uid();g.code=(g.code||"")+" 副本";g.verified=false;g.status="pending_review";g.firingLogs=[];g.created=Date.now();
+ g.id=uid();g.code=(g.code||"")+" 副本";g.verified=false;g.status="pending_review";g.stage="draft";g.firingLogs=[];g.created=Date.now();
  DB.glazes.push(g);
  if(!save()){DB.glazes=DB.glazes.filter(x=>x.id!==g.id);render();toast("複製未儲存（容量不足）");return}
  toast("已複製副本");openEdit(g.id)}
@@ -1135,7 +1248,8 @@ function openEdit(id){matCatalogCache=null;editId=id||null;const g=id?DB.glazes.
  <label>效果備註</label><textarea id="e-effect" rows="2">${esc(g.effectNotes||'')}</textarea>
  <label>備註</label><textarea id="e-notes" rows="3">${esc(g.notes||'')}</textarea>
  <label>來源頁標籤</label><input id="e-sourcepage" value="${esc(g.sourcePage||'')}" placeholder="例：第3頁 銅紅">
- <label>狀態</label><select id="e-status">${[["pending_review","待核對"],["untested","未試燒"],["tested","已試燒"]].map(([v,t])=>`<option value="${v}" ${(g.status||'pending_review')===v?'selected':''}>${t}</option>`).join("")}</select>
+ <div class="row"><div class="grow"><label>狀態</label><select id="e-status">${[["pending_review","待核對"],["untested","未試燒"],["tested","已試燒"]].map(([v,t])=>`<option value="${v}" ${(g.status||'pending_review')===v?'selected':''}>${t}</option>`).join("")}</select></div>
+ <div class="grow"><label>階段</label><select id="e-stage">${[["draft","草稿"],["testing","試燒中"],["production","可量產"]].map(([v,t])=>`<option value="${v}" ${stageOf(g)===v?'selected':''}>${t}</option>`).join("")}</select></div></div>
  <label>來源紙本照片（核對用）</label><input type="file" accept="image/*,.heic,.heif" data-change="edit-source-photo">
  <div id="e-source-thumb" class="photogrid"></div>
  <label>試片照片（可多張）</label><input type="file" accept="image/*,.heic,.heif" multiple data-change="edit-test-photos">
@@ -1190,7 +1304,7 @@ function saveEdit(){
  categories:$("e-cats").value.split(/[,，、]/).map(s=>s.trim()).filter(Boolean),
  atmosphere:$("e-atmo").value,temp:$("e-temp").value.trim(),cone:$("e-cone").value.trim(),
  ingredients:ings,notes:$("e-notes").value.trim(),effectNotes:$("e-effect").value.trim(),
- sourcePage:$("e-sourcepage").value.trim(),status:$("e-status").value,
+ sourcePage:$("e-sourcepage").value.trim(),status:$("e-status").value,stage:$("e-stage").value,
  verified:$("e-status").value!=="pending_review",
  sourcePhoto:editPhoto.source?editPhoto.source.src:"",
  testPhoto:editPhoto.tests[0]?editPhoto.tests[0].src:"",
@@ -1227,8 +1341,8 @@ function renderVerify(){const pend=DB.glazes.filter(g=>!g.verified),done=DB.glaz
  <button class="grow" data-action="open-edit" data-id="${esc(g.id)}">編輯修正</button>
  <button class="gold grow" data-action="mark-verified" data-id="${esc(g.id)}">核對無誤，下一支</button></div>`}
 function markVerified(id){const g=DB.glazes.find(g=>g.id===id);if(!g)return;
- const prev={verified:g.verified,status:g.status};
- g.verified=true;if(g.status==="pending_review")g.status="untested";
+ const prev={verified:g.verified,status:g.status,stage:g.stage};
+ g.verified=true;if(g.status==="pending_review"){g.status="untested";if(stageOf(g)==="draft")g.stage="testing"}
  if(!save()){Object.assign(g,prev);render();toast("核對狀態未儲存（容量不足）");return}
  toast("已標已核對")}
 function renderPrices(){const el=$("prices");if(!el)return;
@@ -1315,16 +1429,16 @@ function undoImport(){
  const cur=DB;DB=lastImportBackup;
  if(!save()){DB=cur;render();toast("復原未儲存（容量不足）");return}
  lastImportBackup=null;toast("已復原匯入前資料")}
-function exportExcel(){const rows=[["編號","名稱","分類","氣氛","溫度","錐號","Seger建議溫度","Seger建議錐號","配方修正方向","狀態","最愛","比例落點","1kg成本","原料(份數)","原料1kg克數","效果備註","來源頁","試燒紀錄","備註"]];
+function exportExcel(){const rows=[["編號","名稱","分類","氣氛","溫度","錐號","Seger建議溫度","Seger建議錐號","配方修正方向","狀態","階段","最愛","比例落點","1kg成本","原料(份數)","原料1kg克數","效果備註","來源頁","試燒紀錄","備註"]];
  for(const g of DB.glazes){const s=seger(g),c=cost(g,1000);
- rows.push([g.code,g.name,(g.categories||[]).join("、"),g.atmosphere,g.temp,g.cone,s?s.tempAdvice.temp:"",s?s.tempAdvice.cone:"",s?s.fixes.join("；"):"",statusText(g),g.fav?"★":"",
+ rows.push([g.code,g.name,(g.categories||[]).join("、"),g.atmosphere,g.temp,g.cone,s?s.tempAdvice.temp:"",s?s.tempAdvice.cone:"",s?s.fixes.join("；"):"",statusText(g),stageText(g),g.fav?"★":"",
  s?s.scoreLabel:"",costText(c),
  (g.ingredients||[]).map(i=>`${i.name}:${i.parts}`).join("；"),
  grams(g,1000).map(r=>`${r.name}:${r.g.toFixed(1)}g`).join("；"),g.effectNotes||"",g.sourcePage||"",
  (g.firingLogs||[]).map(l=>[l.date,l.temp,l.cone,l.atmosphere,l.result].filter(Boolean).join(" ")).join("；"),g.notes||""])}
  const csv="\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
  download(`釉藥建檔-${dateStamp()}.csv`,csv,"text/csv;charset=utf-8");toast("Excel 檔已匯出（CSV）")}
-function clearFilters(){curCat="";$("q").value="";$("f-atmo").value="";$("f-status").value="";render({skipFav:true})}
+function clearFilters(){curCat="";curStage="";excludeMats=[];colorPick="";colorPickName="";$("q").value="";$("f-atmo").value="";$("f-status").value="";const ei=$("excl-input");if(ei)ei.value="";render({skipFav:true})}
 document.addEventListener("click",e=>{
  const el=e.target.closest?e.target.closest("[data-action]"):null;
  if(e.target===$("modal")){closeModal();return}
@@ -1345,6 +1459,14 @@ document.addEventListener("click",e=>{
   case "list-mode":listMode=el.dataset.mode;render({skipFav:true,skipCats:true});break;
   case "clear-filters":clearFilters();break;
   case "set-cat":setCat(el.dataset.cat||"");break;
+   case "set-stage":curStage=el.dataset.stage||"";render({skipFav:true,skipCats:true});break;
+   case "add-exclude":addExclude();break;
+   case "remove-exclude":excludeMats.splice(+el.dataset.i,1);render({skipFav:true,skipCats:true});break;
+   case "pick-color":if(colorPickName===el.dataset.name){colorPick="";colorPickName=""}else{colorPick=el.dataset.hex;colorPickName=el.dataset.name}render({skipFav:true,skipCats:true});break;
+   case "clear-color":colorPick="";colorPickName="";render({skipFav:true,skipCats:true});break;
+   case "open-similar":openSimilar(id);break;
+   case "close-similar":closeSimilar();break;
+   case "open-similar-item":$("similar-sheet").classList.remove("on");history.replaceState({layer:"home"},"");openDetail(id);break;
   case "toggle-catnav":toggleCatNav();break;
   case "open-detail":openDetail(id);break;
   case "toggle-fav":toggleFav(id);break;
@@ -1416,6 +1538,7 @@ document.addEventListener("change",e=>{
     location.reload();
    }).catch(()=>{$("recovery-msg").textContent="讀檔失敗，未寫入。"});break}
   case "sync-tempcone":syncTempCone(el.dataset.prefix,el.dataset.src);break;
+   case "color-custom":colorPick=el.value;colorPickName="自選";render({skipFav:true,skipCats:true});break;
   case "log-photos":pickLogPhotos(el);break;
   case "edit-source-photo":pickPhoto(el);break;
   case "edit-test-photos":pickPhotos(el);break;
@@ -1445,7 +1568,9 @@ document.addEventListener("change",e=>{
   const row=el.closest(".ing");
   if(row&&ingRowComplete(row)&&!row.nextElementSibling)ensureNextIngRow(row,false)}},true);
 document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&$("similar-sheet").classList.contains("on")){closeSimilar();return}
  if(e.key==="Escape"&&$("modal").classList.contains("on")){closeModal();return}
+ if(e.key==="Enter"&&e.target.id==="excl-input"){e.preventDefault();addExclude();return}
  if(e.key==="Enter"&&e.target.classList){
   if(e.target.classList.contains("ing-name")){e.preventDefault();hideIngSuggest();
    const row=e.target.closest(".ing");if(row)focusIngInput(row.querySelector(".ing-parts"));return}
