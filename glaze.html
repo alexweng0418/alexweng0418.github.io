@@ -715,6 +715,15 @@ button.star.on{color:#e3a008}
 nav button svg{width:25px;height:25px;stroke-width:2}
 .tdstar .ic{width:17px;height:17px;color:#e3a008;vertical-align:-3px}
 .tdstar.off .ic{color:#c9bda3}
+
+/* 卡片整段換行（2026-12-23）：溫度與比例說明不拆字，放不下整段到下一行 */
+.coneline{align-items:flex-start}
+.coneline .ic{margin-top:4px}
+.conetxt{display:flex;flex-wrap:wrap;column-gap:.55em;min-width:0}
+.cone-part,.temp-part{white-space:nowrap;word-break:normal;overflow-wrap:normal}
+.cardratio{display:flex;flex-wrap:wrap;column-gap:.35em;white-space:normal;word-break:normal;overflow-wrap:normal}
+.ratio-main,.ratio-note{white-space:nowrap;word-break:normal;overflow-wrap:normal}
+.cardcost{white-space:nowrap;word-break:normal;overflow-wrap:normal}
 </style></head><body>
 <header id="app-header"><div class="topbar"><button class="profilebtn" data-action="open-profile" aria-label="個人資料"><span class="avatar" id="profile-avatar">釉</span><span class="profiletxt"><b id="profile-name">建立個人資料</b><span id="profile-sub">姓名／工作室，點此輸入</span></span></button><button class="gold addtop" data-action="open-edit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>新增釉藥</button></div><div class="titlerow"><h1>釉藥建檔</h1><span class="count" id="stats-count"></span></div><div class="subline"><span class="sub" id="stats">資料只存在這支手機</span></div></header>
 <main>
@@ -769,7 +778,7 @@ nav button svg{width:25px;height:25px;stroke-width:2}
 <details class="faq"><summary>配釉時可以邊改邊算 Seger 嗎？</summary><p>可以。新增或編輯釉藥時，原料下方有「配釉即時 Seger」：改原料或份數（克數比例），比例落點白話、建議試燒溫度與曲線表星星會馬上更新，不用先儲存。原料很多、完整面板在畫面外時，底部儲存列上方有一條即時小條（比例落點＋白話區＋建議 Cone），改上面原料也看得到；點小條會跳到完整曲線表。先只看白話判讀就好；三欄數字（助熔／穩定／玻璃形成）收在下方，點開才看，也可切 UMF／擴展 UMF。試算不會改到已儲存的配方，按「儲存」才寫入；取消離開就捨棄試算。</p></details>
 <details class="faq"><summary>結晶釉判讀怎麼用？</summary><p>只有標了「結晶」分類／名稱，或 ZnO ≥0.30 且 Al₂O₃ ≤0.30 的配方才顯示，一般釉不跑出來。判的是鋅矽酸鹽大晶傾向，分三層：大晶傾向（ZnO ≥0.45、Al₂O₃ ≤0.20、SiO₂ 1.4–2.6）、微晶／緞面可能、條件弱；看 SiO₂ 絕對量與 ZnO:SiO₂（經典約 0.25–0.38），不看矽鋁比。冷卻填最高溫、降溫目標、持溫1/2（溫度＋分鐘），系統提示是否落在 1038–1150°C 長晶帶、總持溫是否 ≥2 小時。流動含 SiO₂、鋰與厚度，大晶傾向一律墊餅。試燒回填晶大小／數量／流動／厚度／胎體，累積後以你的窯校準；分層是傾向，不是長晶保證，其他結晶型不在此判讀內。</p></details>
 <details class="faq"><summary>曲線判讀準嗎？校準依據是什麼？</summary><p>2026-12-22 用 Glazy 公開配方做聚合校準，共 163 支（第一批 74 支定邊界，第二批 89 支獨立驗證：霧面 27、緞面／半霧 36、亮面 26，含 Cone 04–10 與誤差區補樣），只用表面標示、錐號與 UMF 組成統計，不複製配方與照片。只看矽鋁比的舊規則在獨立樣本嚴格命中 58%（52/89）；加入鎂／鍶／鋇結晶、鈦／鋅、高鋁、高鈣（CaO>0.55，Digitalfire 極限公式方向）降亮與硼升亮的校準分數後，重複分層交叉驗證嚴格命中約 61%，誤差多半只差一級（霧↔緞或緞↔亮，相鄰命中約 99%）。緞面本身與霧、亮大量重疊，化學組成判不到完美，冷卻、厚度、胎體與實際錐號仍會翻面；判讀只給傾向。外部大樣本對照：GlazyBench 23,148 支（表面標示訓練 6,844＋測試 3,730，九分類最佳模型 42.1%）與 Stull Atlas 10,000+ 支均顯示霧／緞／亮大量重疊，支持只給傾向；Digitalfire／Cushing 極限公式支持高鎂高鈣降亮。資料來源：Glazy.org 貢獻者，CC BY-NC-SA 4.0（https://help.glazy.org/about/data-use-policy）；本校準為非商業聚合統計，不複製配方。</p></details>
-<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方的版本號，最新版是 2026.12.23-icons1，看到這個版本就是新的。</p></details>
+<details class="faq"><summary>畫面滑起來卡卡的，或看到舊版？</summary><p>先重新整理一次。網站更新後約一分鐘內可能還看到舊版。看下方的版本號，最新版是 2026.12.23-wrap1，看到這個版本就是新的。</p></details>
 <p class="mut" id="storage-info"></p><div class="credit">本系統由翁健鑫建置<br>一抹煦 · 造所</div></div>
 </section></main>
 <nav><button data-v="home" class="on" data-action="nav"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>總表</span></button><button data-v="verify" data-action="nav"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>核對</span></button><button data-v="fav" data-action="nav"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span>最愛</span></button><button data-v="set" data-action="nav"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>設定</span></button></nav>
@@ -783,7 +792,7 @@ nav button svg{width:25px;height:25px;stroke-width:2}
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.23-icons1";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.23-wrap1";
 const ICON_STAR_ON="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/></svg>",ICON_STAR_OFF="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/></svg>",ICON_CONE="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m20.9 18.55-8-15.98a1 1 0 0 0-1.8 0l-8 15.98\"/><ellipse cx=\"12\" cy=\"19\" rx=\"9\" ry=\"3\"/></svg>",ICON_SPARKLES="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/></svg>",ICON_HEART="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/></svg>",ICON_FLASK="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/></svg>";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
@@ -1184,13 +1193,14 @@ function atmoOptions(cur){const list=ATMO_OPTIONS.includes(cur)||!cur?ATMO_OPTIO
 function atmoBadge(a){a=a||"未定";const cls=a==="氧化"?"ox":a==="還原"?"red":/柴燒|鹽釉|蘇打釉|樂燒/.test(a)?"fire":/氧化/.test(a)&&/還原/.test(a)?"ox":"und";return `<span class="atmo ${cls}">${esc(a)}</span>`}
 function grams(g,total){const tot=(g.ingredients||[]).reduce((s,i)=>s+partsVal(i),0);
  return (g.ingredients||[]).map(i=>({...i,g:tot&&total>0?total*partsVal(i)/tot:0}))}
-function coneTempText(g){
+function coneTempParts(g){
  const cone=String(g.cone||"").trim().replace(/-/g,"–");
  const temp=String(g.temp||"").trim().replace(/^約/,"").replace(/-/g,"–");
  const conePart=cone?(/^cone/i.test(cone)?cone.replace(/^cone\s*/i,"Cone "):"Cone "+cone):"";
  let tempPart=temp?(/°C|℃/.test(temp)?temp.replace("℃","°C"):temp+"°C"):"";
  if(!tempPart&&cone&&typeof CONE_TABLE!=="undefined"){const row=CONE_TABLE.find(c=>c[0]===cone.replace(/^cone\s*/i,""));if(row)tempPart=row[1]+"°C"}
- return [conePart,tempPart].filter(Boolean).join("  ")}
+ return {conePart,tempPart}}
+function coneTempText(g){const p=coneTempParts(g);return [p.conePart,p.tempPart].filter(Boolean).join("  ")}
 function displayName(g){
  const n=String(g.name||g.code||"").trim();
  return n.replace(/[（(]範例[，,]可刪除[）)]\s*$/,"").trim()||n}
@@ -1201,7 +1211,7 @@ function card(g){const s=seger(g),c=cost(g,1000);
  const thumb=safeImgSrc((g.testPhotos||[])[0]||g.testPhoto);
  const cats=(g.categories||[]).filter(x=>x!=="範例"||(g.categories||[]).length===1);
  const codeLine=g.code&&g.name&&g.code!==g.name?g.code:"";
- const ct=coneTempText(g);
+ const ct=coneTempParts(g);
  return `<div class="card glaze" role="button" tabindex="0" data-action="open-detail" data-id="${esc(g.id)}" aria-label="${esc(g.code)} ${esc(g.name)}"><div class="cardmain">
  <div class="cardleft">${thumb?imgTag(thumb,(g.code||g.name)+" 試片照片","thumb"):`<div class="thumbph">${esc((g.code||g.name||"釉").slice(0,1))}</div>`}</div>
  <div class="grow cardbody">
@@ -1209,10 +1219,10 @@ function card(g){const s=seger(g),c=cost(g,1000);
  <button class="star ${g.fav?'on':''}" data-action="toggle-fav" data-id="${esc(g.id)}" aria-label="${g.fav?'取消最愛':'加入最愛'}">${g.fav?ICON_STAR_ON:ICON_STAR_OFF}</button></div>
  <div class="name">${esc(displayName(g))}</div>
  ${cats.length?`<div class="catline">${esc(cats.join(" · "))}</div>`:""}
- ${ct?`<div class="coneline">${ICON_CONE}<span>${esc(ct)}</span></div>`:""}
+ ${(ct.conePart||ct.tempPart)?`<div class="coneline">${ICON_CONE}<span class="conetxt">${ct.conePart?`<span class="cone-part">${esc(ct.conePart)}</span>`:""}${ct.tempPart?`<span class="temp-part">${esc(ct.tempPart)}</span>`:""}</span></div>`:""}
  ${predSwatches(s)}
  </div></div>
- <div class="cardfoot"><div class="cardfoot-info"><span class="cardratio">比例落點 ${s?s.scoreLabel+(s.special?"":"（"+s.plainLabel+"）"):"—"}</span><span class="cardcost">1kg ${costText(c)}</span></div><button class="mini similarbtn" data-action="open-similar" data-id="${esc(g.id)}">${ICON_SPARKLES}相似釉</button></div></div>`}
+ <div class="cardfoot"><div class="cardfoot-info"><span class="cardratio"><span class="ratio-main">比例落點 ${s?s.scoreLabel:"—"}</span>${s&&!s.special?`<span class="ratio-note">（${esc(s.plainLabel)}）</span>`:""}</span><span class="cardcost">1kg ${costText(c)}</span></div><button class="mini similarbtn" data-action="open-similar" data-id="${esc(g.id)}">${ICON_SPARKLES}相似釉</button></div></div>`}
 function statusText(g){return g.status==="pending_review"?"待核對":g.status==="tested"?"已試燒":"未試燒"}
 function renderFavZone(){const favs=DB.glazes.filter(g=>g.fav);
  $("favzone").innerHTML=favs.length?`<section class="favzone" aria-label="我的最愛">
