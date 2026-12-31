@@ -838,7 +838,7 @@ button.lb-nav[hidden]{display:none}
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.31-sub5";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.31-sub6";
 const ICON_STAR_ON="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/></svg>",ICON_STAR_OFF="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/></svg>",ICON_CONE="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m20.9 18.55-8-15.98a1 1 0 0 0-1.8 0l-8 15.98\"/><ellipse cx=\"12\" cy=\"19\" rx=\"9\" ry=\"3\"/></svg>",ICON_SPARKLES="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/></svg>",ICON_HEART="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/></svg>",ICON_FLASK="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/></svg>";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
@@ -1336,7 +1336,7 @@ function solveSubstitution(g,fromIdx,toName,originName,allowedPool){
  const ings=(g.ingredients||[]).filter(i=>partsVal(i)>0);
  const from=ings[fromIdx];if(!from)return{error:"找不到要替換的原料"};
  const fromCanon=subCanon(from.name),toCanon=subCanon(toName);
- // 起點：配方只寫通用「鉀長石」時，換之前先選目前實際用哪一種，目標成分依起點算
+ // 起點就是配方寫的那種長石（通用寫通用、澳洲/印度名稱已明確），不再多選一次
  const originCanon=originName?subCanon(originName):fromCanon;
  if(!FELDSPAR_FAMILY.includes(fromCanon))return{error:"第一版只做長石產地替換，「"+from.name+"」不在長石家族"};
  if(!FELDSPAR_FAMILY.includes(originCanon)||!MAT[originCanon])return{error:"目前用的長石成分未建，無法換算"};
@@ -1403,8 +1403,8 @@ function solveSubstitution(g,fromIdx,toName,originName,allowedPool){
  best.total=best.rows.reduce((s,r)=>s+r.parts,0);
  best.fromName=originCanon===fromCanon?from.name:from.name+"（目前用"+originCanon+"）";best.originName=originCanon;best.toName=toCanon;
  best.blocked=best.maxRel>0.05;
- best.warn=best.maxRel>0.05?"補不回來：主要氧化物最大差 "+(best.maxRel*100).toFixed(1)+"%，不建議照這張表配，先試燒或換別的替代原料。"
-  :best.maxRel>0.02?"主要氧化物最大差 "+(best.maxRel*100).toFixed(1)+"%，先小量試燒再放大。":"";
+ best.warn=best.maxRel>0.05?"補不回來，不建議照這張表配，先試燒或換別的替代原料。"
+  :best.maxRel>0.02?"先小量試燒再放大。":"";
  return best;
 }
 function subFmt(n,d){return (+n).toFixed(d==null?2:d)}
@@ -1414,22 +1414,16 @@ function subPanelHTML(g){
  if(!from)return "";
  if(subState.phase==="pick"){
   const fromCanon=subCanon(from.name);
-  const potash=["澳洲鉀長石","印度鉀長石","鉀長石"];
-  const needOrigin=potash.includes(fromCanon);
-  const originDef=needOrigin?fromCanon:null;
   const opts=FELDSPAR_FAMILY.filter(f=>f!==fromCanon&&MAT[f]);
   const def=opts.includes("印度鉀長石")&&(fromCanon==="澳洲鉀長石"||fromCanon==="鉀長石")?"印度鉀長石":opts[0];
-  const originHTML=needOrigin?`<p class="mut">配方寫「${esc(from.name)}」，先選你目前實際用的是哪一種，成分依這個起點算：</p>
-  <select id="sub-origin" aria-label="目前用的鉀長石">${potash.map(f=>`<option value="${esc(f)}" ${f===originDef?"selected":""}>${f==="鉀長石"?"通用鉀長石（成分平均）":esc(f)}</option>`).join("")}</select>
-  <p class="mut">再選要換成哪一種：</p>`:"";
   const inRec=new Set((g.ingredients||[]).filter(i=>partsVal(i)>0).map(i=>subCanon(i.name)));
   const poolCommon=["鈉長石","霞石正長石","釜戶長石","日化長石","澳洲鉀長石","印度鉀長石"];
   const poolAll=[...poolCommon,...FELDSPAR_FAMILY.filter(f=>!poolCommon.includes(f)&&f!=="鉀長石")].filter(f=>MAT[f]&&!inRec.has(f)&&f!==fromCanon&&f!==def);
+  let poolSaved=[];try{poolSaved=JSON.parse(localStorage.getItem("glaze-sub-pool-v1")||"[]")}catch(e){}
   const poolHTML=`<p class="sub-step">補償可以用哪些（勾手邊有的）</p>
-  <div class="sub-pool">${poolAll.map(f=>`<label><input type="checkbox" class="sub-pool-check" value="${esc(f)}" ${poolCommon.includes(f)?"checked":""}>${esc(f)}</label>`).join("")}</div>
+  <div class="sub-pool">${poolAll.map(f=>`<label><input type="checkbox" class="sub-pool-check" value="${esc(f)}" ${poolSaved.includes(f)?"checked":""}>${esc(f)}</label>`).join("")}</div>
   <p class="mut">沒勾的原料系統不會拿來補償；要換成的那種也不會拿來補。配方本來就有的原料會自動微調，不用勾。</p>`;
   return `<div class="sub-panel"><h4>${esc(from.name)} 沒了，換成？</h4>
-  ${originHTML}
   <select id="sub-to" aria-label="替代長石">${opts.map(f=>`<option value="${esc(f)}" ${f===def?"selected":""}>${esc(f)}</option>`).join("")}</select>
   ${poolHTML}
   <p class="mut">目標整支釉 Seger 不變：替代長石減量、缺的用補償長石補、配方已有原料微調，全部算回上方配釉表。原配方不動，換完只能另存副本。</p>
@@ -1440,8 +1434,7 @@ function subPanelHTML(g){
  const keys=["K2O","Na2O","CaO","MgO","Al2O3","SiO2"].filter(k=>(r.umfBefore[k]||0)>0.001||(r.umfAfter[k]||0)>0.001);
  const sub2=s=>s.replace(/2/g,"₂").replace(/3/g,"₃");
  return `<div class="sub-panel"><h4>${esc(r.fromName)} → ${esc(r.toName)}${r.addName?"，補償新增 "+esc(r.addName):""}</h4>
- <p class="mut">UMF 前後：${keys.map(k=>sub2(k)+" "+subFmt(r.umfBefore[k]||0)+"→"+subFmt(r.umfAfter[k]||0)).join("、")}。主要氧化物最大差 ${(r.maxRel*100).toFixed(2)}%。天然原料批次會變動，仍建議先試燒。</p>
- ${r.warn?`<p class="warn">${esc(r.warn)}</p>`:""}
+ <p class="${r.warn?"warn":"mut"}">UMF 前後：${keys.map(k=>sub2(k)+" "+subFmt(r.umfBefore[k]||0)+"→"+subFmt(r.umfAfter[k]||0)).join("、")}。主要氧化物最大差 ${(r.maxRel*100).toFixed(2)}%。${r.warn?esc(r.warn):"天然原料批次會變動，仍建議先試燒。"}</p>
  <div class="row"><button class="grow" data-action="sub-undo" data-id="${esc(g.id)}">回原配方</button>
  <button class="teal grow" data-action="sub-save-copy" data-id="${esc(g.id)}" ${r.maxRel>0.05?"disabled":""}>另存副本（原配方不動）</button></div></div>`;
 }
@@ -1450,8 +1443,9 @@ function subPick(id,idx){subState={glazeId:id,fromIdx:idx,phase:"pick",result:nu
 function subApply(id){
  const g=DB.glazes.find(x=>x.id===id);if(!g||!subState)return;
  const to=$("sub-to")?$("sub-to").value:"";
- const origin=$("sub-origin")?$("sub-origin").value:"";
+ const origin="";
  const pool=[...document.querySelectorAll(".sub-pool-check:checked")].map(el=>el.value);
+ try{localStorage.setItem("glaze-sub-pool-v1",JSON.stringify(pool))}catch(e){}
  const r=solveSubstitution(g,subState.fromIdx,to,origin,pool);
  if(r.error){toast(r.error);return}
  subState={...subState,phase:"done",result:r};openDetail(id,true);
