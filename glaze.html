@@ -754,7 +754,12 @@ button.lb-nav[hidden]{display:none}
 .sub-tag{font-size:11px;border-radius:99px;padding:1px 7px;background:#C96F4A;color:#fff;white-space:nowrap;vertical-align:2px}
 .sub-tag.add{background:#1E4D3B}.sub-tag.adj{background:#b98a4a}
 .check.sub-changed{background:#fdf3ec}.check.sub-added{background:#eef5f0}
-.sub-diff{font-size:13px;color:#C96F4A;font-weight:700;white-space:nowrap}
+.sub-diff{font-size:13px;color:#C96F4A;font-weight:700}
+.check-main{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.check-name{overflow-wrap:normal;word-break:keep-all;line-height:1.25}
+.check-g{flex:0 0 auto;white-space:nowrap;text-align:right}
+.check input[type=checkbox]{flex:0 0 auto}
+@media(max-width:480px){.check{gap:10px;padding:12px}.check .big{font-size:20px}}
 </style></head><body>
 <header id="app-header"><div class="topbar"><button class="profilebtn" data-action="open-profile" aria-label="個人資料"><span class="avatar" id="profile-avatar">釉</span><span class="profiletxt"><b id="profile-name">建立個人資料</b><span id="profile-sub">姓名／工作室，點此輸入</span></span></button><button class="gold addtop" data-action="open-edit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>新增釉藥</button></div><div class="titlerow"><h1>釉藥建檔</h1><span class="count" id="stats-count"></span></div><div class="subline"><span class="sub" id="stats">資料只存在這支手機</span></div></header>
 <main>
@@ -824,7 +829,7 @@ button.lb-nav[hidden]{display:none}
 <div id="recovery"><div class="wrap" id="recovery-body"></div></div>
 <script>
 "use strict";
-const KEY="glaze-app-v1",APP_VERSION="2026.12.31-sub1";
+const KEY="glaze-app-v1",APP_VERSION="2026.12.31-sub2";
 const ICON_STAR_ON="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/></svg>",ICON_STAR_OFF="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/></svg>",ICON_CONE="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m20.9 18.55-8-15.98a1 1 0 0 0-1.8 0l-8 15.98\"/><ellipse cx=\"12\" cy=\"19\" rx=\"9\" ry=\"3\"/></svg>",ICON_SPARKLES="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/></svg>",ICON_HEART="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/></svg>",ICON_FLASK="<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/></svg>";
 let bootError=null,bootRaw="",profileDirty=false,detailScroll=0,favOpen=false,lastImportBackup=null,pendingImport=null;
 let DB={glazes:[],prices:{},priceNotes:{},profile:{name:"",studio:"",ig:"",kiln:"",note:""},batchChecks:{}};
@@ -2034,7 +2039,7 @@ function openDetail(id,noPush,opts){opts=opts||{};const g=DB.glazes.find(x=>x.id
   const diff=subApplied&&r.kind!=='fixed'?`<span class="sub-diff">${r.parts} 份${Math.abs(r.parts-r.orig)>=0.05?'（'+(r.parts>r.orig?'+':'')+(r.parts-r.orig).toFixed(1)+'）':''}</span>`:'';
   const swapBtn=!subApplied&&isFeldsparMat(r.name)?`<button type="button" class="sub-btn" data-action="sub-pick" data-id="${esc(g.id)}" data-i="${i}">換</button>`:'';
   return `<div class="check ${done?'done':''} ${subApplied?(r.kind==='add'?'sub-added':(r.kind==='replace'||(r.kind==='exist'&&Math.abs(r.parts-r.orig)>=0.05)?'sub-changed':'')):''}" id="ck${i}"><input type="checkbox" ${done?'checked':''} data-change="toggle-check" data-id="${esc(g.id)}" data-i="${i}" data-name="${esc(r.name)}" aria-label="秤好 ${esc(r.name)}">
- <span class="grow big">${esc(r.name)}${tag}</span>${diff}<span class="big">${r.g.toFixed(1)} g</span>${swapBtn}</div>`}).join("")}
+ <span class="grow check-main"><span class="big check-name">${esc(r.name)}${tag}</span>${diff}</span><span class="big check-g">${r.g.toFixed(1)} g</span>${swapBtn}</div>`}).join("")}
  ${subPanelHTML(g)}
  ${rows.some(r=>r.g>0&&r.g<1)?'<p class="mut">有微量原料小於 1g，建議改配大批較準。</p>':""}
  ${hideCost?'<p class="mut">成本已隱藏</p>':`<p>成本約 ${costText(c)}${c.missing.length?`，缺價：${esc(c.missing.join('、'))} <button data-action="go-price" data-name="${esc(c.missing[0]||'')}">去填價</button>`:""}</p>
